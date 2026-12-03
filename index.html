@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Swibby</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      font-family: Verdana, Geneva, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      color: white;
+      background: black;
+      overflow: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* No dragging the banner or other images */
+    img,
+    video,
+    a {
+      -webkit-user-drag: none;
+    }
+
+    .background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+    }
+
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.025);
+      z-index: -2;
+    }
+
+    /* Black layer used to hide the jump when the background video loops */
+    .video-fade {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: #000000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease !important;
+    }
+
+    .video-fade.is-visible {
+      opacity: 1;
+    }
+
+    .page {
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      top: -20vh;
+      animation: pageEnter 0.9s ease forwards;
+    }
+
+    .logo-picture {
+      display: block;
+    }
+
+    .logo {
+      display: block;
+      width: min(520px, 80vw);
+      height: auto;
+      margin-bottom: 22px;
+      filter:
+        drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65))
+        drop-shadow(0 16px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .short-info {
+      margin-bottom: 22px;
+      color: #888888;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .short-info-name {
+      color: #aaaaaa;
+      font-size: 11px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 42px;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 18px;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-button {
+      position: relative;
+      z-index: 2;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+    }
+
+    .dropdown-button:focus-visible,
+    .dropdown-menu a:focus-visible {
+      outline: 1px solid rgba(255, 255, 255, 0.55);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .nav .dropdown.open .dropdown-button,
+    .nav .dropdown .dropdown-button:focus-visible {
+      color: #ffffff !important;
+      text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.75),
+        0 0 10px rgba(255, 255, 255, 0.40),
+        0 0 16px rgba(255, 255, 255, 0.20) !important;
+    }
+
+    @media (hover: hover) {
+      .nav .dropdown .dropdown-button:hover {
+        color: #ffffff !important;
+        text-shadow:
+          0 0 5px rgba(255, 255, 255, 0.75),
+          0 0 10px rgba(255, 255, 255, 0.40),
+          0 0 16px rgba(255, 255, 255, 0.20) !important;
+      }
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      z-index: 1;
+      top: 100%;
+      left: 50%;
+      width: max-content;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: 6px;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, -6px) scale(0.98);
+      transform-origin: top center;
+      transition:
+        opacity 0.22s ease,
+        transform 0.22s ease,
+        visibility 0.22s ease;
+    }
+
+    .dropdown.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Separate rule: older browsers without :has() must not drop the one above */
+    .dropdown:has(.dropdown-menu a:focus-visible) .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (hover: hover) {
+      .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    .dropdown-menu a {
+      position: relative;
+      z-index: 2;
+      display: block;
+      padding: 7px 12px;
+      color: #aaaaaa;
+      text-decoration: none;
+      text-align: center;
+      font-size: 12px;
+      white-space: nowrap;
+      transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+    }
+
+    .nav .dropdown .dropdown-menu a:hover {
+      color: #ffffff !important;
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.75),
+        0 0 8px rgba(255, 255, 255, 0.40),
+        0 0 12px rgba(255, 255, 255, 0.20) !important;
+    }
+
+    .steam-account small {
+      display: block;
+      margin-top: 1px;
+      font-size: 8px;
+      font-weight: normal;
+      color: #666666;
+      transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+    }
+
+    .steam-account:hover small,
+    .steam-account:focus-visible small {
+      color: #ffffff;
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.75),
+        0 0 8px rgba(255, 255, 255, 0.40),
+        0 0 12px rgba(255, 255, 255, 0.20);
+    }
+
+    .info-menu {
+      width: max-content;
+      min-width: 0;
+      top: calc(100% - 3px);
+      left: 50%;
+      padding: 9px 14px 10px;
+      text-align: center;
+      transform: translate(-50%, -6px) scale(0.98);
+      transform-origin: top center;
+    }
+
+    .dropdown.open .info-menu {
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .dropdown:has(.dropdown-menu a:focus-visible) .info-menu {
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (hover: hover) {
+      .dropdown:hover .info-menu {
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    .info-menu .specs-section {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .info-menu .specs-title,
+    .info-menu .specs-line {
+      padding-left: 0;
+      padding-right: 0;
+      text-align: center;
+    }
+
+    .apb-retired {
+      width: 100%;
+      margin: 0;
+      padding: 0 0 10px;
+      color: #888888;
+      font-size: 9px;
+      line-height: 1.5;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .apb-character-gap {
+      margin-top: 5px;
+    }
+
+    .specs-section {
+      margin-bottom: 14px;
+    }
+
+    .specs-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .specs-title {
+      margin-bottom: 5px;
+      padding: 0 10px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .specs-line {
+      padding: 2px 10px;
+      color: #888888;
+      font-size: 9px;
+      line-height: 1.5;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .specs-line strong {
+      color: #aaaaaa;
+    }
+
+    .specs-menu {
+      width: auto;
+      min-width: 760px;
+      padding-top: 14px;
+      text-align: center;
+    }
+
+    .specs-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .specs-column {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 24px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 8.5px;
+      color: #777777;
+      user-select: none;
+    }
+
+    .artist-credit {
+      margin-top: 4px;
+      font-size: 9px;
+      color: #555555;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .content {
+        animation: none;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .page {
+        padding: 20px;
+      }
+
+      .content {
+        top: -20vh;
+      }
+
+      .logo {
+        width: min(320px, 85vw);
+        margin-bottom: 25px;
+      }
+
+      .short-info {
+        margin-bottom: 20px;
+        font-size: 10.5px;
+      }
+
+      .short-info-name {
+        font-size: 11.5px;
+      }
+
+      /* Menus open centred below the whole nav so they never leave the screen */
+      .nav {
+        position: relative;
+        flex-wrap: wrap;
+        gap: 18px 28px;
+        font-size: 16px;
+      }
+
+      .dropdown {
+        position: static;
+      }
+
+      /* Larger tap area without moving the labels */
+      .dropdown-button {
+        padding: 8px 6px;
+        margin: -8px -6px;
+      }
+
+      .dropdown-menu,
+      .info-menu {
+        top: calc(100% + 10px);
+        min-width: 0;
+        max-width: calc(100vw - 32px);
+        max-height: min(56svh, 520px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: rgba(0, 0, 0, 0.35);
+      }
+
+      .specs-menu {
+        width: max-content;
+        min-width: 0;
+      }
+
+      .specs-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .specs-column + .specs-column {
+        margin-top: 14px;
+      }
+
+      .specs-line {
+        font-size: 10px;
+        white-space: normal;
+      }
+
+      .specs-title {
+        font-size: 12px;
+      }
+
+      .apb-retired {
+        font-size: 10px;
+        white-space: normal;
+      }
+
+      .dropdown-menu a {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .steam-account small {
+        font-size: 9px;
+      }
+
+      .footer {
+        bottom: max(18px, env(safe-area-inset-bottom));
+        font-size: 9.5px;
+      }
+
+      .artist-credit {
+        font-size: 9.5px;
+      }
+    }
+
+    /* Tablets: keep labels on one line and let the row wrap evenly */
+    @media (min-width: 651px) and (max-width: 860px) {
+      .nav {
+        flex-wrap: wrap;
+        gap: 20px 34px;
+      }
+
+      .dropdown-button {
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .nav {
+        gap: 16px 22px;
+        font-size: 15px;
+      }
+    }
+
+    /* Short screens (phones in landscape): scale the logo by height and
+       drop the upward offset so nothing is clipped or covered by the footer */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .page {
+        padding: 12px 24px 44px;
+      }
+
+      .content {
+        top: 0;
+      }
+
+      .logo {
+        width: min(340px, 56svh * 1.43);
+        margin-bottom: 10px;
+      }
+
+      .short-info {
+        margin-bottom: 12px;
+        font-size: 10px;
+      }
+
+      .short-info-name {
+        font-size: 11px;
+      }
+
+      .nav {
+        position: relative;
+        flex-wrap: nowrap;
+        gap: 30px;
+        font-size: 16px;
+      }
+
+      .dropdown {
+        position: static;
+      }
+
+      .dropdown-menu,
+      .info-menu {
+        top: auto;
+        bottom: calc(100% + 8px);
+        max-width: calc(100vw - 32px);
+        max-height: calc(100svh - 70px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: rgba(0, 0, 0, 0.55);
+        transform: translate(-50%, 6px) scale(0.98);
+        transform-origin: bottom center;
+      }
+
+      .specs-menu {
+        width: max-content;
+        min-width: 0;
+      }
+
+      .footer {
+        bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Desktop gets the original 1080p video; screens up to 900px wide get a
+    720p copy (~2.7 MB instead of ~16 MB). Browsers that ignore `media`
+    fall back to the first source, i.e. the original.
+  -->
+  <video
+    class="background-video"
+    id="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="auto"
+    poster="assets/site/background-poster.jpg"
+    aria-hidden="true"
+  >
+    <source
+      src="assets/site/background.mp4"
+      type="video/mp4"
+      media="(min-width: 901px)"
+    >
+    <source
+      src="assets/site/background-mobile.mp4"
+      type="video/mp4"
+    >
+  </video>
+
+  <div class="video-overlay"></div>
+  <div class="video-fade" id="video-fade"></div>
+
+  <main class="page">
+    <div class="content">
+      <picture class="logo-picture">
+        <source
+          type="image/webp"
+          srcset="assets/site/logo-560.webp 560w, assets/site/logo-1100.webp 1100w"
+          sizes="(max-width: 650px) min(320px, 85vw), min(520px, 80vw)"
+        >
+        <img
+          src="assets/site/logo.png"
+          alt="Swibby banner"
+          class="logo"
+          draggable="false"
+          width="2734"
+          height="1909"
+          fetchpriority="high"
+        >
+      </picture>
+
+      <div class="short-info">
+        <div class="short-info-name">
+          hi I'm swib
+        </div>
+
+        <div>
+          Male / 20's / Sweden
+        </div>
+
+        <div>
+          Art, music &amp; fashion enjoyer
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="dropdown">
+          <button type="button" class="dropdown-button" aria-expanded="false">Steam</button>
+
+          <div class="dropdown-menu">
+            <a
+              href="https://steamcommunity.com/id/Swibby/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="steam-account"
+            >
+              <span>/id/Swibby (Main)</span>
+              <small>lvl 750</small>
+            </a>
+
+            <a
+              href="https://steamcommunity.com/id/suffer"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="steam-account"
+            >
+              <span>/id/suffer (alt)</span>
+              <small>lvl 200</small>
+            </a>
+
+            <a
+              href="https://steamcommunity.com/groups/cut"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="steam-account"
+            >
+              <span>/groups/cut</span>
+              <small>Matching</small>
+            </a>
+
+            <a
+              href="https://steamcommunity.com/groups/broken"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="steam-account"
+            >
+              <span>/groups/broken</span>
+              <small>Matching</small>
+            </a>
+
+            <a
+              href="https://steamcommunity.com/groups/bonjour"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="steam-account"
+            >
+              <span>/groups/bonjour</span>
+              <small>Matching</small>
+            </a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button type="button" class="dropdown-button" aria-expanded="false">Telegram</button>
+
+          <div class="dropdown-menu">
+            <a
+              href="https://t.me/swibby"
+              target="_blank"
+              rel="noopener noreferrer"
+            >t.me/swibby</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button type="button" class="dropdown-button" aria-expanded="false">Discord</button>
+
+          <div class="dropdown-menu">
+            <a
+              href="https://discordapp.com/users/190497345509523456"
+              target="_blank"
+              rel="noopener noreferrer"
+            >@swibby</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button type="button" class="dropdown-button" aria-expanded="false">VRChat</button>
+
+          <div class="dropdown-menu">
+            <a
+              href="https://vrchat.com/home/user/usr_da0651cd-965e-41aa-abf4-5fbb28cbdb94"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Profile</a>
+
+            <a
+              href="https://swib.by/dopecat"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Dope Cat</a>
+
+            <a
+              href="https://vrc.group/111.1111"
+              target="_blank"
+              rel="noopener noreferrer"
+            >vrc.group/111.1111</a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button type="button" class="dropdown-button" aria-expanded="false">APB Info</button>
+
+          <div class="dropdown-menu info-menu">
+            <div class="apb-retired">(Retired)</div>
+
+            <div class="specs-section">
+              <div class="specs-title">Main characters</div>
+
+              <div class="specs-line">
+                <strong>Name:</strong> Swibbiz (R255)
+              </div>
+
+              <div class="specs-line">
+                <strong>Faction:</strong> Enforcer
+              </div>
+
+              <div class="specs-line">
+                <strong>Clan:</strong> 1337
+              </div>
+
+              <div class="specs-line apb-character-gap">
+                <strong>Name:</strong> Lie (R255)
+              </div>
+
+              <div class="specs-line">
+                <strong>Faction:</strong> Criminal
+              </div>
+
+              <div class="specs-line">
+                <strong>Clan:</strong> (no clan)
+              </div>
+            </div>
+
+            <div class="specs-section">
+              <div class="specs-title">Other characters</div>
+
+              <div class="specs-line">
+                Swibbex R255, rate R255, Swibby R255
+              </div>
+
+              <div class="specs-line">
+                suffer R255, slurs R100+, OwO R100+
+              </div>
+            </div>
+
+            <div class="specs-section">
+              <div class="specs-title">Other</div>
+
+              <div class="specs-line">
+                Clothing, Car &amp; Symbol Designer
+              </div>
+
+              <div class="specs-line">
+                6.6K Hours on Record
+              </div>
+
+              <div class="specs-line">
+                RTW Veteran 2010 (Patriot EU2)
+              </div>
+
+              <div class="specs-line">
+                Leader of &lt;1337&gt; on EU &amp; NA
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button type="button" class="dropdown-button" aria-expanded="false">Specs</button>
+
+          <div class="dropdown-menu specs-menu">
+            <div class="specs-columns">
+              <div class="specs-column">
+                <div class="specs-section">
+                  <div class="specs-title">PC</div>
+
+                  <div class="specs-line">
+                    <strong>GPU:</strong> GeForce RTX 4080 SUPER OC
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>CPU:</strong> Intel Core i7-14700K - 3.40GHz
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>RAM:</strong> Corsair Vengeance RGB - 32GB (DDR5@6000MHz)
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Motherboard:</strong> ASUS ROG STRIX Z790-F GAMING WIFI II
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>CPU Cooler:</strong> NZXT Kraken Elite
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>PSU:</strong> Corsair RM850x - 850W
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Case:</strong> HYTE Y70 - Black
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Storage 1:</strong> Samsung 990 PRO w/ Heatsink - 2TB
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Storage 2:</strong> Kingston FURY Renegade M.2 NVMe - 2TB
+                  </div>
+                </div>
+
+                <div class="specs-section">
+                  <div class="specs-title">Peripherals</div>
+
+                  <div class="specs-line">
+                    <strong>Keyboard:</strong> Corsair K55
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Mouse:</strong> Logitech G PRO Wireless
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Headset:</strong> SteelSeries Arctis Nova Pro Wireless
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Mouse Pad:</strong> SteelSeries QcK+
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Chair:</strong> Herman Miller Aeron Remastered Onyx
+                  </div>
+                </div>
+              </div>
+
+              <div class="specs-column">
+                <div class="specs-section">
+                  <div class="specs-title">Monitors</div>
+
+                  <div class="specs-line">
+                    <strong>Main Monitor:</strong> OMEN 27i - 27" IPS, 1440p, 165Hz
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>2nd Monitor:</strong> AOC C24G1 - 24", 1080p, 144Hz
+                  </div>
+                </div>
+
+                <div class="specs-section">
+                  <div class="specs-title">VR Equipment</div>
+
+                  <div class="specs-line">
+                    <strong>Primary Headset:</strong> HTC VIVE Pro Eye
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Secondary Headset:</strong> Valve Index
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Controllers:</strong> Valve Index Controllers
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Base Stations:</strong> SteamVR Base Station 2.0 x2
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Trackers:</strong> HTC VIVE Tracker (3rd Generation) x3
+                  </div>
+
+                  <div class="specs-line">
+                    <strong>Straps:</strong> EOZ Premium Straps
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <a
+            href="https://swib.by/gallery"
+            class="dropdown-button"
+          >Gallery</a>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Copyright © <strong>swib.by</strong> <em>All Rights Reserved</em>
+
+    <div class="artist-credit">
+      Banner by Kratzy ©
+    </div>
+  </footer>
+
+  <script type="text/javascript">
+    document.addEventListener("contextmenu", function(e) {
+      e.preventDefault();
+    });
+
+    // Block dragging images/links (Firefox ignores -webkit-user-drag)
+    document.addEventListener("dragstart", function(e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("selectstart", function(e) {
+      e.preventDefault();
+    });
+
+    /* ---------- Dropdown menus: hover on desktop, tap on touch, keyboard ---------- */
+    (function() {
+      var dropdowns = document.querySelectorAll(".nav .dropdown");
+      var lastPointerType = "";
+
+      // Small screens only (where the CSS makes menus scrollable): keep the
+      // open menu between the screen edge and the footer
+      function fitMenu(dropdown) {
+        var menu = dropdown.querySelector(".dropdown-menu");
+        if (!menu) return;
+        menu.style.maxHeight = "";
+        if (getComputedStyle(menu).overflowY !== "auto") return;
+
+        var margin = 16;
+        var rect = menu.getBoundingClientRect();
+        var nav = dropdown.closest(".nav").getBoundingClientRect();
+        var available;
+
+        if (rect.top < nav.top) {
+          // opens upwards (short landscape screens)
+          available = rect.bottom - margin;
+        } else {
+          var footer = document.querySelector(".footer");
+          var limit = window.innerHeight;
+          if (footer) {
+            var footerTop = footer.getBoundingClientRect().top;
+            if (footerTop > rect.top + 160) limit = footerTop;
+          }
+          available = limit - rect.top - margin;
+        }
+
+        if (available < rect.height) {
+          menu.style.maxHeight = Math.max(140, Math.floor(available)) + "px";
+        }
+      }
+
+      function setOpen(dropdown, open) {
+        var button = dropdown.querySelector("button.dropdown-button");
+        dropdown.classList.toggle("open", open);
+        if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) fitMenu(dropdown);
+      }
+
+      window.addEventListener("resize", function() {
+        dropdowns.forEach(function(d) {
+          if (d.classList.contains("open")) fitMenu(d);
+        });
+      });
+
+      function closeAll(except) {
+        dropdowns.forEach(function(d) {
+          if (d !== except && d.classList.contains("open")) setOpen(d, false);
+        });
+      }
+
+      document.addEventListener("pointerdown", function(e) {
+        lastPointerType = e.pointerType;
+        // Tap outside any menu closes the open one
+        if (!e.target.closest(".nav .dropdown")) closeAll(null);
+      });
+
+      dropdowns.forEach(function(dropdown) {
+        var button = dropdown.querySelector("button.dropdown-button");
+        if (!button) return;
+
+        button.addEventListener("click", function() {
+          // Mouse users get the original hover behaviour; clicks do nothing extra
+          var viaMouse = lastPointerType === "mouse";
+          lastPointerType = "";
+          if (viaMouse) return;
+
+          var willOpen = !dropdown.classList.contains("open");
+          closeAll(dropdown);
+          setOpen(dropdown, willOpen);
+        });
+
+        dropdown.addEventListener("mouseleave", function() {
+          if (dropdown.classList.contains("open")) setOpen(dropdown, false);
+        });
+
+        // Keyboard: close when focus moves on to another part of the page
+        dropdown.addEventListener("focusout", function(e) {
+          if (!e.relatedTarget || !dropdown.contains(e.relatedTarget)) {
+            if (dropdown.classList.contains("open")) setOpen(dropdown, false);
+          }
+        });
+      });
+
+      document.addEventListener("keydown", function(e) {
+        if (e.key !== "Escape") return;
+        var open = document.querySelector(".nav .dropdown.open, .nav .dropdown:focus-within");
+        closeAll(null);
+        if (open) {
+          var button = open.querySelector("button.dropdown-button");
+          if (button && open.contains(document.activeElement)) button.focus();
+        }
+      });
+    })();
+
+    /* ---------- Background video: fade to black around the loop point ---------- */
+    (function() {
+      var video = document.getElementById("background-video");
+      var fade = document.getElementById("video-fade");
+      if (!video || !fade) return;
+
+      var FADE_MS = 320;          // matches the CSS transition on .video-fade
+      var LEAD_S = 0.5;           // start fading this long before the last frame
+      var MAX_BLACK_MS = 1500;    // never stay black longer than this
+
+      var state = "playing";      // playing | fading-out | restarting | fading-in
+      var fadeTimer = 0;
+      var stepTimer = 0;
+      var safetyTimer = 0;
+
+      function clearTimers() {
+        clearTimeout(fadeTimer);
+        clearTimeout(stepTimer);
+        clearTimeout(safetyTimer);
+        fadeTimer = stepTimer = safetyTimer = 0;
+      }
+
+      function scheduleFadeOut() {
+        if (state !== "playing" || fadeTimer || video.paused) return;
+        var duration = video.duration;
+        if (!isFinite(duration) || duration < 3) return;
+
+        var remaining = (duration - video.currentTime) / (video.playbackRate || 1);
+        var wait = (remaining - LEAD_S) * 1000;
+
+        // timeupdate fires every ~250ms, so only arm the precise timer near the end
+        if (wait > 1200) return;
+        fadeTimer = setTimeout(fadeOut, Math.max(0, wait));
+      }
+
+      function fadeOut() {
+        fadeTimer = 0;
+        if (state !== "playing") return;
+        state = "fading-out";
+        fade.classList.add("is-visible");
+        // Wait until the overlay is fully opaque before restarting
+        stepTimer = setTimeout(restart, FADE_MS + 40);
+      }
+
+      function restart() {
+        stepTimer = 0;
+        state = "restarting";
+        safetyTimer = setTimeout(fadeIn, MAX_BLACK_MS);
+
+        video.addEventListener("seeked", onSeeked, { once: true });
+        try {
+          video.currentTime = 0;
+        } catch (err) {
+          fadeIn();
+          return;
+        }
+        if (video.paused) {
+          var p = video.play();
+          if (p && p.catch) p.catch(function() {});
+        }
+      }
+
+      function onSeeked() {
+        if (state !== "restarting") return;
+        // Reveal only once the first frame after the restart is on screen
+        if (typeof video.requestVideoFrameCallback === "function") {
+          video.requestVideoFrameCallback(function() { fadeIn(); });
+        } else {
+          var check = function() {
+            if (state !== "restarting") return;
+            if (video.readyState >= 2 && !video.seeking) fadeIn();
+            else requestAnimationFrame(check);
+          };
+          requestAnimationFrame(check);
+        }
+      }
+
+      function fadeIn() {
+        if (state !== "restarting") return;
+        clearTimers();
+        video.removeEventListener("seeked", onSeeked);
+        state = "fading-in";
+        fade.classList.remove("is-visible");
+        stepTimer = setTimeout(function() {
+          stepTimer = 0;
+          state = "playing";
+        }, FADE_MS);
+      }
+
+      video.addEventListener("timeupdate", scheduleFadeOut);
+
+      // If playback stalls or errors mid-transition, never leave the screen black
+      ["error", "stalled", "abort"].forEach(function(type) {
+        video.addEventListener(type, function() {
+          if (state === "fading-out") {
+            clearTimers();
+            state = "restarting";
+          }
+          if (state === "restarting") fadeIn();
+        });
+      });
+
+      // Pausing (e.g. tab in background) cancels a pending fade
+      video.addEventListener("pause", function() {
+        if (state === "playing") {
+          clearTimeout(fadeTimer);
+          fadeTimer = 0;
+        }
+      });
+
+      // Autoplay can be blocked (e.g. iOS Low Power Mode): the poster frame stays
+      // visible, and the first tap anywhere starts playback.
+      function tryPlay() {
+        if (!video.paused) return;
+        var p = video.play();
+        if (p && p.catch) p.catch(function() {});
+      }
+
+      document.addEventListener("pointerdown", tryPlay, { once: true, passive: true });
+      document.addEventListener("keydown", tryPlay, { once: true });
+    })();
+
+    var colour="#AAAAAA";
+    var sparkles=20;
+
+    var mouseSpeed=0;
+    var lastMouseX=400;
+    var lastMouseY=300;
+    var sparkleSpeedThreshold=4;
+
+    var x=ox=400;
+    var y=oy=300;
+    var swide=800;
+    var shigh=600;
+    var sleft=sdown=0;
+    var tiny=new Array();
+    var star=new Array();
+    var starv=new Array();
+    var starx=new Array();
+    var stary=new Array();
+    var tinyx=new Array();
+    var tinyy=new Array();
+    var tinyv=new Array();
+
+    // Cursor sparkles only make sense with a mouse; skip the loop on touch devices
+    var sparklesEnabled=!window.matchMedia ||
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    window.onload=function() {
+      if (sparklesEnabled && document.getElementById) {
+        var i, rats, rlef, rdow;
+
+        for (var i=0; i<sparkles; i++) {
+          var rats=createDiv(3, 3);
+
+          rats.style.visibility="hidden";
+          document.body.appendChild(tiny[i]=rats);
+
+          starv[i]=0;
+          tinyv[i]=0;
+
+          var rats=createDiv(5, 5);
+
+          rats.style.backgroundColor="transparent";
+          rats.style.visibility="hidden";
+
+          var rlef=createDiv(1, 5);
+          var rdow=createDiv(5, 1);
+
+          rats.appendChild(rlef);
+          rats.appendChild(rdow);
+
+          rlef.style.top="2px";
+          rlef.style.left="0px";
+
+          rdow.style.top="0px";
+          rdow.style.left="2px";
+
+          document.body.appendChild(star[i]=rats);
+        }
+
+        set_width();
+        sparkle();
+      }
+    };
+
+    function sparkle() {
+      var c;
+
+      if ((x!=ox || y!=oy) && mouseSpeed>=sparkleSpeedThreshold) {
+        ox=x;
+        oy=y;
+
+        for (c=0; c<sparkles; c++) {
+          if (!starv[c]) {
+            var offsetX=Math.random()*30-15;
+            var offsetY=Math.random()*30-15;
+
+            star[c].style.left=(starx[c]=x+offsetX)+"px";
+            star[c].style.top=(stary[c]=y+offsetY)+"px";
+
+            star[c].style.clip="rect(0px, 5px, 5px, 0px)";
+            star[c].style.visibility="visible";
+
+            starv[c]=15;
+            break;
+          }
+        }
+      }
+
+      for (c=0; c<sparkles; c++) {
+        if (starv[c]) update_star(c);
+        if (tinyv[c]) update_tiny(c);
+      }
+
+      setTimeout(sparkle, 20);
+    }
+
+    function update_star(i) {
+      if (--starv[i]==7) {
+        star[i].style.clip="rect(1px, 4px, 4px, 1px)";
+      }
+
+      if (starv[i]) {
+        stary[i]+=1+Math.random()*3;
+
+        if (stary[i]<shigh+sdown) {
+          star[i].style.top=stary[i]+"px";
+          starx[i]+=(i%7-3)/3.5;
+          star[i].style.left=starx[i]+"px";
+        } else {
+          star[i].style.visibility="hidden";
+          starv[i]=0;
+          return;
+        }
+      } else {
+        tinyv[i]=15;
+
+        tiny[i].style.top=(tinyy[i]=stary[i])+"px";
+        tiny[i].style.left=(tinyx[i]=starx[i])+"px";
+
+        tiny[i].style.width="2px";
+        tiny[i].style.height="2px";
+
+        star[i].style.visibility="hidden";
+        tiny[i].style.visibility="visible";
+      }
+    }
+
+    function update_tiny(i) {
+      if (--tinyv[i]==7) {
+        tiny[i].style.width="1px";
+        tiny[i].style.height="1px";
+      }
+
+      if (tinyv[i]) {
+        tinyy[i]+=1+Math.random()*3;
+
+        if (tinyy[i]<shigh+sdown) {
+          tiny[i].style.top=tinyy[i]+"px";
+          tinyx[i]+=(i%7-3)/3.5;
+          tiny[i].style.left=tinyx[i]+"px";
+        } else {
+          tiny[i].style.visibility="hidden";
+          tinyv[i]=0;
+          return;
+        }
+      } else {
+        tiny[i].style.visibility="hidden";
+      }
+    }
+
+    document.onmousemove=mouse;
+
+    function mouse(e) {
+      set_scroll();
+
+      var newY=(e)?e.pageY:event.y+sdown;
+      var newX=(e)?e.pageX:event.x+sleft;
+
+      var deltaX=newX-lastMouseX;
+      var deltaY=newY-lastMouseY;
+
+      mouseSpeed=Math.sqrt(
+        deltaX*deltaX +
+        deltaY*deltaY
+      );
+
+      lastMouseX=newX;
+      lastMouseY=newY;
+
+      x=newX;
+      y=newY;
+    }
+
+    function set_scroll() {
+      if (typeof(self.pageYOffset)=="number") {
+        sdown=self.pageYOffset;
+        sleft=self.pageXOffset;
+      } else if (document.body.scrollTop || document.body.scrollLeft) {
+        sdown=document.body.scrollTop;
+        sleft=document.body.scrollLeft;
+      } else if (
+        document.documentElement &&
+        (
+          document.documentElement.scrollTop ||
+          document.documentElement.scrollLeft
+        )
+      ) {
+        sleft=document.documentElement.scrollLeft;
+        sdown=document.documentElement.scrollTop;
+      } else {
+        sdown=0;
+        sleft=0;
+      }
+    }
+
+    window.onresize=set_width;
+
+    function set_width() {
+      if (typeof(self.innerWidth)=="number") {
+        swide=self.innerWidth;
+        shigh=self.innerHeight;
+      } else if (
+        document.documentElement &&
+        document.documentElement.clientWidth
+      ) {
+        swide=document.documentElement.clientWidth;
+        shigh=document.documentElement.clientHeight;
+      } else if (document.body.clientWidth) {
+        swide=document.body.clientWidth;
+        shigh=document.body.clientHeight;
+      }
+    }
+
+    function createDiv(height, width) {
+      var div=document.createElement("div");
+
+      div.style.position="absolute";
+      div.style.height=height+"px";
+      div.style.width=width+"px";
+      div.style.overflow="hidden";
+      div.style.backgroundColor=colour;
+      div.style.pointerEvents="none";
+      div.style.zIndex="9999";
+
+      return div;
+    }
+  </script>
+</body>
+</html>
