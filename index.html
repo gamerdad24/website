@@ -379,6 +379,26 @@
       color: #555555;
     }
 
+    .archive-link {
+      display: table;
+      margin: 0 auto 6px;
+      color: #777777;
+      font-size: 9px;
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        text-shadow 0.2s ease;
+    }
+
+    .archive-link:hover,
+    .archive-link:focus-visible {
+      color: #ffffff;
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.75),
+        0 0 8px rgba(255, 255, 255, 0.40),
+        0 0 12px rgba(255, 255, 255, 0.20);
+    }
+
     @keyframes pageEnter {
       from {
         opacity: 0;
@@ -710,7 +730,13 @@
               href="https://t.me/swibby"
               target="_blank"
               rel="noopener noreferrer"
-            >t.me/swibby</a>
+            >@swibby</a>
+
+            <a
+              href="https://t.me/addstickers/swibby"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Sticker Pack</a>
           </div>
         </div>
 
@@ -747,74 +773,6 @@
               target="_blank"
               rel="noopener noreferrer"
             >vrc.group/111.1111</a>
-          </div>
-        </div>
-
-        <div class="dropdown">
-          <button type="button" class="dropdown-button" aria-expanded="false">APB Info</button>
-
-          <div class="dropdown-menu info-menu">
-            <div class="apb-retired">(Retired)</div>
-
-            <div class="specs-section">
-              <div class="specs-title">Main characters</div>
-
-              <div class="specs-line">
-                <strong>Name:</strong> Swibbiz (R255)
-              </div>
-
-              <div class="specs-line">
-                <strong>Faction:</strong> Enforcer
-              </div>
-
-              <div class="specs-line">
-                <strong>Clan:</strong> 1337
-              </div>
-
-              <div class="specs-line apb-character-gap">
-                <strong>Name:</strong> Lie (R255)
-              </div>
-
-              <div class="specs-line">
-                <strong>Faction:</strong> Criminal
-              </div>
-
-              <div class="specs-line">
-                <strong>Clan:</strong> (no clan)
-              </div>
-            </div>
-
-            <div class="specs-section">
-              <div class="specs-title">Other characters</div>
-
-              <div class="specs-line">
-                Swibbex R255, rate R255, Swibby R255
-              </div>
-
-              <div class="specs-line">
-                suffer R255, slurs R100+, OwO R100+
-              </div>
-            </div>
-
-            <div class="specs-section">
-              <div class="specs-title">Other</div>
-
-              <div class="specs-line">
-                Clothing, Car &amp; Symbol Designer
-              </div>
-
-              <div class="specs-line">
-                6.6K Hours on Record
-              </div>
-
-              <div class="specs-line">
-                RTW Veteran 2010 (Patriot EU2)
-              </div>
-
-              <div class="specs-line">
-                Leader of &lt;1337&gt; on EU &amp; NA
-              </div>
-            </div>
           </div>
         </div>
 
@@ -945,6 +903,8 @@
   </main>
 
   <footer class="footer">
+    <a href="archive.html" class="archive-link">Archive</a>
+
     Copyright © <strong>swib.by</strong> <em>All Rights Reserved</em>
 
     <div class="artist-credit">
