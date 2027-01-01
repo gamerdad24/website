@@ -2,7 +2,9 @@
   "name": "games",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
+  // Serverns adress. Adressen på workers.dev är avstängd.
+  "routes": [{ "pattern": "games.swib.by", "custom_domain": true }],
+  "workers_dev": false,
   // Spelarnas anslutningar loggas inte.
   "observability": { "enabled": false },
   // Hemsidor som får använda servern.
