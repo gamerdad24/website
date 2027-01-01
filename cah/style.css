@@ -62,8 +62,11 @@ button.sub:hover{background:none}button.sub:hover .card{transform:translateY(-4p
 #bar .go{background:var(--bg);color:var(--ink);min-width:150px}
 #bar :focus-visible{outline-color:var(--bg)}
 .clock.hot{background:var(--bg);color:var(--ink);padding:0 8px;border-radius:6px}
-@keyframes in{from{opacity:0;transform:translateY(14px) rotate(2deg)}}
-.new{animation:in .25s ease-out both}
+/* rörelser (se games/shared/fx.js) */
+.card{transition:transform .12s,scale .1s}.hero .card{animation:throw .55s cubic-bezier(.2,.9,.3,1.1) backwards}.hero .card:nth-child(2){animation-delay:.1s}.hero .card:nth-child(3){animation-delay:.2s}.hero .card:nth-child(4){animation-delay:.34s}
+@keyframes throw{from{opacity:0;translate:0 70vh;rotate:40deg}}
+#black u{animation:ink .25s ease-out}@keyframes ink{from{opacity:0}}
+.say{border-radius:8px}
 
 /* slut */
 #over{gap:36px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}

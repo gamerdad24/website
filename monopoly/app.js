@@ -1,10 +1,11 @@
 // Det som är eget för det här spelet. Namn, priser och kort ligger i board.js. Lobby och meny ligger i /games/shared/room.js.
 import { boot, v, act, $, esc, patch, plural, avatar, reactButton } from '../games/shared/room.js';
+import { calm, box, fly, pop, shake, slam, rise, count, vanish, sign, say, confetti } from '../games/shared/fx.js';
 import { gameInfo } from '../games/shared/games.js';
 import { COLORS } from '../games/shared/avatars.js';
 import { TILES, SETS, RAIL, WORDS, money } from './board.js';
 
-const TITLE = gameInfo('monopoly').title, N = TILES.length, still = matchMedia('(prefers-reduced-motion:reduce)');
+const TITLE = gameInfo('monopoly').title, N = TILES.length;
 const who = id => v.players.find(p => p.id === id), seats = () => v.players.filter(p => !p.watch), me = () => who(v.me);
 const name = p => (p?.id === v.me ? 'You' : esc(p?.name)), turn = () => v.players.find(p => p.turn);
 const own = i => v.own[i] && { by: who(v.own[i][0]), h: v.own[i][1], m: !!v.own[i][2] };
@@ -33,36 +34,62 @@ const tiles = TILES.map((t, i) => {
 });
 const houses = h => !h ? '' : `<svg viewBox="0 0 ${h === 5 ? 16 : h * 11} 11" aria-hidden="true">${h === 5 ? '<path d="M1 11V3h3v2h2V1h4v4h2V3h3v8z" fill="#fff" stroke="#111" stroke-width=".8"/>' : Array.from({ length: h }, (_, i) => `<path d="M${i * 11 + 1} 10.400V5l4.500-4 4.500 4v5.400z" fill="#fff" stroke="#111" stroke-width=".8"/>`).join('')}</svg>`;
 function board() {
-  const can = new Set(v.can?.build || []);
+  const can = new Set(v.can?.build || []); let n = 0;
   TILES.forEach((t, i) => {
-    const o = own(i), b = tiles[i], key = [o?.by?.id, o && JSON.stringify(skin[o.by?.id]), o?.h, o?.m, can.has(i), t.k === 'free' && v.pot].join(); if (b._k === key) return; b._k = key;
+    const o = own(i), b = tiles[i], key = [o?.by?.id, o && JSON.stringify(skin[o.by?.id]), o?.h, o?.m, can.has(i), t.k === 'free' && v.pot].join(); if (b._k === key) return; const first = b._k === undefined && v.rolls, had = b._o || {}; b._k = key; b._o = o && { by: o.by?.id, h: o.h, m: o.m };
     b.classList.toggle('m', !!o?.m); b.classList.toggle('can', can.has(i));
     b.querySelector('.ow').innerHTML = o ? face(o.by) : ''; if (t.k === 'street') b.querySelector('.band').innerHTML = houses(o?.h);
     b.querySelector('.pr').textContent = t.k === 'free' && v.pot ? money(v.pot) : t.k === 'tax' ? money(t.n) : t.price && !o ? money(t.price) : '';
     b.setAttribute('aria-label', [t.name, t.price && !o ? `for sale, ${money(t.price)}` : '', o ? `owned by ${o.by?.name}` : '', o?.h ? (o.h === 5 ? WORDS.hotel : plural(o.h, WORDS.house)) : '', o?.m ? 'mortgaged' : ''].filter(Boolean).join(', '));
+    if (!o || first) return; // det som är nytt på rutan stämplas dit
+    if (had.by !== o.by?.id) slam(b.querySelector('.ow'), { delay: v.rolls ? 0 : 300 + n++ * 60 }); else if (had.h !== o.h) slam(b.querySelector('.band svg')); else if (had.m !== o.m && !calm()) b.animate({ scale: ['1 1', '0 1', '1 1'] }, 380);
   });
 }
 // ---------- pjäserna går en ruta i taget ----------
 const shown = {}; let walking = null;
+const token = id => [...$('tokens').children].find(e => e.dataset.id === id);
 function place() {
   const at = {}; for (const p of seats()) if (!p.out && p.id in shown) (at[shown[p.id] + (p.jail && shown[p.id] === 10 ? 'j' : '')] ??= []).push(p);
-  const box = $('tokens');
-  for (const e of [...box.children]) if (!seats().some(p => p.id === e.dataset.id && !p.out)) e.remove();
+  const field = $('tokens');
+  for (const e of [...field.children]) if (!seats().some(p => p.id === e.dataset.id && !p.out)) vanish(e);
   for (const [k, list] of Object.entries(at)) list.forEach((p, n) => {
-    let e = [...box.children].find(e => e.dataset.id === p.id); if (!e) { e = document.createElement('div'); e.dataset.id = p.id; box.append(e); }
+    let e = token(p.id); if (!e) { e = document.createElement('div'); e.dataset.id = p.id; field.append(e); }
     if (e._k !== JSON.stringify(skin[p.id])) { e._k = JSON.stringify(skin[p.id]); e.innerHTML = face(p); }
     const [r, c] = cell(parseInt(k)), m = list.length, w = m > 4 ? 3 : m > 1 ? 2 : 1, dx = (n % w - (w - 1) / 2) * 3, dy = (Math.floor(n / w) - (Math.ceil(m / w) - 1) / 2) * 3;
     e.style.left = mid1(c) + dx + '%'; e.style.top = mid1(r) + dy + '%'; e.classList.toggle('turn', !!p.turn); e.classList.toggle('jail', k.endsWith('j'));
   });
 }
 function walk() {
-  clearTimeout(walking); walking = null; let far = 0;
+  clearTimeout(walking); walking = null; let far = 0; const hop = [];
   for (const p of seats()) {
     const a = shown[p.id]; if (a === p.pos) continue;
     const d = (p.pos - a + N) % N;
-    if (a === undefined || p.jail || p.out || still.matches || document.hidden) shown[p.id] = p.pos; else { shown[p.id] = d >= N - 3 ? (a + N - 1) % N : (a + 1) % N; far = Math.max(far, d); }
+    if (a === undefined || p.jail || p.out || calm()) { shown[p.id] = p.pos; if (a !== undefined && p.jail) carry(p.id); } else { hop.push(p.id); shown[p.id] = d >= N - 3 ? (a + N - 1) % N : (a + 1) % N; far = Math.max(far, d); }
   }
-  place(); if (far) walking = setTimeout(() => { walk(); if (!walking) late(); }, far > 13 ? 50 : 130);
+  place(); if (far && far <= 13) for (const id of hop) token(id)?.firstElementChild.animate({ translate: ['0 0', '0 -42%', '0 0'] }, 130);
+  if (far) walking = setTimeout(() => { walk(); if (!walking) { const t = turn(); pop(tiles[t?.pos]?.querySelector('.ic'), { size: 1.5 }); late(); } }, far > 13 ? 50 : 130);
+}
+// Till skamvrån går man inte: man blir buren dit genom luften.
+function carry(id) {
+  const e = token(id); if (!e || calm()) return; e.classList.add('far'); setTimeout(() => e.classList.remove('far'), 700);
+  e.firstElementChild.animate({ scale: [1, 2, 1], rotate: ['0deg', '360deg'] }, { duration: 650, easing: 'ease-in-out' }); shake(tiles[10].querySelector('.ic'), { delay: 620 }); sign('🚨', box($('mid')), { size: 90 });
+}
+
+// ---------- pengarna ----------
+// purse är summan som står på sidan. Den ändras först när pjäsen är framme, så att man inte ser hyran innan man har gått.
+const purse = {}, line = id => [...$('folks').children].map(e => e.firstElementChild).find(e => e.dataset.id === id);
+function folks() {
+  patch('folks', seats().map(p => `<li><button data-act="who" data-id="${esc(p.id)}" data-k="w${esc(p.id)}" class="${p.turn ? 'turn' : ''}${p.out ? ' out' : ''}${p.on ? '' : ' off'}${mine(p).length || p.jail || !p.on ? '' : ' bare'}">${face(p)}<b>${name(p)}</b><span>${p.out ? 'broke' : money(purse[p.id] ?? p.cash)}</span><i>${mine(p).map(i => dot(i, v.own[i][2] ? 'm' : '')).join('')}</i>${!p.on && !p.out ? '<em>away</em>' : p.jail ? `<em>in ${WORDS.jail}</em>` : ''}</button></li>`).join(''));
+}
+function pay() {
+  const diff = seats().map(p => ({ p, a: purse[p.id] ?? p.cash, n: p.cash - (purse[p.id] ?? p.cash) })).filter(d => d.n), face = p => box(line(p.id)?.querySelector('.av'));
+  for (const p of seats()) purse[p.id] = p.cash;
+  folks();
+  for (const { p, a, n } of diff) { // lappen täcker aldrig summan: till vänster om den på datorn, över namnet på mobilen
+    const e = line(p.id)?.querySelector('span'), r = box(e), all = box(line(p.id)), wide = innerWidth > 900; if (!r) continue; if (!p.out) count(e, a, p.cash, money);
+    say((n > 0 ? '+' : '') + money(n), wide ? { left: r.left - 54, top: r.top, width: 0, height: r.height } : all, n > 0 ? 'good' : 'bad', { up: wide ? 0 : all.height / 2 - 3 });
+  }
+  for (const d of diff) if (d.n < 0) for (const q of diff) if (q.n > 0) for (let i = 0; i < 3; i++) fly('💵', face(d.p), face(q.p), { ms: 520, delay: i * 110, turn: 40 }); // från den som betalar till den som får
 }
 
 // ---------- lagfart: kortet för en ruta ----------
@@ -82,7 +109,7 @@ const die = n => `<svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-15" 
 function game() {
   skin = skins();
   patch('tools', `${v.ends !== null ? `<p>${v.ends} min left</p>` : ''}${reactButton}<button data-act="menu" data-k="menu">Menu</button>`);
-  patch('folks', seats().map(p => `<li><button data-act="who" data-id="${esc(p.id)}" data-k="w${esc(p.id)}" class="${p.turn ? 'turn' : ''}${p.out ? ' out' : ''}${p.on ? '' : ' off'}${mine(p).length || p.jail || !p.on ? '' : ' bare'}">${face(p)}<b>${name(p)}</b><span>${p.out ? 'broke' : money(p.cash)}</span><i>${mine(p).map(i => dot(i, v.own[i][2] ? 'm' : '')).join('')}</i>${!p.on && !p.out ? '<em>away</em>' : p.jail ? `<em>in ${WORDS.jail}</em>` : ''}</button></li>`).join(''));
+  folks();
   board(); walk();
   patch('dice', v.dice ? `<div data-n="${v.rolls}" role="img" aria-label="Dice: ${v.dice.join(' and ')}">${v.dice.map(die).join('')}</div>` : '');
   offers(); props();
@@ -91,7 +118,7 @@ function game() {
 }
 // Det som ska vänta tills pjäsen är framme.
 function late() {
-  if (v?.phase !== 'play') return;
+  if (v?.phase !== 'play') return; pay();
   const i = v.auction ? v.auction.i : v.step === 'buy' ? turn()?.pos : null;
   patch('mid-top', i !== null && i !== undefined ? `<div data-n="${v.rolls}">${deed(i)}</div>` : v.card ? `<div class="card ${v.card.k}" data-n="${v.rolls}"><b>${TILES.find(t => t.k === v.card.k).icon} ${TILES.find(t => t.k === v.card.k).name}</b><p>${v.card.t}</p>${v.card.cash ? `<strong>${v.card.cash > 0 ? '+' : ''}${money(v.card.cash)}</strong>` : ''}</div>` : `<div class="logo">${toy(TITLE)}</div>`);
   patch('log', v.log.slice(-6).map(l => `<li>${esc(l.t)}</li>`).join('')); $('log').scrollTop = 1e4;
@@ -166,6 +193,21 @@ function over() {
     ${v.host ? '<button class="go" data-act="lobby">Play again or switch game</button>' : '<p>The host can start a new game.</p>'}<button class="plain" data-act="leave">Leave the room</button></section>`);
 }
 
+// Det som inte sköts av brädet, pjäserna och pengarna här ovanför (se games/shared/fx.js).
+function moves(o) {
+  const was = id => o.players.find(p => p.id === id);
+  if (v.phase === 'over') {
+    if (o.phase === 'over') return;
+    rise(document.querySelectorAll('#over .toy i'), { y: -90, step: 60, ms: 420 }); rise(document.querySelectorAll('#over li'), { delay: 400, step: 110 }); return confetti(['#ff3b3f', '#ffd21f', '#25b550', '#35c3f3', '#ff8a1f', '#b04be0'], { delay: 200 });
+  }
+  if (o.phase !== 'play') return rise($('folks').children, { step: 70 });
+  for (const p of seats()) { if (p.out && !was(p.id)?.out) shake(line(p.id)); if (p.turn && !was(p.id)?.turn) pop(line(p.id), { size: 1.05 }); }
+  if (v.rolls !== o.rolls && v.dice[0] === v.dice[1]) for (const e of document.querySelectorAll('#dice svg')) pop(e, { delay: 560, size: 1.35 });
+  if (v.auction && !o.auction) sign('🔨', box($('mid')), { size: 110, spin: 70 });
+  if (v.auction?.by && v.auction.bid !== o.auction?.bid) { pop(line(v.auction.by), { size: 1.05 }); say(money(v.auction.bid), box(line(v.auction.by)?.querySelector('.av')), 'bid'); }
+  v.offers.forEach((x, i) => { if (!o.offers.some(y => y.id === x.id)) rise([$('offers').children[i]], { y: 50 }); });
+}
+
 const menuAct = a => () => { act(a); $('d-menu').close(); }, simple = ['roll', 'bail', 'pass', 'buy', 'decline', 'end', 'nobid'];
 boot({
   id: 'monopoly', titleHtml: toy(TITLE), lead: 'Roll, buy everything and make your friends pay rent for the sandbox.',
@@ -187,16 +229,16 @@ boot({
     ['timer', 'Time to think', 'When it runs out, the game decides for you.', [[0, 'No limit'], [30, '30 sec'], [60, '60 sec'], [120, '2 min']]],
   ],
   botText: 'They buy, build, bid and trade.',
-  game, over,
-  update() { if (v.phase !== 'play') { for (const k in shown) delete shown[k]; $('tokens').textContent = ''; for (const d of ['d-tile', 'd-trade', 'd-who']) if ($(d).open) $(d).close(); } },
-  reset() { clearTimeout(walking); walking = null; for (const k in shown) delete shown[k]; $('tokens').textContent = ''; },
+  game, over, moves,
+  update() { if (v.phase !== 'play') { for (const x of [shown, purse]) for (const k in x) delete x[k]; $('tokens').textContent = ''; for (const d of ['d-tile', 'd-trade', 'd-who']) if ($(d).open) $(d).close(); } },
+  reset() { clearTimeout(walking); walking = null; for (const x of [shown, purse]) for (const k in x) delete x[k]; $('tokens').textContent = ''; },
   turn: () => v.mine || !!v.debt,
   hostMenu: () => v.phase === 'play' ? '<button data-act="hurry">Stop waiting, let the game decide</button>' : '',
   actions: {
     ...Object.fromEntries(simple.map(a => [a, () => act({ do: a })])),
     bid: d => act({ do: 'bid', n: +d.n }), own: d => act({ do: d.do, i: +d.i }), yes: d => act({ do: 'yes', id: d.id }), no: d => act({ do: 'no', id: d.id }), hurry: menuAct({ do: 'hurry' }),
     broke: () => { if (confirm('Give up? You are out of the game and everything you own goes to the one you owe.')) act({ do: 'broke' }); },
-    raise: () => $('props').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' }),
+    raise: () => $('props').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }),
     tile: d => { tile(+d.i); if ($('d-who').open) $('d-who').close(); if (!$('d-tile').open) $('d-tile').showModal(); },
     who: d => { const p = who(d.id); patch('who-b', `<h2>${face(p)}${esc(p.name)}</h2><p>${p.out ? 'Out of the game.' : `${money(p.cash)} in cash, ${money(p.worth)} in total.`}${p.passes ? ` Has a ${WORDS.pass}.` : ''}</p><ul>${list(p)}</ul>${!p.out && p.id !== v.me && !v.watch && !me().out ? `<button class="go" data-act="trade" data-id="${esc(p.id)}">Trade with ${esc(p.name)}</button>` : ''}`); $('d-who').showModal(); },
     trade: d => { $('trade-e').textContent = ''; trade(d.id); if ($('d-who').open) $('d-who').close(); $('d-trade').showModal(); }, with: d => trade(d.id), send,

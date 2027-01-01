@@ -17,6 +17,7 @@ button{font-weight:700}
 .fan svg{width:100%;height:100%;filter:drop-shadow(0 6px 0 #0003)}
 .fan div:nth-child(1){transform:rotate(-34deg)}.fan div:nth-child(2){transform:rotate(-17deg)}.fan div:nth-child(4){transform:rotate(17deg)}.fan div:nth-child(5){transform:rotate(34deg)}
 .hero .fan{translate:0 8%}
+.fan div{animation:fan .6s cubic-bezier(.2,.9,.3,1.2) backwards}#over .fan div{animation-delay:.6s}@keyframes fan{from{transform:none}}
 
 /* lobby */
 .code{font-family:var(--big);font-weight:400}
@@ -47,11 +48,10 @@ input[type=checkbox]:checked::after{border-color:#fff}
 #deck button:disabled{opacity:1}#deck svg,#pile svg,#hand svg{display:block;width:100%}
 #deck button:not(:disabled):hover{transform:translateY(-4px)}
 .pend{position:absolute;inset:auto -16px -12px auto;font:400 30px/1 var(--big);background:#fff;color:#c9161d;padding:9px 12px;border-radius:12px;border:3px solid #c9161d}
-#pile{position:relative;width:clamp(128px,19vh,190px);aspect-ratio:2/3}
+#pile{position:relative;z-index:1;width:clamp(128px,19vh,190px);aspect-ratio:2/3}
 #pile div{position:absolute;inset:0}#pile svg{filter:drop-shadow(0 2px 0 #0004)}
 #pile .t0{transform:rotate(-13deg) translate(-7%,2%)}#pile .t1{transform:rotate(8deg) translate(6%,-2%)}#pile .t2{transform:rotate(-4deg) translate(-3%,-3%)}#pile .t3{transform:rotate(15deg) translate(7%,3%)}#pile .t4{transform:rotate(3deg)}
-#pile .top{transform:rotate(-2deg);animation:land .22s ease-out}
-@keyframes land{from{transform:translateY(38%) rotate(9deg) scale(1.12);opacity:.3}}
+#pile .top{transform:rotate(-2deg)}
 #info{display:grid;gap:12px;align-content:center;max-width:330px}
 #color{display:flex;align-items:center;gap:10px;font:400 30px/1 var(--big)}#color svg{width:46px;height:46px;flex:none}
 #log{display:grid;gap:5px;font-size:16px;line-height:1.35}#log li:not(:last-child){opacity:.72}#log li:last-child{font-weight:600}
@@ -59,13 +59,11 @@ input[type=checkbox]:checked::after{border-color:#fff}
 #hand{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;--w:clamp(84px,13.5vh,116px);padding:12px 0 6px}
 #hand:empty{display:none}
 #hand[data-size="2"]{--w:clamp(72px,10vh,92px);gap:8px}#hand[data-size="3"]{--w:clamp(60px,8vh,74px);gap:6px}#hand[data-size="4"]{--w:clamp(50px,6.5vh,60px);gap:5px}
-#hand button{width:var(--w);min-height:0;padding:0;border:0;border-radius:calc(var(--w)*.13);background:none;transition:transform .12s}
+#hand button{width:var(--w);min-height:0;padding:0;border:0;border-radius:calc(var(--w)*.13);background:none;transition:transform .12s,scale .1s}
 #hand button:disabled{opacity:1}
 .mine #hand .no{filter:brightness(.62) saturate(.8)}
 #hand .ok{transform:translateY(-8px);box-shadow:0 5px 0 #0004}#hand .ok:hover{transform:translateY(-16px)}
 #hand .drawn{outline:4px solid #fff;outline-offset:3px}
-#hand .new{animation:deal .25s ease-out}
-@keyframes deal{from{transform:translateY(50px);opacity:0}}
 #bar{position:sticky;bottom:0;margin:0 calc(-1*max(4vw,16px));padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--night);color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:76px;z-index:2}
 /* Spelet är högst 1320px brett: fyll ut raden till skärmens kanter. */
 @media(min-width:1321px){#bar{box-shadow:1300px 0 var(--night),-1300px 0 var(--night),2600px 0 var(--night),-2600px 0 var(--night)}}
@@ -75,6 +73,9 @@ input[type=checkbox]:checked::after{border-color:#fff}
 #bar .go,#bar .go:hover{background:#fff;color:var(--night)}
 #bar .call,#bar .call:hover{background:#ffc21a;border-color:#ffc21a;color:var(--night);font:400 22px/1 var(--big)}
 #bar :focus-visible{outline-color:#ffc21a}
+
+/* lapparna som stiger upp (se games/shared/fx.js) */
+.say{font:400 20px/1.2 var(--big)}.say.bad{background:#fff;color:#c9161d;box-shadow:0 0 0 3px #c9161d}.say.call{background:#ffc21a;color:var(--night);box-shadow:0 0 0 3px var(--night)}
 
 /* rundan slut */
 #res{flex:1;display:grid;gap:14px;align-content:start;padding-top:10px}

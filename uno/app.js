@@ -1,8 +1,9 @@
 // Det som är eget för det här spelet. Lobby, anslutning och meny ligger i /games/shared/room.js.
 import { boot, v, act, $, esc, patch, plural, avatar, reactButton } from '../games/shared/room.js';
+import { box, rects, from, fly, pop, shake, rise, sign, say, confetti } from '../games/shared/fx.js';
 import { svg, back, colorIcon, label, COLORS, NAMES } from './cards.js';
 
-let seen = new Set(), pend = null; // pend: kortet som väntar på färg eller spelare
+let pend = null; // pend: kortet som väntar på färg eller spelare
 const who = id => v.players.find(p => p.id === id);
 const seats = () => v.players.filter(p => !p.watch);
 const tilt = id => 't' + (id.charCodeAt(0) + id.charCodeAt(1)) % 5;
@@ -14,7 +15,7 @@ function game() {
   const end = v.phase !== 'play', turn = seats().find(p => p.turn), top = v.top;
   patch('tools', `${reactButton}<button data-act="menu" data-k="menu">Menu</button>`);
   $('seats').dataset.dir = v.dir;
-  patch('seats', seats().map(p => `<li class="${p.turn ? 'turn' : ''}${p.on ? '' : ' off'}${p.n === 1 && !end ? ' one' : ''}"><div>${avatar(p.av)}<b aria-label="${plural(p.n, 'card')}">${p.n}</b></div><span>${p.id === v.me ? 'You' : esc(p.name)}</span><i>${!p.on ? 'away' : p.n === 1 && p.called && !end ? 'last card!' : wins() ? (v.set.goal > 1 ? plural(p.wins, 'win') : '') : p.score + ' p'}</i></li>`).join(''));
+  patch('seats', seats().map(p => `<li data-id="${esc(p.id)}" class="${p.turn ? 'turn' : ''}${p.on ? '' : ' off'}${p.n === 1 && !end ? ' one' : ''}"><div>${avatar(p.av)}<b aria-label="${plural(p.n, 'card')}">${p.n}</b></div><span>${p.id === v.me ? 'You' : esc(p.name)}</span><i>${!p.on ? 'away' : p.n === 1 && p.called && !end ? 'last card!' : wins() ? (v.set.goal > 1 ? plural(p.wins, 'win') : '') : p.score + ' p'}</i></li>`).join(''));
   $('game').classList.toggle('end', end);
   $('game').classList.toggle('mine', v.mine);
   if (end) return result();
@@ -28,8 +29,7 @@ function game() {
 
   const n = v.hand.length, sort = [...v.hand].sort((a, b) => 'rbgyw'.indexOf(a.c) - 'rbgyw'.indexOf(b.c) || (a.k > b.k ? 1 : a.k < b.k ? -1 : 0));
   $('hand').dataset.size = n > 20 ? 4 : n > 14 ? 3 : n > 8 ? 2 : 1;
-  patch('hand', sort.map(k => `<button class="${k.ok ? 'ok' : 'no'}${seen.has(k.id) ? '' : ' new'}${k.id === v.drawn ? ' drawn' : ''}" data-act="card" data-id="${esc(k.id)}" data-k="${esc(k.id)}" aria-label="${label(k)}"${k.ok ? '' : ' disabled'}>${svg(k)}</button>`).join(''));
-  seen = new Set(v.hand.map(k => k.id));
+  patch('hand', sort.map(k => `<button class="${k.ok ? 'ok' : 'no'}${k.id === v.drawn ? ' drawn' : ''}" data-act="card" data-id="${esc(k.id)}" data-k="${esc(k.id)}" aria-label="${label(k)}"${k.ok ? '' : ' disabled'}>${svg(k)}</button>`).join(''));
   bar(turn);
 }
 function bar(turn) {
@@ -58,6 +58,54 @@ function over() {
   patch('over', `<section><h1>${w?.id === v.me ? 'You win!' : `${esc(w?.name)} wins!`}</h1><ol>${[w, ...r.filter(p => p !== w)].filter(Boolean).map(p => `<li>${avatar(p.av)}<span>${esc(p.name)}</span><b>${wins() ? (v.set.goal > 1 ? plural(p.wins, 'win') : p.won ? 'no cards left' : plural(p.n, 'card') + ' left') : p.score + ' points'}</b></li>`).join('')}</ol>
     ${v.host ? '<button class="go" data-act="lobby">Play again or switch game</button>' : '<p>The host can start a new game.</p>'}<button class="plain" data-act="leave">Leave the room</button></section>
     <div class="fan" aria-hidden="true">${[v.top, ...v.under].filter(Boolean).slice(0, 4).map(k => `<div>${svg(k)}</div>`).join('')}</div>`);
+}
+
+// ---------- rörelser (se games/shared/fx.js) ----------
+const ring = (c, t) => `<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#1f1b2b" stroke-width="6"/><g fill="none" stroke="${c}" stroke-width="11">${t}</g></svg>`;
+const SKIP = ring('#c9161d', '<circle r="25"/><path d="M-17 17 17-17"/>');
+const TURN = ring('#1f1b2b', '<path d="M-25-3A25 25 0 0 1 17-18M25 3A25 25 0 0 1-17 18"/><path d="M27-29 23-7 6-21zM-27 29-23 7-6 21z" fill="#1f1b2b" stroke="none"/>');
+const measure = () => ({ hand: rects('#hand button'), seats: rects('#seats li', '.av'), pile: box($('pile')) });
+function moves(o, at) {
+  const list = seats(), m = list.length, was = id => o.players.find(p => p.id === id), li = id => [...$('seats').children].find(e => e.dataset.id === id), av = id => box(li(id)?.querySelector('.av')) || at.seats.get(id);
+  const hand = [...$('hand').children], top = $('pile').lastElementChild, deck = box($('deck').firstElementChild);
+  if (v.phase === 'play' && (o.phase !== 'play' || o.round !== v.round)) { // ny runda: korten delas ut
+    hand.forEach((e, i) => from(e, deck, { delay: i * 55, turn: -30 }));
+    list.filter(p => p.id !== v.me).forEach((p, i) => { for (let n = 0; n < 3; n++) fly(back, deck, av(p.id), { delay: n * 140 + i * 45 }); });
+    return from(top, deck, { delay: 480, turn: -90 });
+  }
+  if (o.phase !== 'play') return;
+
+  // Vem la kortet, och varifrån kom det?
+  const log = v.top?.id !== o.top?.id && v.log.findLast(l => l.card), text = log?.t || '';
+  const by = log && (list.find(p => text.startsWith(p.name + ' jumped in with ')) || list.find(p => was(p.id)?.turn)), src = by && (at.hand.get(v.top.id) || av(by.id));
+  if (v.phase !== 'play') return finale(src, at.pile);
+  for (const e of hand) from(e, at.hand.get(e.dataset.id), { ms: 220 }); // resten av handen glider ihop
+  let pairs = null;
+  if (by) {
+    from(top, src, { turn: at.hand.has(v.top.id) ? 8 : -40 });
+    const name = text.match(/ and swapped hands with (.+)\.$/)?.[1], other = name && list.find(p => p.name === name);
+    pairs = other ? [[by, other], [other, by]] : text.endsWith('Everyone passes their hand on.') ? list.map((p, i) => [list[(i - v.dir + m) % m], p]) : null;
+    if (v.top.k === 'skip') { const q = list[(list.indexOf(by) + v.dir + m) % m]; sign(SKIP, av(q.id), { size: 62, delay: 260 }); shake(li(q.id), { delay: 320 }); }
+    if (v.top.k === 'rev') { sign(TURN, box($('pile')), { size: 118, spin: v.dir * 270, delay: 240 }); for (const e of $('seats').children) e.animate({ rotate: ['180deg', '0deg'] }, { duration: 450, delay: 240, fill: 'backwards', easing: 'ease-in-out', pseudoElement: '::before' }); }
+  }
+  const fresh = hand.filter(e => !o.hand.some(k => k.id === e.dataset.id));
+  if (pairs) for (const [a, b] of pairs) { if (b.id === v.me) fresh.forEach((e, i) => from(e, av(a.id), { ms: 420, delay: 260 + i * 35 })); else for (let n = 0; n < 3; n++) fly(back, av(a.id), av(b.id), { ms: 520, delay: 260 + n * 70 }); }
+  else for (const p of list) { // den som fick fler kort än den hade drog dem från högen
+    const n = p.n - (was(p.id)?.n ?? p.n) + (p === by ? 1 : 0); if (n < 1) continue;
+    if (p.id === v.me) fresh.forEach((e, i) => from(e, deck, { delay: i * 75, turn: -20 }));
+    else { for (let i = 0; i < Math.min(n, 6); i++) fly(back, deck, av(p.id), { delay: i * 85 }); pop(li(p.id)?.querySelector('b'), { delay: 330, size: 1.5 }); }
+    if (n > 1) { say(`+${n}`, av(p.id), 'bad', { delay: 250 }); shake(li(p.id), { delay: 300 }); }
+  }
+  if (v.color !== o.color) pop($('color').firstElementChild, { delay: 200, size: 1.45 });
+  if (v.pend > o.pend) pop($('deck').querySelector('.pend'), { delay: 240, size: 1.7 });
+  for (const p of list) { if (p.called && !was(p.id)?.called) say('Last card!', av(p.id), 'call'); if (p.turn && !was(p.id)?.turn) pop(li(p.id), { delay: 180, size: 1.1 }); }
+  if (v.mine && !o.mine) rise([$('bar').firstElementChild], { y: 10 });
+}
+// Rundan är slut: det sista kortet får landa innan resultatet kommer fram.
+function finale(src, pile) {
+  if (src) fly(svg(v.top), src, pile, { ms: 340, hold: 420, turn: -20 });
+  const delay = src ? 640 : 0;
+  rise($(v.phase === 'over' ? 'over' : 'res').querySelectorAll('h1,.lead,li'), { delay, step: 70 }); confetti(['#e0262d', '#1763d9', '#12853f', '#ffc21a', '#fff'], { delay });
 }
 
 // ---------- lägga kort ----------
@@ -95,12 +143,12 @@ boot({
     ['goal', 'The game ends after', '', [[1, 'One round'], [3, '3 wins'], [200, '200 points'], [500, '500 points']]],
     ['timer', 'Time per turn', 'When it runs out, you draw and pass.', [[0, 'No limit'], [15, '15 sec'], [30, '30 sec'], [60, '60 sec']]],
   ],
-  game, over,
+  game, over, measure, moves,
   update(changed) {
     if (v.phase === 'lobby') delete document.body.dataset.color;
     if (pend && (changed || !v.hand?.find(k => k.id === pend.id)?.ok)) closeAll();
   },
-  reset() { seen.clear(); closeAll(); delete document.body.dataset.color; },
+  reset() { closeAll(); delete document.body.dataset.color; },
   turn: () => v.mine,
   hostMenu: () => v.phase === 'play' ? '<button data-act="hurry">Stop waiting, draw for the player</button>' : '',
   actions: {

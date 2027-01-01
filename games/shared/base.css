@@ -92,4 +92,18 @@ dialog h2{font-size:28px;margin-bottom:8px}dialog .row{margin-top:18px}
   #home .intro{max-width:none;padding:20px max(5vw,16px) 28px;justify-self:stretch}
   #lobby,#over{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#floats div{animation:none!important}}
+/* rörelser. Kopiorna som flyger ligger i #fx, ett eget lager som man kan klicka igenom (se fx.js). */
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+#fx>div{position:absolute;left:0;top:0}
+.fly svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px #0005)}.fly.full>*{height:100%;aspect-ratio:auto}
+.sign{display:grid;place-items:center;line-height:1}.sign svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 5px #0006)}
+.say{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;line-height:1.2;padding:5px 12px;border-radius:20px;white-space:nowrap;box-shadow:0 0 0 2px var(--bg)}
+button{transition:scale .1s}button:not(:disabled):active{scale:.96}
+body:not([data-screen=home]) main{animation:show .25s ease-out}
+dialog[open]{animation:open .2s cubic-bezier(.2,.8,.3,1)}dialog[open]::backdrop{animation:show .2s ease-out}
+#rx-pop{animation:open .16s ease-out}
+.clock.hot{animation:tick 1s infinite}
+@keyframes show{from{opacity:0}}
+@keyframes open{from{opacity:0;scale:.92;translate:0 14px}}
+@keyframes tick{15%{scale:1.22}40%{scale:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}#floats div{animation:none!important}dialog[open]::backdrop{animation:none}}

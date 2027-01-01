@@ -1,8 +1,9 @@
 // CAH: det som är eget för det här spelet. Lobby, anslutning och meny ligger i /games/shared/room.js.
 import { boot, v, act, $, esc, patch, toast, copy, store, plural, names, avatar, reactButton } from '../games/shared/room.js';
+import { box, rects, from, fly, flip, pop, rise, say, confetti } from '../games/shared/fx.js';
 import { parseList, fill, fillText, cap, MAX_OWN } from './cards.js';
 
-let sel = [], pickSub = null, seen = new Set(), sent = false;
+let sel = [], pickSub = null, sent = false;
 
 // ---------- kort ----------
 const size = t => t.length > 95 ? ' l' : t.length > 52 || /[^\s-]{13}/.test(t) ? ' m' : '';
@@ -61,7 +62,7 @@ function lobby() {
 function game() {
   const czar = v.players.find(p => p.czar), res = v.phase === 'result', winner = res && v.subs.find(s => s.win), seats = v.players.filter(p => !p.watch);
   patch('tools', `${reactButton}<button data-act="menu" class="menu" data-k="menu">Menu</button>`);
-  patch('score', [...seats].sort((a, b) => b.score - a.score).map(p => `<li class="${p.czar ? 'czar' : ''}${p.won ? ' won' : ''}${p.on ? '' : ' off'}">${avatar(p.av)}<b>${p.score}</b><div>${esc(p.name)}${p.id === v.me ? ' (you)' : ''}<br><i>${!p.on ? 'away' : p.czar ? 'judge' : p.won ? 'won the round' : v.phase === 'play' ? (p.done ? 'has played' : 'thinking') : 'points'}</i></div></li>`).join(''));
+  patch('score', [...seats].sort((a, b) => b.score - a.score).map(p => `<li data-id="${esc(p.id)}" class="${p.czar ? 'czar' : ''}${p.won ? ' won' : ''}${p.on ? '' : ' off'}">${avatar(p.av)}<b>${p.score}</b><div>${esc(p.name)}${p.id === v.me ? ' (you)' : ''}<br><i>${!p.on ? 'away' : p.czar ? 'judge' : p.won ? 'won the round' : v.phase === 'play' ? (p.done ? 'has played' : 'thinking') : 'points'}</i></div></li>`).join(''));
   const answer = winner ? winner.cards : v.phase !== 'play' ? null : sel.length ? sel : v.played;
   patch('black', blackCard(v.black, answer?.map(k => k.t)));
 
@@ -85,9 +86,8 @@ function game() {
   const can = v.phase === 'play' && !v.czar && !v.played;
   patch('hand', v.phase === 'play' && !v.played && !v.watch ? `<h2>${v.czar ? 'Your hand (you sit this one out)' : 'Your hand'}</h2>` + v.hand.map(k => {
     const at = sel.findIndex(s => s.id === k.id);
-    return `<button class="card${size(k.t)}${at >= 0 ? ' sel' : ''}${seen.has(k.id) ? '' : ' new'}" data-act="card" data-id="${esc(k.id)}" data-k="c${esc(k.id)}" aria-pressed="${at >= 0}"${can ? '' : ' disabled'}>${face(k)}${at >= 0 && v.pick > 1 ? `<b class="nr">${at + 1}</b>` : ''}</button>`;
+    return `<button class="card${size(k.t)}${at >= 0 ? ' sel' : ''}" data-act="card" data-id="${esc(k.id)}" data-k="c${esc(k.id)}" aria-pressed="${at >= 0}"${can ? '' : ' disabled'}>${face(k)}${at >= 0 && v.pick > 1 ? `<b class="nr">${at + 1}</b>` : ''}</button>`;
   }).join('') : '');
-  seen = new Set(v.hand.map(k => k.id));
   bar(czar);
 }
 function bar(czar) {
@@ -114,8 +114,45 @@ function over() {
 function toggle(id) {
   const at = sel.findIndex(s => s.id === id), k = v.hand.find(k => k.id === id); if (!k) return;
   if (at >= 0) sel.splice(at, 1); else { if (sel.length >= v.pick) sel.pop(); sel.push({ id, t: k.t }); }
-  game();
+  game(); if (at < 0) pop(document.querySelector('#hand .sel[data-id="' + CSS.escape(id) + '"]'), { size: 1.06, ms: 220 });
 }
+// ---------- rörelser (se games/shared/fx.js) ----------
+const BACK = '<div class="card back"></div>';
+const answers = () => [...document.querySelectorAll('#table .sub')];
+function measure() {
+  const cards = rects('#hand .card'); if (v.phase === 'play' && v.played) answers()[0]?.querySelectorAll('.card').forEach((e, i) => cards.set(v.played[i]?.id, box(e)));
+  return { cards, score: rects('#score li') };
+}
+function moves(o, at) {
+  const li = id => [...$('score').children].find(e => e.dataset.id === id), was = id => o.players.find(p => p.id === id), black = $('black').firstElementChild, hand = [...document.querySelectorAll('#hand .card')];
+  if (v.phase === 'over') {
+    if (o.phase === 'over') return;
+    rise(document.querySelectorAll('#over h1,#over li'), { step: 80 }); rise(document.querySelectorAll('.best .card'), { delay: 300, step: 70, y: 40 });
+    return confetti(['var(--ink)', 'var(--soft)', 'var(--rule)'], { delay: 200 });
+  }
+  const avatars = rects('#score li', '.av'); // mäts innan raden börjar glida
+  for (const e of $('score').children) from(e, at.score.get(e.dataset.id), { ms: 420, keep: true }); // den som får poäng kliver fram i raden
+  if (v.phase === 'play' && (o.phase !== 'play' || o.round !== v.round)) { // ny runda
+    flip(black, '<div class="card b"></div>'); return rise(hand, { delay: 160, step: 40, y: 60 });
+  }
+  if (v.phase === 'play') {
+    const mine = answers()[0]?.querySelectorAll('.card');
+    if (v.played && !o.played) mine?.forEach((e, i) => from(e, at.cards.get(v.played[i].id), { ms: 420, delay: i * 90 }));
+    if (!v.played) { // nya kort på handen, eller ett svar som togs tillbaka
+      const fresh = hand.filter(e => !at.cards.has(e.dataset.id)); rise(fresh, { step: 40, y: 60 });
+      for (const e of hand) from(e, at.cards.get(e.dataset.id));
+    }
+    // Andras svar läggs på det svarta kortet, med baksidan upp.
+    const b = box(black), spot = b && { left: b.right - 62, top: b.bottom - 58, width: 50, height: 70 };
+    for (const p of v.players) if (p.done && !was(p.id)?.done) { const e = li(p.id)?.querySelector('.av'); pop(e); if (p.id !== v.me) fly(BACK, avatars.get(p.id), spot, { ms: 480, turn: -60 }); }
+  } else if (o.phase === 'play') answers().forEach((s, i) => s.querySelectorAll('.card').forEach(e => from(e, box(black), { ms: 420, delay: i * 90, turn: -14, keep: true })));
+  if (v.phase !== 'play') v.subs.forEach((s, i) => { if (s.cards && Array.isArray(o.subs) && !o.subs[i]?.cards) answers()[i]?.querySelectorAll('.card').forEach((e, n) => flip(e, BACK, { delay: n * 160 })); });
+  if (v.phase === 'result' && o.phase !== 'result') {
+    pop(document.querySelector('#table .win'), { size: 1.08, ms: 520, delay: 120 }); rise([$('table').querySelector('h2')], { y: -14 });
+    for (const p of v.players) if (p.won) { const e = li(p.id); pop(e, { size: 1.12, delay: 420 }); say('+1', avatars.get(p.id), '', { delay: 420, up: 8 }); }
+  }
+}
+
 const menuAct = a => () => { act(a); $('d-menu').close(); };
 
 const HEROES = [
@@ -136,13 +173,13 @@ boot({
     ['timer', 'Time to think', 'When it runs out, chance decides.', [[0, 'No limit'], [45, '45 sec'], [60, '60 sec'], [90, '90 sec'], [120, '2 min']]],
   ],
   botText: 'They play random cards and never judge.',
-  lobby, game, over,
+  lobby, game, over, measure, moves,
   update(changed) {
     if (changed) { pickSub = null; if (v.phase !== 'play') sel = []; }
     if (v.phase === 'lobby') return;
     sel = v.czar || v.played ? [] : sel.filter(s => v.hand.some(k => k.id === s.id));
   },
-  reset() { sel = []; pickSub = null; seen.clear(); sent = false; },
+  reset() { sel = []; pickSub = null; sent = false; },
   turn: () => (v.phase === 'play' && !v.czar && !v.played) || (v.phase === 'judge' && v.czar),
   menu: () => v.phase === 'play' && !v.watch && !v.czar && !v.played ? `<button data-act="swap"${v.players.find(p => p.id === v.me).score ? '' : ' disabled'}>Swap your whole hand (costs 1 point)</button>` : '',
   hostMenu: () => `<button data-act="mine">Add your own cards</button>${['play', 'judge'].includes(v.phase) ? '<button data-act="hurry">Stop waiting, let chance decide</button><button data-act="skip">Skip this round</button>' : ''}`,

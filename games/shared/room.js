@@ -4,6 +4,7 @@
 import { Link, createRoom, cleanCode } from './net.js';
 import { FIGURES, COLORS, avatar } from './avatars.js';
 import { GAMES, gameInfo } from './games.js';
+import { calm, rise, pop } from './fx.js';
 
 export const $ = id => document.getElementById(id);
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -106,7 +107,7 @@ function arrive() {
 
 // ---------- visa läget ----------
 function show(x) {
-  const changed = !v || v.phase !== x.phase || v.round !== x.round;
+  const changed = !v || v.phase !== x.phase || v.round !== x.round, old = calm() ? null : v, at = old && G.measure?.();
   v = x; busy(false); fail('');
   deadline = typeof v.left === 'number' ? Date.now() + v.left : 0;
   if (v.note && v.note.n > lastNote) { toast(v.note.t); lastNote = v.note.n; }
@@ -116,9 +117,18 @@ function show(x) {
   else { G.game(); screen('game'); }
   if ($('d-menu').open) menu();
   clock(); document.title = (!v.watch && v.phase !== 'lobby' && G.turn?.() ? '● Your turn – ' : '') + G.title;
+  // Sist, när allt redan står rätt: det som har ändrats får röra sig (se fx.js).
+  if (old && v.phase !== 'lobby') G.moves?.(old, at); else if (old?.phase === 'lobby') crowd(old);
+}
+// Nya spelare glider in i lobbyn, och en ny avatar studsar till.
+function crowd(old) {
+  for (const li of document.querySelectorAll('#people li')) {
+    const a = old.players.find(p => p.id === li.dataset.id), b = v.players.find(p => p.id === li.dataset.id);
+    if (!a) rise([li]); else if (a.av.f !== b.av.f || a.av.c !== b.av.c) pop(li.querySelector('.av'));
+  }
 }
 const kickBtn = p => v.host && !p.host && !p.bot ? `<button class="plain" data-act="kick" data-id="${esc(p.id)}" data-k="kick${esc(p.id)}">Remove</button>` : '';
-const row = p => `<li class="${p.on ? '' : 'off'}">${avatar(p.av)}<b>${esc(p.name)}</b><span>${[p.id === v.me && 'you', p.host && 'host', p.bot && 'computer', !p.on && 'away'].filter(Boolean).join(', ')}</span>${kickBtn(p)}</li>`;
+const row = p => `<li class="${p.on ? '' : 'off'}" data-id="${esc(p.id)}">${avatar(p.av)}<b>${esc(p.name)}</b><span>${[p.id === v.me && 'you', p.host && 'host', p.bot && 'computer', !p.on && 'away'].filter(Boolean).join(', ')}</span>${kickBtn(p)}</li>`;
 const seatBtn = () => v.watch ? (v.next ? '<button data-act="watch" data-k="seat">You join the next game. Keep watching instead</button>' : '<button data-act="sit" data-k="seat">Take a seat</button>') : '<button data-act="watch" data-k="seat">Watch instead</button>';
 function lobby() {
   const seats = v.players.filter(p => !p.watch), watch = v.players.filter(p => p.watch), ready = GAMES.filter(g => g.ready);
