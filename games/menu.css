@@ -1,32 +1,73 @@
-/* Samma känsla som startsidan på swib.by */
+/* Menyn på /games. En egen, vanlig sida som inte lånar något från startsidan. */
+@font-face{font-family:"Familjen Grotesk";src:url(/cah/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Lilita One";src:url(/uno/lilita-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Titan One";src:url(/monopoly/titan-one.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#111;--soft:#555;--rule:#ddd}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html,body{min-height:100%}
-body{background:#000;color:#fff;font:14px/1.6 Verdana,Geneva,sans-serif;display:flex;flex-direction:column;min-height:100svh}
-#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-main{flex:1;display:flex;flex-direction:column;align-items:center;gap:30px;padding:36px 20px 24px}
-.logo{display:block}.logo img{display:block;width:clamp(200px,24vw,300px);height:auto;filter:drop-shadow(0 6px 12px #000a) drop-shadow(0 16px 34px #0008)}
-h1{font-size:18px;font-weight:400;margin-bottom:-12px}
-#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,250px));justify-content:center;gap:34px 30px;width:100%;max-width:1160px}
-#list>*{display:block;text-align:center;color:#fff;text-decoration:none;border-radius:8px;padding:10px}
-#list svg{display:block;width:100%;max-width:230px;margin:0 auto 10px;transition:transform .2s ease;filter:drop-shadow(0 8px 14px #000b)}
-#list b{display:block;font-size:18px;font-weight:400;line-height:1.35;transition:text-shadow .2s ease}
-#list span{display:block;font-size:13px;color:#aaa}
-#list .soon svg{filter:grayscale(1) brightness(.55)}#list .soon b{color:#999}
-#list a:focus-visible,input:focus-visible,button:focus-visible{outline:1px solid #ffffffb0;outline-offset:4px}
-#list a:focus-visible b{text-shadow:0 0 5px #ffffffbf,0 0 10px #fff6,0 0 16px #fff3}
-@media(hover:hover){#list a:hover svg{transform:translateY(-4px)}#list a:hover b,button:hover{text-shadow:0 0 5px #ffffffbf,0 0 10px #fff6,0 0 16px #fff3}}
-form{display:grid;gap:8px;justify-items:center;text-align:center}
-label{color:#aaa;font-size:13px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:17px/1.5 "Familjen Grotesk",Helvetica,Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+header,main>section,footer{width:100%;max-width:1288px;margin-inline:auto;padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right))}
+main{flex:1}
+a{color:inherit}
+h1{font-size:clamp(34px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:32px;line-height:1.1;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-size:22px;font-weight:700;text-decoration:none}.brand svg{width:30px;height:30px}
+nav{display:flex;gap:24px}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding-block:clamp(20px,3.4vw,44px) 20px}
+.top p{max-width:64ch;text-wrap:balance;margin-top:12px;color:var(--soft);font-size:19px}
+form{display:grid;gap:6px}
+label{font-weight:700}
 form div{display:flex;gap:8px}
-input,button{font:16px/1.3 Verdana,Geneva,sans-serif;color:#fff;min-height:44px;border:1px solid #ffffff59;border-radius:6px;background:#000a;padding:8px 14px}
-input{width:150px;text-align:center;text-transform:uppercase}input::placeholder{color:#8a8a8a}
-button{cursor:pointer}button:disabled{opacity:.5}
-#error{min-height:22px;font-size:13px}
-footer{padding:0 20px max(16px,env(safe-area-inset-bottom));color:#888;font-size:11px;line-height:1.7;text-align:center}
-@media(max-width:560px){
-  main{gap:22px;padding-top:24px}
-  #list{grid-template-columns:minmax(0,1fr);gap:8px}
-  #list>*{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;text-align:left;align-items:center}
-  #list svg{grid-row:1/4;margin:0}
+input,button,.play{font:inherit;min-height:48px;border-radius:8px;border:2px solid var(--ink)}
+input{width:170px;padding:0 14px;background:#fff;color:var(--ink);text-transform:uppercase}input::placeholder{color:#767676}
+button,.play{background:var(--ink);color:#fff;font-weight:700;padding:0 22px;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.top #error{margin:0;min-height:24px;font-size:16px;color:#b3141b;max-width:290px}
+
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;scroll-margin-top:16px}
+article{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.art{position:relative;isolation:isolate;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:grid;place-items:center;margin-bottom:18px}
+.art svg{position:relative;z-index:1;width:94%;transition:transform .2s ease}
+.cah .art{background:#000}
+.uno .art{background:#ffc21a}.uno .art rect{stroke:#fff;stroke-width:5;paint-order:stroke}
+.monopoly .art{background:#8fdcff;place-items:end center;padding-bottom:5%}.monopoly .art svg{width:88%}
+.monopoly .art::before{content:"";position:absolute;left:-4%;right:-4%;top:12%;aspect-ratio:2/1;background:radial-gradient(circle farthest-side at 50% 100%,#8fdcff 0 62%,#8e3fd0 62.3% 67%,#2456e6 67.3% 72%,#25b550 72.3% 77%,#ffd21f 77.3% 82%,#ff8a1f 82.3% 87%,#ee2b36 87.3% 92%,#0000 92.4%)}
+.monopoly .art::after{content:"";position:absolute;left:-25%;right:-25%;bottom:-38%;height:76%;border-radius:50%;background:#25b550;box-shadow:inset 0 6px 0 #4fd376}
+article h2{font-size:28px;line-height:34px}.uno h2{font-family:"Lilita One",sans-serif;font-weight:400;letter-spacing:0}.monopoly h2{font-family:"Titan One",sans-serif;font-weight:400;font-size:25px;letter-spacing:0}
+.facts{margin-top:4px;color:var(--soft)}.facts span{white-space:nowrap}
+.about{margin:10px 0 18px}
+.play{display:inline-flex;align-items:center;margin-top:auto;text-decoration:none}.play::after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}
+.play:focus-visible{outline:0}.play:focus-visible::after{outline:3px solid var(--ink);outline-offset:6px}
+.soon .art{filter:grayscale(1);opacity:.5}
+@media(hover:hover){nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}button:not(:disabled):hover,article:hover .play{background:#fff;color:var(--ink)}article:hover .art svg{transform:translateY(-6px)}}
+
+#how{margin-top:clamp(44px,5vw,72px);padding-bottom:clamp(44px,5vw,72px);scroll-margin-top:24px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+li{border-top:2px solid var(--ink);padding-top:14px}
+h3{font-size:20px;line-height:1.25}li p{margin-top:4px;color:var(--soft);max-width:40ch}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--soft);font-size:16px;padding-block:14px max(14px,env(safe-area-inset-bottom));position:relative}
+footer::before{content:"";position:absolute;top:0;left:24px;right:24px;border-top:1px solid var(--rule)}
+footer a{display:flex;align-items:center;min-height:44px}
+noscript{padding:24px;text-align:center}
+
+@media(max-width:900px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  #list,ol{gap:28px 20px}
+  article h2{font-size:24px;line-height:28px}.monopoly h2{font-size:20px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}#bg{display:none}body{background:#000 url(/assets/site/background-poster.jpg) center/cover fixed}}
+@media(max-width:700px){
+  header,main>section,footer{padding-inline:16px}footer::before{left:16px;right:16px}
+  nav{gap:18px}
+  .top{padding-top:12px}.top p{font-size:17px}.top #error{max-width:none}
+  input{flex:1;width:auto}
+  #list,ol{grid-template-columns:minmax(0,1fr)}#list{gap:36px}ol{gap:22px}
+  .art{aspect-ratio:16/9;margin-bottom:14px}.art svg{width:78%}.monopoly .art svg{width:66%}
+  article h2{font-size:28px}.monopoly h2{font-size:25px}
+  .play{width:100%;justify-content:center}
+}
+@media(max-width:360px){nav{gap:14px;font-size:16px}.brand{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
