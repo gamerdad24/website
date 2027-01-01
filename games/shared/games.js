@@ -2,7 +2,7 @@
 // ready: false visar spelet som "Coming soon".
 const card = (x, y, r, f, inner = '') => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-27" y="-38" width="54" height="76" rx="7" fill="${f}"/>${inner}</g>`;
 const lines = c => `<path d="M-18-26h30M-18-16h36M-18-6h22" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
-const pip = (c, t) => `<ellipse rx="17" ry="27" transform="rotate(28)" fill="#fff"/><text y="11" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="31" fill="${c}">${t}</text>`;
+const pip = (d, c, t) => `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><text y="10" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="27" fill="${c}">${t}</text>`;
 const tile = (i, c) => `<path d="M${i * 24} 0h24v38h-24z" fill="#f4f1e4"/><path d="M${i * 24} 27h24v11h-24z" fill="${c}"/><path d="M${i * 24} 0v38" stroke="#1b1b1b" stroke-width="1.5"/>`;
 
 export const GAMES = [
@@ -11,8 +11,8 @@ export const GAMES = [
     art: `<svg viewBox="0 0 200 130" aria-hidden="true">${card(66, 70, -14, '#fff', lines('#111'))}${card(134, 70, 13, '#fff', lines('#111'))}<g stroke="#fff" stroke-width="2">${card(100, 64, -2, '#000')}</g>${card(100, 64, -2, '#000', lines('#fff'))}</svg>`,
   },
   {
-    id: 'uno', path: '/uno/', title: 'Last Card', like: 'Like Uno', players: '2 to 10 players', ready: false,
-    art: `<svg viewBox="0 0 200 130" aria-hidden="true">${card(50, 76, -24, '#e5322d', pip('#e5322d', '7'))}${card(83, 66, -8, '#1f74d8', pip('#1f74d8', '2'))}${card(117, 66, 8, '#2fa84f', pip('#2fa84f', '4'))}${card(150, 76, 24, '#f6c21c', pip('#d39c00', '9'))}</svg>`,
+    id: 'uno', path: '/uno/', title: 'Last Card', like: 'Like Uno', players: '2 to 10 players', ready: true,
+    art: `<svg viewBox="0 0 200 130" aria-hidden="true">${card(50, 76, -24, '#e0262d', pip('M0-22 22 0 0 22-22 0z', '#c9161d', '7'))}${card(83, 66, -8, '#1763d9', pip('M-20 0a20 20 0 0 1 40 0 20 20 0 0 1-40 0z', '#1356c0', '2'))}${card(117, 66, 8, '#12853f', pip('M-17-17h34v34h-34z', '#0e6f34', '4'))}${card(150, 76, 24, '#ffc21a', pip('M0-22 6-15 15-15 15-6 22 0 15 6 15 15 6 15 0 22-6 15-15 15-15 6-22 0-15-6-15-15-6-15z', '#a06400', '9'))}</svg>`,
   },
   {
     id: 'monopoly', path: '/monopoly/', title: 'Kindergarten Tycoon', like: 'Like Monopoly', players: '2 to 8 players', ready: false,

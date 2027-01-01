@@ -173,7 +173,7 @@ const DO = {
 };
 
 export function boot(game) {
-  G = game; build(); Object.assign(DO, G.actions);
+  G = { ...gameInfo(game.id), ...game }; build(); Object.assign(DO, G.actions);
   try { av = JSON.parse(store('av')); } catch { /* ny */ }
   if (!Number.isInteger(av?.f) || !Number.isInteger(av?.c)) av = { f: Math.floor(Math.random() * FIGURES.length), c: Math.floor(Math.random() * COLORS.length) };
   setAv(av); $('name').value = store('name') || '';

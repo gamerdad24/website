@@ -126,7 +126,7 @@ const HEROES = [
 const [hb, ...hw] = HEROES[Math.floor(Math.random() * HEROES.length)];
 
 boot({
-  id: 'cah', title: 'Bad Judgement', lead: 'A black card asks the question. You answer with the worst thing in your hand. The judge picks a favorite.',
+  id: 'cah', lead: 'A black card asks the question. You answer with the worst thing in your hand. The judge picks a favorite.',
   hero: hw.map(t => white({ t })).join('') + blackCard({ t: hb }),
   credit: 'For adults. The original cards are by <a href="https://www.cardsagainsthumanity.com/" rel="noopener" target="_blank">Cards Against Humanity</a> and are used for free under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>. The list has been sorted and shortened, and new cards have been added. This game is not affiliated with Cards Against Humanity.',
   lobbyHtml: '<h2>Deck</h2><div id="pool"></div><div id="decks"></div><div id="own"></div>',

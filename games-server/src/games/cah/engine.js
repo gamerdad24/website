@@ -7,7 +7,6 @@ const OPTS = { goal: [3, 5, 7, 10, 15], hand: [5, 7, 10], timer: [0, 45, 60, 90,
 const flags = (keys, off) => Object.fromEntries(keys.map(k => [k, !off.includes(k)]));
 
 export const makeCah = deck => class Cah {
-  static title = 'Bad Judgement';
   static maxPlayers = 16;
   static maxBots = 4;
   static lateJoin = true;

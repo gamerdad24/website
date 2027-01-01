@@ -1,5 +1,7 @@
 // Rummet: spelare, värd, åskådare, datorspelare och vilket spel som är igång.
 // Samma för alla spel. Själva spelen ligger i games/ och beskrivs i games/README.md.
+import { gameInfo } from '../../games/shared/games.js';
+
 export const MAX_PEOPLE = 40;
 export const GRACE = 12000;       // så länge väntar vi på någon som laddar om sidan
 export const HOST_GRACE = 60000;  // sedan går värdrollen vidare
@@ -124,7 +126,7 @@ export class Party {
     this.pick(id); this.setBots(this.s.bots);
     // Fler spelare än det nya spelet har plats för: de sista får titta på.
     for (const p of this.seats.slice(this.G.maxPlayers)) if (!p.bot) { p.watch = true; p.d = {}; }
-    this.say(`Next up: ${this.G.title}.`);
+    this.say(`Next up: ${gameInfo(id)?.title || id}.`);
   }
 
   // ---- klockan. Servern ropar på tick() vid tiden nextAt() ger ----
