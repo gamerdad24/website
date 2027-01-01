@@ -52,6 +52,10 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;padding:10
 #people .off{opacity:.5}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
 .games button{padding:10px;display:grid;gap:4px;justify-items:center;opacity:.6;border-color:var(--rule)}.games button[aria-pressed=true]{opacity:1;border-color:var(--ink)}.games svg{width:100%;max-width:150px}
+#styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+#styles button{display:grid;gap:2px;align-content:start;text-align:left;padding:14px 16px;border-color:transparent;background:var(--dim)}#styles button:disabled{opacity:.7}
+#styles button[aria-pressed=true]{background:var(--go);color:var(--go-ink);opacity:1}
+#styles span{font-weight:400;font-size:15px;line-height:1.35}#styles p{align-self:center}
 .set{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding-block:6px;border-top:1px solid var(--rule)}
 .set label,.set b{font-weight:600;flex:1}.set small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:var(--soft)}
 .set .val{flex:none}.set select{width:auto;min-width:110px;flex:none}

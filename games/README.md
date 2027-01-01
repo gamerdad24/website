@@ -4,6 +4,8 @@
 |---|---|---|
 | swib.by/games | `games/` | Menyn |
 | swib.by/cah | `cah/` | Bad Judgement (som Cards Against Humanity) |
+| swib.by/uno | `uno/` | Last Card (som Uno) |
+| swib.by/monopoly | `monopoly/` | Kindergarten Tycoon (som Monopol) |
 | – | `games/shared/` | Det alla spel delar: lobby, avatarer, åskådare, reaktioner, anslutning |
 | – | `games-server/` | Spelservern som körs på Cloudflare |
 
@@ -14,11 +16,27 @@ Startsidan länkar inte till spelen.
 Korten ligger i `games-server/src/games/cah/cards/`, ett kort per rad. Rubriker som `== sex vita` bestämmer
 kategori och färg. Servern måste läggas upp på nytt efter en ändring.
 
+## Byta namn på ett spel
+
+Ändra `title` i `games/shared/games.js`. Det räcker för menyn, lobbyn och spelet. Det som Discord visar när man
+klistrar in länken står högst upp i spelets egen `index.html` (`<title>`, `og:title`).
+
+## Ändra brädet i Monopol
+
+Alla gator, ikoner, priser, kort och ord ligger i `monopoly/board.js`. Byt text och emoji fritt, men behåll
+40 rutor i samma ordning. Bilden i lobbyn är `monopoly/lobby.webp`, en mindre kopia av
+`assets/loading-screens/ttt-background.png`. Servern måste läggas upp på nytt efter en ändring i `board.js`.
+
+## Spelstilar
+
+Uno och Monopol har färdiga spelstilar: `STYLES` i spelets `engine.js` bestämmer reglerna, och `styles` i spelets
+`app.js` är texterna i lobbyn. De ska ligga i samma ordning.
+
 ## Lägga till ett nytt spel
 
 1. **Regler:** skapa `games-server/src/games/<namn>/engine.js` med en klass (se `cah/engine.js`) och lägg till den i
    `games-server/src/games/index.js`. Klassen behöver:
-   - fasta värden: `title`, `maxPlayers`, `maxBots`, `lateJoin` (får man gå med mitt i?) och `config()`
+   - fasta värden: `maxPlayers`, `maxBots`, `lateJoin` (får man gå med mitt i?) och `config()`
    - `fresh()`, `start()`, `set(a)`, `lobby()`, `act(p, a)`, `tick(nu)`, `nextAt()`
    - `add(p)`, `back(p)`, `gone(p)`, `drop(p)` när spelare kommer, kommer tillbaka, tappar kontakten eller lämnar
    - `tag(p)` det alla får se om en spelare, och `view(p)` det just den spelaren får se

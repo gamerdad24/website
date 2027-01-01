@@ -20,12 +20,8 @@ button{font-weight:700}
 
 /* lobby */
 .code{font-family:var(--big);font-weight:400}
-#styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-#styles button{display:grid;gap:2px;align-content:start;text-align:left;padding:14px 16px;background:#ffffff8c;border-color:transparent}
-#styles button:hover:not(:disabled,[aria-pressed=true]){background:#fff}
-#styles button[aria-pressed=true]{background:var(--ink);color:#fff;opacity:1}
-#styles b{font:400 22px/1.2 var(--big)}#styles span{font-weight:400;font-size:15px;line-height:1.35}
-#styles p{align-self:center}
+#styles button{background:#ffffff8c}#styles button:hover:not(:disabled,[aria-pressed=true]){background:#fff}
+#styles b{font:400 22px/1.2 var(--big)}
 input[type=checkbox]:checked::after{border-color:#fff}
 
 /* spelet */

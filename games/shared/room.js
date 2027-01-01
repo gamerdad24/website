@@ -34,7 +34,7 @@ const REACTIONS = ['😂', '💀', '🔥', '😭', '👏', '🤡', '🤢', '❤�
 
 // ---------- skelettet ----------
 function build() {
-  $('home').innerHTML = `<section class="intro"><p class="back"><a href="/games/">All games</a></p><h1>${G.title}</h1><p class="lead">${G.lead}</p>
+  $('home').innerHTML = `<section class="intro"><p class="back"><a href="/games/">All games</a></p><h1>${G.titleHtml || G.title}</h1><p class="lead">${G.lead}</p>
     <form id="enter" autocomplete="off">
       <label for="name">Your name</label>
       <div class="who"><button type="button" id="av" data-act="av" aria-label="Choose your avatar"></button><input id="name" maxlength="20" placeholder="Same as on Discord" required></div>
@@ -45,7 +45,7 @@ function build() {
     </form>${G.credit ? `<p class="credit">${G.credit}</p>` : ''}</section><div class="hero" aria-hidden="true">${G.hero}</div>`;
   $('lobby').innerHTML = `<section class="invite"><h1>Invite your friends</h1><p class="lead">Paste the link in Discord. Anyone who has it can join until you lock the room.</p>
     <div class="code" id="code-big"></div><button class="go" data-act="copy">Copy the link</button><div id="people"></div></section>
-    <section class="rules"><div id="switch"></div>${G.lobbyHtml || ''}<h2>Rules</h2><div id="settings"></div><div id="start"></div><p class="links"><button class="plain" data-act="leave">Leave the room</button></p></section>`;
+    <section class="rules"><div id="switch"></div>${G.styles ? '<h2>Play style</h2><div id="styles"></div>' : ''}${G.lobbyHtml || ''}<h2>Rules</h2><div id="settings"></div><div id="start"></div><p class="links"><button class="plain" data-act="leave">Leave the room</button></p></section>`;
   document.body.insertAdjacentHTML('beforeend', `<dialog id="d-menu" aria-label="Menu"><div id="menu"></div></dialog>
     <dialog id="d-av" aria-labelledby="av-h"><h2 id="av-h">Your avatar</h2><div id="av-f"></div><div id="av-c"></div><div class="row"><button class="go" data-act="av-ok">Done</button></div></dialog>
     <div id="rx-pop" hidden>${REACTIONS.map((r, i) => `<button data-act="react" data-i="${i}" aria-label="React with ${r}">${r}</button>`).join('')}</div>
@@ -125,6 +125,8 @@ function lobby() {
   $('code-big').textContent = code;
   patch('people', `<div class="head"><h2>${plural(seats.length, 'player')}</h2>${reactButton}</div><ul>${seats.map(row).join('')}</ul>${watch.length ? `<h3>Watching</h3><ul>${watch.map(row).join('')}</ul>` : ''}<div class="row">${seatBtn()}<button data-act="av" data-k="av">Change avatar</button></div>`);
   patch('switch', ready.length > 1 ? `<h2>Game</h2><div class="games">${ready.map(g => `<button data-act="game" data-id="${g.id}" data-k="g${g.id}" aria-pressed="${g.id === v.game}"${v.host ? '' : ' disabled'}>${g.art}<b>${g.title}</b></button>`).join('')}</div>` : '');
+  // Spelstilar: spelet skickar v.style, numret på den stil som reglerna stämmer med (-1 = egen blandning).
+  if (G.styles) patch('styles', G.styles.map(([t, d], i) => `<button data-act="style" data-i="${i}" data-k="st${i}" aria-pressed="${v.style === i}"${v.host ? '' : ' disabled'}><b>${t}</b><span>${d}</span></button>`).join('') + (v.style < 0 ? '<p><b>Custom rules.</b> The details below have been changed.</p>' : ''));
   const bots = [[0, 'None'], ...Array.from({ length: v.maxBots }, (_, i) => [i + 1, String(i + 1)])];
   const sets = [...(G.settings || []), ...(v.maxBots ? [['bots', 'Computer players', G.botText || '', bots]] : []), ['lock', 'Lock the room', 'Nobody new can join.']];
   patch('settings', sets.map(([k, t, d, o]) => {
@@ -162,7 +164,7 @@ const DO = {
   copy: () => copy(location.origin + location.pathname.replace(/\/$/, '') + '#' + code, 'Link copied. Paste it in Discord.'),
   leave, close, menu: () => { menu(); $('d-menu').showModal(); },
   kick: d => { const p = v.players.find(p => p.id === d.id); if (p && confirm(`Remove ${p.name} from the room?`)) act({ do: 'kick', id: p.id }); },
-  start: () => act({ do: 'start' }), lock: () => act({ do: 'set', k: 'lock', v: !v.lock }), game: d => act({ do: 'game', id: d.id }),
+  start: () => act({ do: 'start' }), lock: () => act({ do: 'set', k: 'lock', v: !v.lock }), game: d => act({ do: 'game', id: d.id }), style: d => act({ do: 'set', k: 'style', v: +d.i }),
   watch: () => { if (v.phase === 'lobby' || v.watch || confirm('Give up your seat and watch instead?')) { act({ do: 'watch' }); close(); } },
   sit: () => { act({ do: 'sit' }); close(); },
   lobby: () => { if (v.phase === 'over' || confirm('End the game? All points are lost.')) { act({ do: 'lobby' }); close(); } },

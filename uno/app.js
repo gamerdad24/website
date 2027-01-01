@@ -8,19 +8,6 @@ const seats = () => v.players.filter(p => !p.watch);
 const tilt = id => 't' + (id.charCodeAt(0) + id.charCodeAt(1)) % 5;
 const wins = () => v.set.goal < 10;
 
-// ---------- lobby ----------
-const STYLES = [
-  ['Classic', 'The normal rules. Bluffing with a wild +4 is allowed until someone calls it.'],
-  ['Stacking', 'Put a +2 on a +2 and the next player draws it all.'],
-  ['Seven-Zero', 'A 7 swaps hands with someone. A 0 moves every hand one step.'],
-  ['Chaos', 'Every house rule at once.'],
-  ['Quick', '5 cards, 15 seconds per turn, one round.'],
-];
-function lobby() {
-  patch('styles', STYLES.map(([t, d], i) => `<button data-act="style" data-i="${i}" data-k="st${i}" aria-pressed="${v.style === i}"${v.host ? '' : ' disabled'}><b>${t}</b><span>${d}</span></button>`).join('') +
-    (v.style < 0 ? '<p><b>Custom rules.</b> The host has changed the details below.</p>' : ''));
-}
-
 // ---------- spelet ----------
 function game() {
   document.body.dataset.color = v.color;
@@ -91,7 +78,13 @@ boot({
   id: 'uno', lead: 'Match the color or the number. Empty your hand first. And say it out loud when you have one card left.',
   hero: `<div class="fan">${H.map(([c, k]) => `<div>${svg({ c, k })}</div>`).join('')}</div>`,
   credit: 'The cards are drawn for this page. This game is not affiliated with Uno or Mattel.',
-  lobbyHtml: '<h2>Play style</h2><div id="styles"></div>',
+  styles: [
+    ['Classic', 'The normal rules. Bluffing with a wild +4 is allowed until someone calls it.'],
+    ['Stacking', 'Put a +2 on a +2 and the next player draws it all.'],
+    ['Seven-Zero', 'A 7 swaps hands with someone. A 0 moves every hand one step.'],
+    ['Chaos', 'Every house rule at once.'],
+    ['Quick', '5 cards, 15 seconds per turn, one round.'],
+  ],
   settings: [
     ['stack', 'Stack draw cards', 'Add your own draw card and pass it all on.', [[0, 'Off'], [1, 'Same card'], [2, '+2 and +4']]],
     ['seven', 'Seven and zero', 'A 7 swaps hands with someone. A 0 moves every hand one step.'],
@@ -102,7 +95,7 @@ boot({
     ['goal', 'The game ends after', '', [[1, 'One round'], [3, '3 wins'], [200, '200 points'], [500, '500 points']]],
     ['timer', 'Time per turn', 'When it runs out, you draw and pass.', [[0, 'No limit'], [15, '15 sec'], [30, '30 sec'], [60, '60 sec']]],
   ],
-  lobby, game, over,
+  game, over,
   update(changed) {
     if (v.phase === 'lobby') delete document.body.dataset.color;
     if (pend && (changed || !v.hand?.find(k => k.id === pend.id)?.ok)) closeAll();
@@ -111,7 +104,6 @@ boot({
   turn: () => v.mine,
   hostMenu: () => v.phase === 'play' ? '<button data-act="hurry">Stop waiting, draw for the player</button>' : '',
   actions: {
-    style: d => act({ do: 'set', k: 'style', v: +d.i }),
     card: d => { const k = v.hand.find(k => k.id === d.id); if (k?.ok) play(k); },
     color: d => { if (pend) send({ id: pend.id, color: d.c }); },
     swap: d => { if (pend) send({ id: pend.id, to: d.id }); },
