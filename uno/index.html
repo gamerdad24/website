@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://games.swib.by wss://games.swib.by; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uvKkjejOycabRoIHeRE1/riCmfhyhLkN9j9D9nHsS1w='; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://games.swib.by wss://games.swib.by; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -16,6 +16,7 @@
 <link rel="preload" href="/uno/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/games/shared/base.css">
 <link rel="stylesheet" href="/uno/style.css">
+<script type="importmap">{"imports":{"/games/shared/config.js":"/games/shared/config.js?v=2"}}</script>
 <script src="/uno/app.js" type="module"></script>
 </head>
 <body data-screen="home">
