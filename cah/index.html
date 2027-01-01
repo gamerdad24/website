@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://swibby-games.example.workers.dev wss://swibby-games.example.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Bad Judgement</title>
+<meta name="description" content="An inappropriate card game for friends. Open the link, type your name and play.">
+<meta property="og:title" content="Bad Judgement">
+<meta property="og:description" content="An inappropriate card game for friends. Open the link, type your name and play.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='16' height='23' rx='3' fill='%23fff' stroke='%23000' stroke-width='2' transform='rotate(-10 11 16)'/%3E%3Crect x='13' y='5' width='16' height='23' rx='3' fill='%23000' stroke='%23fff' transform='rotate(8 21 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="/cah/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/games/shared/base.css">
+<link rel="stylesheet" href="/cah/style.css">
+<script src="/cah/app.js" type="module"></script>
+</head>
+<body data-screen="home">
+<div id="net" role="status" hidden></div>
+<main id="home"></main>
+<main id="lobby"></main>
+<main id="game">
+  <header><ul id="score"></ul><div id="tools"></div></header>
+  <div class="board"><div id="black"></div><div id="table"></div><div id="hand"></div></div>
+  <footer id="bar"></footer>
+</main>
+<main id="over"></main>
+
+<dialog id="d-mine" aria-labelledby="mine-h">
+  <h2 id="mine-h">Your own cards</h2>
+  <p>One card per line. Lines with <b>___</b> or ending with <b>?</b> become black cards, the rest become white. The list is saved in this browser and added to every room you host. The others only see the cards when they turn up in the game.</p>
+  <div class="edit">
+    <div><label for="mine-t">Your cards</label>
+    <textarea id="mine-t" spellcheck="false" rows="9" placeholder="What was Kalle doing on Discord at 4 am?&#10;We no longer talk about ___ on the server.&#10;Kalle's webcam background.&#10;Never muting your microphone."></textarea></div>
+    <div><p id="mine-sum"></p><div id="mine-p"></div></div>
+  </div>
+  <div class="row">
+    <button class="go" id="mine-save">Save</button>
+    <button id="mine-out">Download as file</button>
+    <button id="mine-in">Load a file</button>
+    <button class="plain" id="mine-x">Cancel</button>
+    <input type="file" id="mine-f" accept=".txt,text/plain" hidden>
+  </div>
+</dialog>
+<noscript><p class="nojs">The game needs JavaScript.</p></noscript>
+</body>
+</html>

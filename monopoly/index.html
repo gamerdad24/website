@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://swibby-games.example.workers.dev wss://swibby-games.example.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Kindergarten Tycoon</title>
+<meta name="description" content="Buy the sandbox and bankrupt your friends. Open the link, type your name and play.">
+<meta property="og:title" content="Kindergarten Tycoon">
+<meta property="og:description" content="Buy the sandbox and bankrupt your friends. Open the link, type your name and play.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 29V14L16 3l13 11v15z' fill='%23ee2b36' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 29V18h8v11z' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preload" href="/monopoly/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/games/shared/base.css">
+<link rel="stylesheet" href="/monopoly/style.css">
+<script src="/monopoly/app.js" type="module"></script>
+</head>
+<body data-screen="home">
+<div id="net" role="status" hidden></div>
+<main id="home"></main>
+<main id="lobby"></main>
+<main id="game">
+  <ul id="folks"></ul><div id="tools"></div>
+  <div id="board"><div id="mid"><div id="mid-top"></div><div id="dice"></div><div id="cam"><b>Unregistered HyperCam 2</b><ul id="log" role="log"></ul></div></div><div id="tokens"></div></div>
+  <section id="props"></section>
+  <footer><div id="offers"></div><div id="bar"></div></footer>
+</main>
+<main id="over"></main>
+
+<dialog id="d-tile" aria-label="Property"><div id="tile-b"></div><button data-act="shut">Close</button></dialog>
+<dialog id="d-who" aria-label="Player"><div id="who-b"></div><button data-act="shut">Close</button></dialog>
+<dialog id="d-trade" aria-labelledby="trade-h"><h2 id="trade-h">Make an offer</h2><div id="trade-b"></div><p id="trade-e" role="alert"></p><div class="row"><button class="go" data-act="send">Send the offer</button><button class="plain" data-act="shut">Cancel</button></div></dialog>
+<noscript><p class="nojs">The game needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,1522 @@
+# ORIGINALKORTEN
+#
+# Text ur Cards Against Humanity ("CAH Base Set"), av Cards Against Humanity LLC.
+# Licens: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+# Hämtad ur https://github.com/crhallberg/json-against-humanity
+# Ändrat: sorterat i kategorier, dubbletter och en del kort borttagna, stavfel rättade.
+# Den här filen får delas vidare under samma licens, gratis och med källan angiven.
+#
+# "== kategori svarta/vita" inleder ett avsnitt. Ett kort per rad.
+# (us 12) först på raden: kortet hör till ett land (us, uk, ca, au), och 12 är en grupp
+# med varianter av samma skämt. Bara ett kort per grupp används i ett parti.
+
+== vardag svarta
+___ + ___ = Hipsters
+___ is a sure sign of mankind's decline.
+___ would only happen in my worst nightmares.
+___: good to the last drop.
+___: kid tested, mother approved.
+___: Once you pop, the fun don't stop!
+___? There's an app for that.
+(au) ___? Yeah, nah.
+___. Awesome in theory, kind of a mess in practice.
+___. Betcha can't have just one!
+___. High five, bro.
+___. It's a trap!
+___. That was so metal.
+___. That's how I want to die.
+★✰✰✰✰ Do NOT go here! Found ___ in my Kung Pao chicken!
+50% of all marriages end in ___.
+A romantic candlelit dinner would be incomplete without ___.
+A successful job interview begins with a firm handshake and ends with ___.
+(us 56) ABC presents: "___: The Story of ___."
+After four platinum albums and three Grammys, it's time to get back to my roots, to what inspired me to make music in the first place: ___.
+After months of practice with ___, I think I'm finally ready for ___.
+(ca 55) Air Canada guidelines now prohibit ___ on airplanes.
+(us 55) Airport security guidelines now prohibit ___ on airplanes.
+Alternative medicine is now embracing the curative powers of ___.
+(57) And the Academy Award for ___ goes to ___.
+(uk 57) And the BAFTA for ___ goes to ___.
+And what did you bring for show and tell?
+Anthropologists have recently discovered a primitive tribe that worships ___.
+(us) Arby's: We Have ___.
+(au) Are you thinking what I'm thinking, B1? I think I am, B2: it's ___ time!
+As my New Year's resolution, I vow to give up ___.
+(us 59) As the mom of five rambunctious boys, I'm no stranger to ___.
+(uk 59) As the mum of five rambunctious boys, I'm no stranger to ___.
+Betcha can't have just one!
+(us 60) Bravo's new reality show features eight washed-up celebrities living with ___.
+(us 61) Brought to you by Bud Light®, the Official Beer of ___.
+(ca 61) Brought to you by Molson Canadian, the Official Beer of ___.
+(au 61) Brought to you by XXXX Gold, the Official Beer of ___.
+(ca 56) CBC presents "___: the Story of ___."
+(uk 56) Channel 4 presents ___, the story of ___.
+(uk 60) Channel 5's new reality show features eight washed-up celebrities living with ___.
+(au) Channel 9 is pleased to present its new variety show, "Hey Hey It's ___."
+Charlie and the chocolate ___.
+Check me out, yo! I call this dance move "___."
+Click Here for ___!!!
+Coming to Broadway this season, ___: The Musical.
+(au) Crikey! I've never seen ___ like this before! Let's get a bit closer.
+(ca 56) CTV presents "___: the Story of ___."
+(us 62) Daddy, why is mommy crying?
+(uk 62) Daddy, why is mummy crying?
+(us 63) Dear Abby, I'm having some trouble with ___ and would like your advice.
+(uk 63) Dear Agony Aunt, I'm having some trouble with ___ and I need your advice.
+Dear Sir or Madam, We regret to inform you that the Office of ___ has denied your request for ___.
+Doctor, you've gone too far! The human body wasn't meant to withstand that amount of ___!
+(us) Due to a PR fiasco, Walmart no longer offers ___.
+Finally! A service that delivers ___ right to your door.
+For my turn, I will spend four gold and allocate all three workers to ___.
+Having problems with ___? Try ___!
+Here is the church / Here is the steeple / Open the doors / And there is ___.
+(ca 65) Hey guys, welcome to Boston Pizza! Would you like to start the night off right with ___?
+(us 65) Hey guys, welcome to Chili's! Would you like to start the night off right with ___?
+(au 65) Hey guys, welcome to Sizzler! Would you like to start the night off right with ___?
+(us 65) Hey guys, welcome to TGIF! Would you like to start the night off right with ___?
+How am I maintaining my relationship status?
+I do not know with what weapons World War III will be fought, but World War IV will be fought with ___.
+I drink to forget ___.
+I get by with a little help from ___.
+I learned the hard way that you can't cheer up a grieving friend with ___.
+I never truly understood ___ until I encountered ___.
+I spy with my little eye ___.
+I wish I hadn't lost the instruction manual for ___.
+I'm going on a cleanse this week. Nothing but kale juice and ___.
+I'm no doctor, but I'm pretty sure what you're suffering from is called "___."
+(us 66) I'm sorry, Professor, but I couldn't complete my homework because of ___.
+(uk 66) I'm sorry, Sir, but I couldn't complete my homework because of ___.
+I'm not like the rest of you. I'm too rich and busy for ___.
+If you can't be with the one you love, love ___.
+(us) IF you like ___, YOU MIGHT BE A REDNECK.
+(67) In 1,000 years, when paper money is a distant memory, how will we pay for goods and services?
+(67) In 1,000 years, when paper money is but a distant memory, ___ will be our currency.
+In a world ravaged by ___ our only solace is ___.
+(au 70) In an attempt to reach a wider audience, the National Museum of Australia has opened an interactive exhibit on ___.
+(us 70) In an attempt to reach a wider audience, the Smithsonian Museum of Natural History has opened an interactive exhibit on ___.
+(au) In Australia, ___ is twice as big and twice as deadly.
+(uk 69) In Belmarsh Prison, word is you can trade 200 cigarettes for ___.
+(us 69) In L.A. County Jail, word is you can trade 200 cigarettes for ___.
+In your Best-Man speech, I'd talk about when we found ourselves ___.
+(uk 71) Instead of coal, Father Christmas now gives the bad children ___.
+(us 71) Instead of coal, Santa now gives the bad children ___.
+(87) Introducing the amazing superhero/sidekick duo! It's ___ and ___!
+(us) Introducing X-Treme Baseball! It's like baseball, but with ___!
+It's a trap!
+It's not ___ that puts strain on a relationship, it's ___.
+(us 72) Just once, I'd like to hear you say "Thanks, Mom. Thanks for ___."
+(uk 72) Just once, I'd like to hear you say "Thanks, Mum. Thanks for ___."
+Just saw this upsetting video! Please retweet!! #stop___
+Kids, I don't need drugs to get high. I'm high on ___.
+Life was difficult for cavemen before ___.
+(us 56) Lifetime® presents ___: the Story of ___.
+(us) Major League Baseball has banned ___ for giving players an unfair advantage.
+Make a haiku: ___ / ___ / ___
+Maybe she's born with it. Maybe it's ___.
+(us) Men's Wearhouse: You're gonna like ___. I guarantee it.
+Money can't buy me love, but it can buy me ___.
+(us 60) MTV's new reality show features eight washed-up celebrities living with ___.
+My mom is so happy when I visit, but I'm only there to be ___.
+My plan for world domination begins with ___.
+(us 74) Next on ESPN2: The World Series of ___.
+(uk 74) Next on Eurosport: The World Championship of ___.
+(au 74) Next on Nine's Wide World of Sports: The World Championship of ___.
+(ca 74) Next on TSN: The World Series of ___.
+(au 70) Now at the National Museum of Australia: an interactive exhibit on ___.
+(uk 70) Now at the Natural History Museum: an interactive exhibit on ___.
+(ca 70) Now at the Royal Ontario Museum: an interactive exhibit on ___.
+(us 70) Now at the Smithsonian: an interactive exhibit on ___.
+(au) Oi! Show us ___!
+Old MacDonald had ___. E-I-E-I-O.
+Only you can prevent ___.
+(ca) Penalty! ___: that's 5 minutes in the box!
+(au 55) Qantas now prohibits ___ on airplanes.
+Science will never explain ___.
+Skidamarink a dink a dink, skidamarink a doo, I love ___.
+Sorry everyone, I just ___.
+Step 1: ___. Step 2: ___. Step 3: Profit.
+Studies show that lab rats navigate mazes 50% faster after being exposed to ___.
+Thank God for alcohol and ___.
+That's right, I killed ___. How, you ask? ___.
+The blind date was going horribly until we discovered our shared interest in ___.
+(us 76) The class field trip was completely ruined by ___.
+The hills are alive with the sound of ___.
+The neighborhood kid didn't use snow for their snowman, they used ___.
+(us) The new Chevy Tahoe. With the power and space to take ___ everywhere you go.
+(au 76) The school excursion was completely ruined by ___.
+(us 76) The school field trip was completely ruined by ___.
+(uk 76) The school trip was completely ruined by ___.
+The secret to a lasting marriage is communication, communication, and ___.
+(us 70) The Smithsonian Museum of Natural History has just opened an interactive exhibit on ___.
+(uk) The TFL apologizes for the delay in train service due to ___.
+They said we were crazy. They said we couldn't put ___ inside of ___. They were wrong.
+This is the way the world ends / This is the way the world ends / Not with a bang but with ___.
+This is your pilot speaking. Please prepare for ___.
+Tonight's top story: What you don't know about ___ could kill you.
+(us 55) TSA guidelines now prohibit ___ on airplanes.
+Turns out that ___-Man was neither the hero we needed nor wanted.
+Uh, hey guys, I know this was my idea, but I'm having serious doubts about ___.
+War! What is it good for?
+Well if you'll excuse me, gentlemen, I have a date with ___.
+What are my parents hiding from me?
+What did I bring back from Amsterdam?
+(au 80) What did I bring back from Bali?
+(us 80) What did I bring back from Mexico?
+(81) What don't you want to find in your Chinese food?
+(uk 81) What don't you want to find in your doner kebab?
+(us 81) What don't you want to find in your Kung Pao chicken?
+(au 81) What don't you want to find in your Mongolian beef?
+What ended my last relationship?
+What gets better with age?
+What left this stain on my couch?
+What made my first kiss so awkward?
+What makes life worth living?
+(au) What makes me a true blue Aussie?
+What never fails to liven up the party?
+What will I bring back in time to convince people that I am a powerful wizard?
+What would grandma find disturbing, yet oddly charming?
+What's a girl's best friend?
+What's my anti-drug?
+What's my secret power?
+What's that sound?
+(ca 82) What's the Canadian government using to inspire rural students to succeed?
+What's the most emo?
+What's the new fad diet?
+What's the next Happy Meal® toy?
+(87) What's the next superhero/sidekick duo?
+(83) What's there a ton of in heaven?
+(83) What's there a tonne of in heaven?
+(ca 84) When I am a billionaire, I shall erect a 20-meter statue to commemorate ___.
+(au 84) When I am a billionaire, I shall erect a 20-metre statue to commemorate ___.
+(us 84) When I am a billionaire, I shall erect a 50-foot statue to commemorate ___.
+When I was tripping on acid, ___ turned into ___.
+When you get right down to it, ___ is just ___.
+Who stole the cookies from the cookie jar?
+Why can't I sleep at night?
+With enough time and pressure, ___ will turn into ___.
+Your security clearance has been suspended because of your shameful past involving ___.
+
+== vardag vita
+(au) 100% Pure New Zealand.
+50 mg of Zoloft daily.
+(35) 8 oz. of sweet Mexican black-tar heroin.
+A bag of magic beans.
+A balanced breakfast.
+A big hoopla about nothing.
+A bitch slap.
+(89) A brain tumor.
+(uk 89) A brain tumour.
+A bucket of fish heads.
+A can of whoop-ass.
+A cartoon camel enjoying the smooth, refreshing taste of a cigarette.
+A cat with... hands.
+(31) A Chinese tourist who wants something very badly but cannot communicate it.
+A cooler full of organs.
+(au) A cute, fuzzy koala, but it has chlamydia.
+A death ray.
+(au) A decent fucking Internet connection.
+(ca) A despondent Maple Leafs fan sitting all alone.
+(au) A didgeridildo.
+A disappointing birthday party.
+(au) A fair go.
+A falcon with a cap on its head.
+A fat bald man from the internet.
+(au) A five-litre goon bag.
+A foul mouth.
+(91) A fuck-ton of almonds.
+(91) A fuck-tonne of almonds.
+A gassy antelope.
+A good sniff.
+A good, strong gorilla.
+(us) A grande sugar-free iced soy caramel macchiato.
+A hairless little shitstain named Callou.
+(au) A Halal Snack Pack.
+(uk) A hen night in Slough.
+A horde of Vikings.
+A hot mess.
+(31) A Japanese tourist who wants something very badly but cannot communicate it.
+(au) A Japanese whaling operation.
+A LAN party.
+A lifetime of sadness.
+A literal tornado of fire.
+A little boy who won't shut the fuck up about dinosaurs.
+A live studio audience.
+A look-see.
+A low standard of living.
+A mad cow.
+A man of means by no means.
+A mating display.
+A micropig wearing a tiny raincoat and booties.
+A middle-aged man on roller skates.
+A mime having a stroke.
+A moment of silence.
+A monkey smoking a cigar.
+A mopey zoo lion.
+A much younger woman.
+A murder most foul.
+A nice cup of tea.
+A pangender octopus who roams the cosmos in search of love.
+A pineapple with chlamydia.
+A prayer bouquet.
+A really cool hat.
+A salad for men that's made of metal.
+A salty surprise.
+(46) A saxophone solo.
+A sea of troubles.
+A shark!
+A sick burnout.
+(au) A sick wombat.
+A sickly child-king.
+(au) A slab of VB and a pack of durries.
+A sober Irishman who doesn't care for potatoes.
+(au) A soggy Sao.
+(us) A subscription to Men's Fitness.
+A swift hook to the face.
+A thermonuclear detonation.
+(ca) A Tim Hortons franchise.
+A time travel paradox.
+A tiny horse.
+A tiny, gay guitar called a ukulele.
+A tribe of warrior women.
+A web of lies.
+(uk) A white van man.
+A whole thing of butter.
+A zesty breakfast burrito.
+Abstinence.
+Accepting the way things are.
+Active listening.
+Actually giving a shit.
+Actually taking candy from a baby.
+Adderall™.
+Agriculture.
+Alcohol poisoning.
+Alcoholism.
+All pants are half off today.
+(us 33) All-you-can-eat shrimp for $4.99.
+(us 33) All-you-can-eat shrimp for $8.99.
+(32) An AK-47 assault rifle.
+(32) An AK-47.
+(32) An AR-15 assault rifle.
+An evil man in evil clothes.
+An honest cop with nothing left to lose.
+(32) An M16 assault rifle.
+An Oedipus complex.
+An old guy who's almost dead.
+(47) An oversized lollipop.
+An ugly face.
+(45) An uppercut.
+Apologizing.
+Attitude.
+Authentic Mexican cuisine.
+(2) AXE Body Spray.
+(uk) Badger culling.
+Bananas.
+(us) Barely making $25,000 a year.
+(us) Basic trainees.
+Becoming a blueberry.
+Bees?
+Being a busy adult with many important things to do.
+Being a dick to children.
+Being a dinosaur.
+Being a hideous beast that no one could love.
+Being a motherfucking sorcerer.
+Being a woman.
+Being able to talk to elephants.
+(us) Being back-to-back World War Champions!
+(ca) Being Canadian.
+Being fabulous.
+Being fat and stupid.
+(uk) Being hunted like a fox.
+Being on fire.
+Being rich.
+Bio-engineered assault turtles with acid breath.
+Bling.
+Blood, toil, tears, and sweat.
+Booby-trapping the house to foil burglars.
+Bosnian chicken farmers.
+Breaking out into song and dance.
+(uk) Buckfast Tonic Wine.
+Bullshitting my ass off.
+Buying the right toothbrush cup for my lifestyle.
+(ca) Canadian Netflix.
+Canned tuna with extra dolphin.
+(au) Cashed-up bogans.
+Catapults.
+Centaurs.
+Chainsaws for hands.
+Charisma.
+Chivalry.
+Chutzpah.
+(ca) Clubbing baby seals.
+Cockfights.
+College.
+Completely unwarranted confidence.
+Consultants.
+Court-ordered rehab.
+Covering myself with Parmesan cheese and chili flakes because I am pizza.
+Crippling debt.
+(uk 21) Crumbs all over the bloody carpet.
+(21) Crumbs all over the god damn carpet.
+Crystal meth.
+Cuddling.
+Customer service representatives.
+Cybernetic enhancements.
+(uk) Daddies Brown Sauce.
+Daddy issues.
+Daddy's credit card.
+Dark and mysterious forces beyond our control.
+Dead birds everywhere.
+Destroying the evidence.
+Doing crimes.
+Doing the right thing.
+(us) Domino's™ Oreo™ Dessert Pizza.
+Double rainbows.
+Douchebags on their iPhones.
+Drinking alone.
+Dropping a chandelier on your enemies and riding the rope up.
+Druids.
+Drum circles.
+Dying but miraculously getting brought back to life.
+Dying.
+Eastern European Turbo-Folk music.
+Eating all of the cookies before the AIDS bake-sale.
+Eating the last known bison.
+Eating too much of a lamp.
+Ecstasy.
+Elderly Japanese men.
+Electricity.
+Embryonic stem cells.
+Emerging from the sea and rampaging through Tokyo.
+Emotions.
+Establishing dominance.
+Eternal awesomeness.
+Euphoria™ by Calvin Klein.
+Exactly what you'd expect.
+Excalibur.
+Exchanging pleasantries.
+Existentialists.
+Explosions.
+Facebook.
+Fading away into nothingness.
+(uk) Faffing about.
+Famine.
+Fancy Feast®.
+Fear itself.
+Figgy pudding.
+Filling my briefcase with business stuff.
+Filling my son with spaghetti.
+Finger painting.
+(us) Fitting all your belongings into a seabag.
+(uk) Five litres of Special Brew.
+(us) Five-Dollar Footlongs™.
+Flash flooding.
+Flightless birds.
+Flying saucers.
+(us) Four Loko.
+Fragile masculinity.
+Free samples.
+Friction.
+Friendly fire.
+Friends who eat all the snacks.
+Friends who eat all your snacks.
+Frolicking.
+Funky fresh rhymes.
+Geese.
+Genetically engineered super-soldiers.
+(uk) Gentleman's Relish®.
+Genuine human connection.
+(uk) Germans on holiday.
+(ca) Getting a DUI on a Zamboni.
+Getting crushed by a vending machine.
+Getting drugs off the street and into my body.
+Getting drunk on mouthwash.
+Getting into a pretty bad car accident.
+(us 11) Getting married, having a few kids, buying some stuff, retiring to Florida, and dying.
+(au 11) Getting married, having a few kids, buying some stuff, retiring to Queensland, and dying.
+(uk 11) Getting married, having a few kids, buying some stuff, retiring to the south of France, and dying.
+Getting pregnant again.
+Getting really high.
+(uk 11) Getting wed, having a few kids, taking some pictures, retiring to the south of France, and dying.
+Ghosts.
+Girls.
+Giving 110%.
+Gladiatorial combat.
+(au) Glassing a wanker.
+Goats eating cans.
+Goblins.
+(us) GoGurt®.
+Grandma.
+Grave robbing.
+Growing a pair.
+Guys who don't call.
+(uk) Haggis.
+(35) Half a kilo of pure China White heroin.
+Have some more kugel.
+Having big dreams but no realistic way to achieve them.
+Heartwarming orphans.
+(ca) Heritage minutes.
+(35) Heroin.
+Hip hop jewels.
+Hipsters.
+Hobos.
+(ca) Homo milk.
+(au) Hooning.
+Hope.
+Hormone injections.
+Horrifying laser hair removal accidents.
+(uk) Horse meat.
+Hospice care.
+Hot cheese.
+Hot people.
+(us) Hot Pockets®.
+How amazing it is to be on mushrooms.
+How bad my daughter fucked up her dance recital.
+(us) However much weed $20 can buy.
+(us) Huffing spray paint.
+Huge biceps.
+Hunting "accidents".
+(uk) Hurling one's body down a hill in pursuit of a wheel of cheese.
+Hurting those closest to me.
+I'm friends with your dad on Facebook.
+Ice.
+Inappropriate yodeling.
+Intolerably vivid dreams.
+Jibber-jabber.
+Jobs.
+Judging everyone.
+Juuling.
+(us) Kibbles 'n Bits™.
+(uk) Knife crime.
+Ladies, gentlemen, and the undecided.
+Lads.
+Laying an egg.
+Leaving an awkward voicemail.
+Letting yourself go.
+Leveling up.
+Licking things to claim them as your own.
+Listening to her problems without trying to solve them.
+Living in a trash can.
+(ca) Living in Yellowknife.
+(us) Lunchables™.
+(uk 2) LYNX® Body Spray.
+Mad cow disease.
+Magnets.
+Making a pouty face.
+Many bats.
+Massive, widespread drought.
+Mathletes.
+Me time.
+Mean people.
+Memes.
+Men discussing their feelings in an emotionally healthy way.
+Men.
+Meth.
+(au) Millions of cane toads.
+(uk) Millwall fans.
+Mining accidents.
+(52) Mom.
+Moral ambiguity.
+(us) Mountain Dew Code Red.
+Multiple personality disorder.
+Multiple stab wounds.
+My cheating prick of a husband.
+My cheating son-of-a-bitch husband.
+My ex-wife.
+My fat daughter.
+My inner demons.
+My machete.
+(uk) My mate Dave.
+My relationship status.
+My soul.
+My Uber driver, Pavel.
+My ugly face and bad personality.
+My vintage trucker hat collection.
+Nachos for the table.
+Natural selection.
+New Age music.
+(au) Nippers.
+Not having silly talk.
+Not vaccinating my children because I am stupid.
+(us 15) Not wearing pants.
+(uk 15) Not wearing trousers.
+Nothing but sand.
+Nothing. Absolutely nothing.
+Nunchucks.
+Object permanence.
+Oestrogen.
+Ominous background music.
+One rude motherfucker.
+One trillion dollars.
+Opposable thumbs.
+Overcompensation.
+(47) Oversized lollipops.
+(us) Owning and operating a Chili's franchise.
+(us) Pabst Blue Ribbon.
+Party poopers.
+Passive-aggression.
+Passive-aggressive Post-it notes.
+PCP.
+(au) Pingers.
+Playing silly buggers.
+Poor life choices.
+Popped collars.
+(ca) Poutine.
+Powerful allergies.
+Powerful thighs.
+Prancing.
+Prescription pain killers.
+Pretending to care.
+Pterodactyl eggs.
+PTSD.
+Puberty.
+Public ridicule.
+(us 17) Punching a congressman in the face.
+Puppies!
+Putting things where they go.
+(uk) Queuing.
+Rap music.
+Raptor attacks.
+Re-gifting.
+Rectangles.
+Rehab.
+Repression.
+Reputation, reputation, reputation.
+Riding off into the sunset.
+Ripping open a man's chest and pulling out his still-beating heart.
+Running naked through sprinklers.
+Sanctimommies.
+(46) Saxophone solos.
+Saying "I love you."
+Science.
+(uk) Scousers.
+Seeing my father cry.
+Seeing what happens when you lock people in a room with hungry seagulls.
+Seething with quiet resentment.
+Self-folding laundry.
+Self-loathing.
+Selling ice to children.
+Serfdom.
+Shapeshifters.
+Shiny objects.
+Shorties and blunts.
+(19) Shutting up so I can watch the game.
+(uk 19) Shutting up so I can watch the match.
+Silence.
+Sipping artificial popcorn butter.
+(us) Slapping a biscuit out of an orphan's mouth.
+Sniffing glue.
+(us) Sobbing into a Hungry-Man™ Frozen Dinner.
+Solving problems with violence.
+(uk 20) Some bloody peace and quiet.
+Some douchebag yelling "More Cowbell."
+Some foundation, mascara, and a touch of blush.
+(20) Some god damn peace and quiet.
+Some guy.
+Some kind of bird man.
+Some of the best rappers in the game.
+Some punk kid who stole my turkey sandwich.
+Sorry, this content cannot be viewed in your region.
+Soup that is too hot.
+Spaghetti? Again?
+Spectacular abs.
+Spending my parent's hard-earned money.
+Sperm whales.
+(us) Spirit Airlines.
+Spontaneous human combustion.
+Staring at a painting and going "hmmmmmmm..."
+Stockholm Syndrome.
+Strong female characters.
+Stunt doubles.
+Substitute teachers.
+Sunshine and rainbows.
+Sweet, sweet vengeance.
+(us) Switching to Geico®.
+(au) Swooping.
+Synergistic management solutions.
+Take-backsies.
+Taking a minute to really unpack what Shakespeare is getting at in this scene.
+Taking off your shirt.
+Tangled Slinkys.
+Tap dancing like there's no tomorrow.
+Teaching a robot to love.
+Team building exercises.
+Telling a shitty story that goes nowhere.
+That thing that electrocutes your abs.
+The arrival of the pizza.
+The Big Bang.
+The big fucking hole in the ozone layer.
+(au) The bush.
+The chronic.
+(34) The cool, refreshing taste of Coca-Cola®.
+(34) The cool, refreshing taste of Pepsi.
+The Dance of the Sugar Plum Fairy.
+The Devil Himself.
+The drama club.
+The economy.
+The end of days.
+The flute.
+The folly of man.
+The forbidden fruit.
+The heat of a luxurious bed.
+The Hustle.
+The inevitable heat death of the universe.
+The invisible hand.
+The land of chocolate.
+The light of a billion suns.
+The magic of live theatre.
+The Make-A-Wish Foundation.
+The milk man.
+The miracle of childbirth.
+The past.
+(uk) The petty troubles of the landed gentry.
+The pirate's life.
+The rhythms of Africa.
+The Scouts.
+(uk) The Smell of Primark.
+(us) The Tempur-Pedic® Swedish Sleep System™.
+The wifi password.
+Therapy.
+This answer is postmodern.
+Throwing grapes at a man until he loses touch with reality.
+Too much hair gel.
+Tripping balls.
+Tweeting.
+(us) Twinkies®.
+Unfathomable stupidity.
+(45) Uppercuts.
+(au) Vegemite™.
+(40) Vehicular homicide.
+(40) Vehicular manslaughter.
+Vigorous jazz hands.
+Vikings.
+Waiting 'til marriage.
+Waiting till marriage.
+Wearing underwear inside out to avoid doing laundry.
+(au) What's left of the Great Barrier Reef.
+Whining until you get your way.
+(us) Whiskas® Catmilk.
+Winking at old people.
+(24) Wiping her butt.
+Wizard music.
+Wondering if it's possible to get some of that salsa to go.
+Words.
+(uk 52) Your mum.
+Your weird brother.
+
+== sex svarta
+___? Oh yeah. There's porn about that.
+___. The best way to spice up your sex life.
+A recent laboratory study shows that undergraduates have 50% less sex after being exposed to ___.
+During sex, I like to think about ___.
+Fun tip! When your man asks you to go down on him, try surprising him with ___ instead.
+How did I lose my virginity?
+Lovin' you is easy 'cause you're ___.
+What brought the orgy to a grinding halt?
+What has been making life difficult at the nudist colony?
+What will always get you laid?
+When all else fails, I can always masturbate to ___.
+
+== sex vita
+(I am doing Kegels right now.)
+2 Girls 1 Cup.
+50,000 volts straight to the nipples.
+A big black dick.
+(uk) A bit of slap and tickle.
+(uk 88) A bleached arsehole.
+(88) A bleached asshole.
+(30) A caress of the inner thigh.
+A cherry-wood spanking bench.
+A defective condom.
+A Fleshlight.
+(30) A gentle caress of the inner thigh.
+A ginger's freckled ballsack.
+A gossamer stream of jizz that catches the light as it arcs through the morning air.
+A homoerotic volleyball montage.
+A man on the brink of orgasm.
+A micropenis.
+(uk) A posh wank.
+A sad god with a shit-covered pair of nipples.
+A sad handjob.
+A sausage festival.
+A snapping turtle biting the tip of your penis.
+A stray pube.
+A three-way with my wife and Shaquille O'Neal.
+(us) A vagina that tastes like the bathroom floors at Tom's Diner.
+A vajazzled vagina.
+Adult Friendfinder.
+(au) All four prongs of an echidna's penis.
+All my gentleman suitors.
+All the dudes I've fucked.
+An ass like two football helmets.
+An asymmetric boob job.
+An erection that lasts longer than four hours.
+(ca) An icy handjob from an Edmonton hooker.
+An octopus giving seven handjobs and smoking a cigarette.
+An older woman who knows her way around the penis.
+Anal beads.
+Announcing that I am about to cum.
+Assless chaps.
+Balls. Big balls. Really big balls.
+Bisexuality.
+Bitches.
+Blood fisting.
+Blowing my boyfriend so hard he shits.
+(uk 1) Braiding three penises into a Curly Wurly.
+(1) Braiding three penises into a licorice twist.
+(1) Braiding three penises into a Twizzler.
+Casually suggesting a threesome.
+(uk) Cheeky bum sex.
+Cockasaurus rex: the horniest dinosaur of them all.
+(50) Concealing a boner.
+(50) Concealing an erection.
+Consensual sex.
+(uk) Cottaging.
+Crazy hot cousin sex.
+Cumming deep inside my best bro.
+Dad's funny balls.
+(uk 94) Daniel Radcliffe's delicious arsehole.
+(94) Daniel Radcliffe's delicious asshole.
+Deflowering the princess.
+Dental dams.
+Denying sex to play video games.
+Dick fingers.
+Dick pics.
+(uk) Dogging.
+(5) Doin' it in the butt.
+(uk 5) Doin' it up the bum.
+(5) Doing it in the butt.
+(uk 95) Eating a hard boiled egg out of my husband's arsehole.
+(95) Eating a hard boiled egg out of my husband's asshole.
+(uk 7) Edible underpants.
+(7) Edible underwear.
+Erectile dysfunction.
+Explaining how vaginas work.
+(8) Extremely tight jeans.
+(8) Extremely tight pants.
+(uk 8) Extremely tight trousers.
+Fake tits.
+Fingering.
+Flavored condoms.
+Flying sex snakes.
+Foreskin.
+Friends with benefits.
+Front butt.
+Fucking the weatherman on live television.
+Full frontal nudity.
+Gay animals.
+Genital piercings.
+Getting cummed on.
+Getting fingered.
+(12) Getting so angry that you pop a boner.
+(uk 12) Getting so angry that you pop a stiffy.
+Girls who shouldn't go wild.
+Gloryholes.
+Going an entire day without masturbating.
+Golden showers.
+Half-assed foreplay.
+Harry Potter erotica.
+(au) Having a Golden Gaytime.
+Having a penis.
+(au) Having a shag in the back of a ute.
+Having sex for the first time.
+Having sex too soon after giving birth.
+(ca) Having sex with every man in Winnipeg.
+Having sloppy sex as your dog watches.
+Heteronormativity.
+Hillary Clinton's favorite nipple clamps.
+How far I can get my own penis up my butt.
+How wet my pussy is.
+Impotence.
+(uk 14) Inserting a jam jar into my anus.
+(14) Inserting a Mason jar into my anus.
+Itchy pussy.
+Kegel Balls.
+(uk) Letting Gemma Collins squirt on your face.
+Looking for your Dad's porn stash.
+Looking in the mirror, applying lipstick, and whispering "tonight, you will have sex with Tom Cruise."
+Loose lips.
+Lumberjack fantasies.
+Making sex at her.
+Making the penises kiss.
+Man meat.
+Martha Stewart's gold plated vagina.
+Masturbating.
+Masturbation.
+(uk) Maureen of Blackpool, Reader's Wife of the Year 1988.
+Menstruation porn.
+More elephant cock than I bargained for.
+My balls on your face.
+My bright pink fuckhole.
+My collection of high-tech sex toys.
+My collection of Japanese sex toys.
+My first kiss.
+My genitals.
+My good bra.
+My humps.
+My little boner.
+My neck, my back, my pussy, and my crack.
+My sex life.
+(ca) Naked News.
+Natural male enhancement.
+Nip slips.
+Nipple blades.
+Nocturnal emissions.
+Not reciprocating oral sex.
+One titty hanging out.
+Optimus Prime having sex with a dishwasher.
+Pac-Man uncontrollably guzzling cum.
+Panda sex.
+Penis breath.
+Penis envy.
+Perfunctory foreplay.
+Permanent Orgasm-Face Disorder.
+Pictures of boobs.
+Pixelated bukkake.
+Porn stars.
+Pumpkin spice flavored condoms.
+Queefing.
+Road head.
+Robbing a sperm bank.
+Running out of semen.
+(us) Ruth Bader Ginsburg brutally gaveling your penis.
+Same-sex ice dancing.
+Screaming Orgasm.
+Scrotum tickling.
+Seduction.
+(18) Seeing Grandma naked.
+(uk 18) Seeing Granny naked.
+Sex with Patrick Stewart.
+Sexting.
+Sexual humiliation.
+Sexual peeing.
+Sexual tension.
+Sexy pillow fights.
+Showing up to an orgy for the food.
+Sideboob.
+Sitting on my face and telling me I'm garbage.
+Sitting on my face.
+Sitting on someone's face.
+Soft, kissy missionary sex.
+Still being a virgin.
+Sucking some dicks to not get drafted.
+(ca) Syrupy sex with a maple tree.
+Tasteful sideboob.
+Tearing that ass up like wrapping paper on Christmas morning.
+Tentacle porn.
+That awkward family who thinks it's "cybersex Monday."
+That one gay Teletubby.
+The art of seduction.
+The boners of the elderly.
+The clitoris.
+The crazy, ball-slapping sex your parents are having right now.
+The female orgasm.
+The gays.
+The homosexual agenda.
+The homosexual lifestyle.
+(ca 26) The only gay person in a hundred kilometers.
+(us 26) The only gay person in a hundred miles.
+The taint; the grundle; the fleshy fun-bridge.
+These hoes.
+Third base.
+Those times when you get sand in your vagina.
+Three dicks at the same time.
+Throwing a virgin into a volcano.
+Tongueing a balloon knot arsehole.
+Toni Morrison's vagina.
+Touching a pug right on his penis.
+(uk 22) Used knickers.
+(22) Used panties.
+Viagra®.
+(us 23) Waking up half-naked in a Denny's parking lot.
+(uk 23) Waking up half-naked in a Little Chef car park.
+(au 23) Waking up half-naked in a Macca's car park.
+Wet dreams.
+What that mouth do.
+Whipping it out.
+Wifely duties.
+(uk 24) Wiping her bum.
+(uk 25) Women in yoghurt adverts.
+(25) Women in yoghurt commercials.
+(25) Women in yogurt commercials.
+Women's undies.
+Worshipping that pussy.
+
+== kropp svarta
+(us 64) Dude, do not go in that bathroom. There's ___ in there.
+(ca 64) Dude, do not go in that washroom. There's ___ in there.
+(au 64) Mate, do not go in that bathroom. There's ___ in there.
+(au 64) Mate, do not go in that toilet. There's ___ in there.
+What do old people smell like?
+What gives me uncontrollable gas?
+What's that smell?
+What's the crustiest?
+When I pooped, what came out of my butt?
+When I'm pooping, I like to think about ___.
+Why am I sticky?
+Why do I hurt all over?
+
+== kropp vita
+A ball of earwax, semen, and toenail clippings.
+A bird that shits human turds.
+A clandestine butt scratch.
+(uk) A fanny fart.
+A fart so powerful that it wakes the giants from their thousand-year slumber.
+A slightly used tampon.
+A Super Soaker™ full of cat pee.
+(uk) A vindaloo poo.
+(92) An endless stream of diarrhea.
+(uk 92) An endless stream of diarrhoea.
+An unsurprising rash.
+Bingeing and purging.
+(uk 10) Bogies.
+(10) Boogers.
+(au) Chundering into a kangaroo's pouch.
+(uk 6) Dirty nappies.
+(uk) Doing a shit in Pudsey Bear's eyehole.
+(27) Drinking out of the toilet and eating garbage.
+(uk 27) Drinking out of the toilet and eating rubbish.
+Dry heaving.
+Dying of dysentery.
+Eating an albino.
+Expecting a burp and vomiting on the floor.
+Farting and walking away.
+Farting into your petticoats and wafting it at Lord Gregory.
+(9) Fiery poops.
+(uk 9) Fiery poos.
+Flesh-eating bacteria.
+Going around sniffing people's armpits.
+Grandpa's bald spot.
+Having anuses for eyes.
+Irritable Bowel Syndrome.
+Leaked footage of Kate Middleton's colonoscopy.
+Leprosy.
+Literally eating shit.
+Lockjaw.
+Menstrual rage.
+Mouth herpes.
+Not covering your mouth when you sneeze.
+Obesity.
+Old-people smell.
+Passing a kidney stone.
+Peeing a little bit.
+People who smell their own socks.
+Pooping back and forth. Forever.
+Pooping in a laptop and closing it.
+Pooping in the soup.
+(6) Poopy diapers.
+Poor personal hygiene.
+(au) Pulling pits.
+Scrubbing under the folds.
+(uk) Shitting out a perfect Cumberland sausage.
+Shitting out a screaming face.
+Smegma.
+Sniffing and kissing my feet.
+(ca) Snotsicles.
+Soiling oneself.
+Some really sticky Kentucky Durban.
+Sudden Poop Explosion Disease.
+Testicular torsion.
+The hiccups.
+The morbidly obese.
+The placenta.
+The prunes I've been saving for you in my armpits.
+Trench foot.
+(au) Twenty tonnes of bat shit.
+Vomiting seafood and bleeding anally.
+Walking in on Dad peeing into Mom's mouth.
+When you fart and a little bit comes out.
+
+== kand svarta
+(58) After the earthquake, Sean Penn brought ___ to the people of Haiti.
+(us) BILLY MAYS HERE FOR ___.
+But before I kill you, Mr. Bond, I must show you ___.
+(78) Coming this season, Samuel Beckett's classic existential play: Waiting for ___.
+Coming to theaters this holiday season, "Star Wars: The Rise of ___."
+During his childhood, Salvador Dali produced hundreds of paintings of ___.
+During his short-lived boxing career, the Messiah fought under the name Jesus "___" Christ.
+During Picasso's often-overlooked Brown Period, he produced hundreds of paintings of ___.
+Hey Reddit! I'm ___. Ask me anything.
+I got 99 problems, but ___ ain't one.
+I know when that hotline bling, that can only mean one thing: ___.
+I'm Lebron James, and when I'm not slamming dunks, I love ___.
+In his new self-produced album, Kanye West raps over the sounds of ___.
+In his new summer comedy, Rob Schneider is ___ trapped in the body of ___.
+In M. Night Shyamalan's new movie, Bruce Willis discovers that ___ had really been ___ all along.
+Next from J.K. Rowling: Harry Potter and the Chamber of ___.
+(uk) Next up on Channel 4: Ramsay's ___ Nightmares.
+Nobody expects the Spanish Inquisition. Our chief weapons are fear, surprise, and ___.
+The theme for next year's Eurovision Song Contest is "We are ___."
+(ca 78) This season at the Princess of Wales Theatre, Samuel Beckett's classic existential play: Waiting for ___.
+(au 78) This season at the Sydney Opera House, Samuel Beckett's classic existential play: Waiting for ___.
+(us 79) Today on Jerry Springer: "Help! My son is ___!"
+(us 79) Today on Maury: "Help! My son is ___!"
+(uk 79) Today on The Jeremy Kyle Show: "Help! My son is ___!"
+(au) What broke up the original Wiggles?
+What did Vin Diesel eat for dinner?
+What is Batman's guilty pleasure?
+
+== kand vita
+A Bop It™.
+(uk) A madman who lives in a police box and kidnaps women.
+A neglected Tamagotchi™.
+Academy Award winner Meryl Streep.
+(us) American Gladiators.
+(uk) An argument with Richard Dawkins.
+An Evening with Michael Buble.
+An M. Night Shyamalan plot twist.
+Another goddamn vampire movie.
+Arnold Vosloo.
+(au) Ball-by-ball commentary from Richie Benaud.
+(au) Bananas in Pajamas.
+BATMAN!
+Benedict Cumberbatch.
+Bill Nye the Science Guy.
+Bond, James Bond.
+Bono.
+Britney Spears at 55.
+Cardi B.
+Christopher Walken.
+(au) Clive Palmer's soft, shitty body.
+Cookie Monster devouring the Eucharist wafers.
+(us) Count Chocula.
+Creed.
+Danny DeVito.
+Darth Vader.
+(us) Dave Matthews Band.
+David Bowie flying in on a tiger made of lightning.
+Dining with cardboard cutouts of the cast of Friends.
+Disco Inferno.
+(ca) Don Cherry's wardrobe.
+Dwayne "The Rock" Johnson.
+Emma Watson.
+FALCON PUNCH!!!
+(us) Feeding Rosie O'Donnell.
+Gandalf.
+(us) Garth Brooks.
+(us) Glenn Beck being harried by a swarm of buzzards.
+(us) Glenn Beck catching his scrotum on a curtain hook.
+(us) Glenn Beck convulsively vomiting as a brood of crab spiders hatches in his brain and erupts from his tear ducts.
+(us) Glenn Beck.
+(us) Home video of Oprah sobbing into a Lean Cuisine®.
+Hulk Hogan.
+(us) J.D. Power and his associates.
+(uk) Jedward.
+Jennifer Lawrence.
+(au) John Howard's eyebrows.
+(us) Judge Judy.
+Just touching David Beckham's hair.
+Justin Bieber's favorite burger joint.
+Kanye West.
+Keanu Reeves.
+Kourtney, Kim, Khloe, Kendall, and Kylie.
+Lady Gaga.
+Lance Armstrong's missing testicle.
+Lena Dunham.
+Marky Mark and the Funky Bunch.
+Miley Cyrus at 55.
+Miley Cyrus.
+Morgan Freeman's voice.
+Mr. Clean, right behind you.
+(ca) Mr. Dressup.
+Mr. Frodo's ring.
+Mr. Snuffleupagus.
+(au) Mr. Squiggle, the Man from the Moon.
+(uk) Muzzy.
+Natalie Portman.
+(us) NBA superstar LeBron James.
+Nickelback.
+Nicolas Cage.
+Oompa-Loompas.
+Paris Hilton.
+Peanut Butter Jelly Time.
+Pussy Galore.
+Ring Pops.
+Ripping off the Beatles.
+Robert Downey Jr.
+RoboCop.
+Ryan Gosling riding in on a white horse.
+Santa Claus.
+(uk) Scalping the Milkybar Kid.
+(ca) Schmirler the Curler.
+Sean Connery.
+Sean Penn.
+Shaquille O'Neal's acting career.
+Skeletor.
+(au) Skippy the Bush Kangaroo.
+SNES cartridge cleaning fluid.
+Stephen Hawking talking dirty.
+Stormtroopers.
+Swag.
+(us 28) The Bachelorette season finale.
+The Care Bear Stare.
+(uk) The entire cast of Downton Abbey.
+The Force.
+The guys from Queer Eye.
+The Hamburglar.
+(au) The Hemsworth brothers.
+(uk) The Honey Monster.
+The Human Centipede: infinity edition.
+(us) The Kool-Aid Man.
+The Little Engine That Could.
+The penny whistle solo from "My Heart Will Go On."
+The People's Elbow.
+The plot of a Michael Bay movie.
+The Red Hot Chili Peppers.
+(uk) The Stig.
+(uk 28) The Strictly Come Dancing season finale.
+(uk) The sudden appearance of the Go Compare man.
+The Thong Song.
+The way James Bond treats women.
+The World of Warcraft.
+Tickle Me Elmo.
+Tiger Woods.
+Tom Cruise.
+Waking up in Idris Elba's arms.
+Will Smith.
+William Shatner.
+YOU MUST CONSTRUCT ADDITIONAL PYLONS.
+
+== pol svarta
+(us 86) After eight years in the White House, how is Obama finally letting loose?
+(us) Future historians will agree that ___ marked the beginning of America's decline.
+In Rome, there are whisperings that the Vatican has a secret room devoted to ___.
+In the seventh circle of Hell, sinners must endure ___ for all eternity.
+Military historians remember Alexander the Great for his brilliant use of ___ against the Persians.
+(us) My fellow Americans: Before this decade is out, we will have ___ on the moon!
+(ca) O Canada, we stand on guard for ___.
+Rumor has it that Vladimir Putin's favorite dish is ___ stuffed with ___.
+The Four Horsemen of the Apocalypse: Pestilence, War, Famine, and ___.
+(us 77) The U.S. has begun airdropping ___ to the children of Afghanistan.
+(uk) UKIP: Putting ___ First!
+What am I giving up for Lent?
+(us 77) What did the US airdrop to the children of Afghanistan?
+(us) What does Dick Cheney prefer?
+(86) What helps Barack Obama unwind?
+(86) What helps Obama unwind?
+What is George W. Bush thinking about right now?
+(uk) What kept Margaret Thatcher busy in her waning years?
+(us 82) What's Teach for America using to inspire inner city students to succeed?
+(us 85) When I am President of the United States, I will create the Department of ___.
+(us 85) When I am President, I will create the Department of ___.
+(ca 85) When I am Prime Minister of Canada, I will create the Department of ___.
+(ca 85) When I am Prime Minister of Canada, I will create the Ministry of ___.
+(uk 85) When I am Prime Minister, I will create the Department of ___.
+(au 85) When I am Prime Minister, I will create the Ministry of ___.
+When Pharaoh remained unmoved, Moses called down a Plague of ___.
+While the United States raced the Soviet Union to the moon, the Mexican government funneled millions of pesos into research on ___.
+White people like ___.
+
+== pol vita
+(au) A six-point plan to stop the boats.
+A thousand Scottish warriors lifting their kilts in unison.
+(ca) A vastly superior healthcare system.
+A wisecracking terrorist.
+(us) Aaron Burr.
+(us) Alexandria Ocasio-Cortez.
+America.
+Americanization.
+(uk) An entrenched class system.
+(us) Another surprising Osprey crash.
+(uk) Anything that comes out of Prince Philip's mouth.
+Australia.
+Barack Obama.
+(uk) Blowing up Parliament.
+Brexit.
+(ca) Burning down the White House.
+(ca) Canada: America's Hat.
+(us) Capturing Newt Gingrich and forcing him to dance in a monkey suit.
+Chemical weapons.
+Classist undertones.
+Converting to Islam.
+(uk) Crumpets with the Queen.
+(uk) David Cameron.
+Dick Cheney.
+Diversity.
+Donald J. Trump.
+Donald Trump's deleted tweets.
+(43) Dr. Martin Luther King, Jr.
+(uk) Ed Balls.
+(uk) Egging an MP.
+England.
+Exorcism.
+Faith healing.
+Fellowship in Christ.
+(us) Filling Sean Hannity with helium and watching him float away.
+(us) Forgetting the Alamo.
+Former President George W. Bush.
+(us) Fox News.
+Gandhi.
+Genghis Khan.
+German Chancellor Angela Merkel.
+Giving birth to the Antichrist.
+Global warming.
+God.
+Grassroots support.
+(uk 42) Her Majesty, Queen Elizabeth II.
+(42) Her Royal Highness, Queen Elizabeth II.
+(us) Historically black colleges.
+Homeless people.
+Illegal immigrants.
+Improvised explosive devices.
+Intelligent design.
+Italians.
+Jehovah's Witnesses.
+Jesus.
+Joe Biden.
+John Wilkes Booth.
+(ca) Justin Trudeau.
+Keeping Christ in Christmas.
+Kim Jong-il.
+Kim Jong-un.
+Land mines.
+Liberals.
+Mansplaining.
+MechaHitler.
+Michelle Obama's arms.
+(us) Mike Pence.
+(uk) Moon a Prime Minister.
+(44) Muhammad (Peace Be Upon Him).
+(44) Muhammad (Praise Be Unto Him).
+Mutually assured destruction.
+Not giving a shit about the Third World.
+Parting the Red Sea.
+(au) Pauline Hanson.
+Police brutality.
+Polish People.
+Poverty.
+(au) Profound respect and appreciation for indigenous culture.
+(uk) Pronouncing the names of northern Welsh towns.
+(uk 17) Punching an MP in the face.
+Queen Elizabeth's immaculate anus.
+(us) Racially-biased SAT questions.
+Radical Islamic terrorism.
+Reverse gentrification.
+Rich people.
+Rising sea levels consistent with scientific predictions.
+(ca) Rob Ford.
+(uk) Rubbing Boris Johnson's belly until he falls asleep.
+Rupert Murdoch.
+(us) Rush Limbaugh's soft, shitty body.
+(us) Sarah Palin's crazy pills.
+Scientology.
+(au) Shipping convicts to Australia.
+(uk) Slapping Nigel Farage over and over.
+Slavs.
+Spaniards.
+Stalin.
+(ca) Stephen Harper.
+(us) Steve Bannon.
+(au) Summoning Harold Holt from the sea in a time of great need.
+Terrorists.
+The American Dream.
+(us) The Amish.
+The Black Death.
+The Blood of Christ.
+(uk) The bloody Welsh.
+(uk) The BNP.
+(us) The Boy Scouts of America.
+The Chinese gymnastics team.
+(uk) The Daily Mail.
+The Dalai Lama.
+The Donald Trump Seal of Approval.™
+(uk) The EDL.
+The entire Mormon Tabernacle Choir.
+The entire Mormon Tabernacle Choir.
+(ca) The FLQ.
+The French.
+The glass ceiling.
+The Great Depression.
+(au) The Great Emu War.
+The Holy Bible.
+The illusion of choice in a late-stage capitalist society.
+The North.
+(ca) The Official Languages Act. La Loi sur les langues officielles.
+The opioid epidemic.
+The Patriarchy.
+The Pope.
+The Rapture.
+The Red Menace.
+(43) The Rev. Dr. Martin Luther King, Jr.
+(ca) The Royal Canadian Mounted Police.
+The Russians.
+The South.
+(us) The Superdome.
+The terrorists.
+The total collapse of the global financial system.
+The true meaning of Christmas.
+(us) The Underground Railroad.
+The violation of our most basic human rights.
+The wonders of the Orient.
+The wrath of Vladimir Putin.
+(uk) Theresa May.
+(us) Tickling Sean Hannity, even after he tells you to stop.
+Tiny terrorists.
+(au) Tony Abbott in budgie smugglers.
+(uk) Tories.
+Vigilante justice.
+Vladimir Putin.
+White people.
+White privilege.
+(au) Whoever the Prime Minister is these days.
+(97) Women of color.
+(97) Women of colour.
+Women voting.
+World peace.
+Xenophobia.
+
+== morkt svarta
+(us 58) After Hurricane Katrina, Sean Penn brought ___ to all the people of New Orleans.
+(us 58) After Hurricane Katrina, Sean Penn brought ___ to the people of New Orleans.
+In Michael Jackson's final moments, he thought about ___.
+(au 73) Life for Aboriginal people was forever changed when the white man introduced them to ___.
+(us 73) Life for American Indians was forever changed when the White Man introduced them to ___.
+
+== morkt vita
+10,000 Syrian refugees.
+400 years of colonial atrocities.
+72 virgins.
+A bowl of mayonnaise and human teeth.
+A copy of Bedside Hitler.
+A crucifixion.
+A drive-by shooting.
+(90) A fetus.
+(uk 90) A foetus.
+A Mexican.
+A pyramid of severed heads.
+A sassy black woman.
+(au) A stingray barb through the chest.
+A surprisingly low amount of prison rape.
+A wheelchair death race.
+(us) A white ethnostate.
+A windmill full of corpses.
+Accidentally slipping yourself a roofie.
+Advice from a wise, old black man.
+African children.
+AIDS.
+Amputees.
+(uk) An Army of smack heads with HIV infected needles.
+An icepick lobotomy.
+An unwanted pregnancy.
+Asians who aren't good at math.
+Auschwitz.
+Autocannibalism.
+Battlefield amputations.
+Being black.
+(uk 93) Being marginalised.
+(93) Being marginalized.
+Being white.
+Bestiality.
+Black people.
+(au) Boat people; half boat, half human.
+Brown people.
+Cheating in the Paralympics.
+Cheating in the Special Olympics.
+Child abuse.
+Children on leashes.
+(au 29) Chunks of dead backpacker.
+(29) Chunks of dead hitchhiker.
+(29) Chunks of dead prostitute.
+Civilian casualties.
+Coat hanger abortions.
+Committing suicide.
+(au) Contagious face cancer.
+Copping a feel.
+Crucifixion.
+Date rape.
+Dead babies.
+Dead parents.
+(au) Dropping a baby down the dunny.
+Drowning the kids in the bathtub.
+Dwarf tossing.
+Ethnic cleansing.
+Eugenics.
+Executing a hostage every hour.
+Firing a rifle into the air while balls deep in a squealing hog.
+(uk 96) Forced sterilisation.
+(96) Forced sterilization.
+Fucking my sister.
+Gary Coleman.
+Gay conversion therapy.
+German dungeon porn.
+(au) Good-natured, fun-loving Aussie racism.
+Heath Ledger.
+(36) Helplessly giggling at the mention of Hutus and Tutsis.
+How awesome it is to be white.
+(us) Hurricane Katrina.
+Incest.
+Invading Poland.
+(uk) Jade Goody's cancerous remains.
+Jew-fros.
+Jewish fraternities.
+Kamikaze pilots.
+(3) Kids with ass cancer.
+(uk 3) Kids with bum cancer.
+(4) Kissing grandma on the forehead and turning off her life support.
+(uk 4) Kissing nan on the forehead and turning off her life support.
+Making a list of people to kill.
+(au) Making up for centuries of oppression with one day of apologising.
+Michael Jackson.
+Mild racism and extreme homophobia.
+Murdering our parents.
+My abusive boyfriend who really isn't so bad once you get to know him.
+My black ass.
+My father, who died when I was seven.
+Nazis.
+Necrophilia.
+Newly incorporated kamikaze tactics.
+Only dating Asian women.
+(16) Our first chimpanzee President.
+(ca 16) Our first chimpanzee Prime Minister.
+Overpowering your father.
+Picking up girls at the abortion clinic.
+Poorly-timed Holocaust jokes.
+Praying the gay away.
+Racist Christmas Present.
+Raping and pillaging.
+(us) Rip Torn dropkicking anti-Semitic lesbians.
+Rohypnol.
+Roofied Punch.
+Roofies.
+Scalping.
+Selling crack to children.
+Seppuku.
+Seven dead and three in critical condition.
+Sex with animals.
+Shaking a baby until it stops crying.
+Sharing needles.
+Slaughtering innocent civilians.
+Smallpox blankets.
+Somali pirates.
+Stephen Hawking.
+(au) Steve Irwin.
+(36) Stifling a giggle at the mention of Hutus and Tutsis.
+Stranger Danger.
+Suicidal thoughts.
+Surprise sex!
+Taking a sheep-wife.
+(ca) Terry Fox's prosthetic leg.
+The baby that ruined my pussy.
+The bombing of Nagasaki.
+The deformed.
+The Gulags.
+The hardworking Mexican.
+(uk) The Hillsborough Disaster.
+The Jews.
+The KKK.
+The profoundly handicapped.
+The screams...the terrible screams.
+(us) The Three-Fifths compromise.
+The token minority.
+(us) The Trail of Tears.
+The Ubermensch.
+The unstoppable tide of Islam.
+(us) The Virginia Tech Massacre.
+(au) The White Australia Policy.
+(39) This month's mass shooting.
+(39) This year's mass shooting.
+Total control of the media.
+Waterboarding.
+(us) Wearing Blues under your Klan robe.
+White power.
+White-man scalps.
+(us) Yelling "BABY KILLERS" at boots in an airport terminal.
