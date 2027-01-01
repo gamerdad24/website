@@ -73,7 +73,7 @@ body[data-screen=game] #game{display:grid}
 #mid>*{position:relative;z-index:1}
 #mid-top{flex:1;display:grid;place-items:center;width:100%;min-height:0}
 .logo{font-size:8.6cqi;text-align:center;max-width:62cqi}
-#mid-top>div{animation:pop .22s ease-out}
+#mid-top>div{animation:pop .22s ease-out}#mid-top>div:not(.card,.logo){width:100%}
 @keyframes pop{from{transform:scale(.82) rotate(-3deg);opacity:0}}
 #dice>div{display:flex;gap:1.6cqi}#dice svg{width:7.4cqi;min-width:30px;animation:tumble .45s ease-out}#dice svg:nth-child(2){animation-duration:.55s}
 @keyframes tumble{from{transform:translateY(-9cqi) rotate(-300deg)}60%{transform:translateY(.8cqi) rotate(14deg)}}
@@ -127,5 +127,6 @@ body[data-screen=game] #game{display:grid}
   #log{height:4.1em}#cam{width:100%;padding:3px 7px 5px}#cam>b{font-size:10px}.logo{font-size:8.9cqi}
   .cols{gap:10px}.pick{font-size:14px;gap:6px}#mid .deed td{padding-inline:8px}#mid .deed .small{display:none}#mid .deed table{margin-bottom:3px}#mid-top{place-items:start center}#mid-top .logo,#mid-top .card{align-self:center}#mid .deed{margin-block:0}
 }
+@media(max-width:380px){#mid .deed{line-height:1.12}#mid .deed-h{padding:.3em}}
 @media(max-width:900px){#lobby{padding-top:30vw;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){#tokens div{transition:none}}

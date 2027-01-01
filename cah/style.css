@@ -88,7 +88,7 @@ textarea{resize:vertical;line-height:1.45;display:block}
 #table:has(.subs){grid-row:1/3}
 #tools{display:flex;gap:8px;flex:none}
 #over ol li{align-items:center}#over ol li span:nth-of-type(1){flex:1}#over .av{width:36px;height:36px}
-@media(max-width:900px){.hero{height:92vw;max-height:600px;min-height:330px}}
+@media(max-width:900px){.hero{height:92vw;max-height:600px;min-height:330px}#over{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;gap:16px}
   #black .card{aspect-ratio:auto}
