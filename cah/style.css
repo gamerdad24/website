@@ -1,0 +1,102 @@
+@font-face{font-family:"Familjen Grotesk";src:url(familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#555,#b4b4b4);--rule:light-dark(#d0d0d0,#3d3d3d);--dim:light-dark(#ededed,#222);--field:var(--bg);--go:var(--ink);--go-ink:var(--bg);--font:"Familjen Grotesk",Helvetica,Arial,sans-serif;--r:8px}
+/* Svartvitt rakt igenom: avatarer och reaktioner tappar färgen här, men inte när man väljer avatar. */
+.av,#floats b,#rx-pop{filter:grayscale(1) contrast(1.1)}#av .av,#d-av .av{filter:none}
+
+/* kort: alltid svart och vitt, oavsett tema */
+.card{container-type:inline-size;display:block;position:relative;aspect-ratio:5/7;min-height:0;width:100%;padding:0;border:2px solid light-dark(#000,#fff);border-radius:12px;background:#fff;color:#000;text-align:left;overflow:hidden}
+.card>span{position:absolute;inset:0;padding:8cqi 8cqi 7cqi;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-weight:700;font-size:clamp(15px,11.4cqi,30px);line-height:1.12;letter-spacing:-.012em;hyphens:auto;overflow-wrap:break-word}
+.card.m>span{font-size:clamp(14px,9.4cqi,25px)}.card.l>span{font-size:clamp(13px,7.7cqi,21px)}
+.card small{font-size:13px;font-weight:500;line-height:1.2;letter-spacing:0;color:#595959;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.b{background:#000;color:#fff}.card.b small{color:#b8b8b8}
+.card u{text-decoration-thickness:.09em;text-underline-offset:.16em}
+.card.back{background:#fff}
+.card.back::before{content:"";position:absolute;inset:8px;border-radius:5px;background:repeating-linear-gradient(45deg,#000 0 7px,#fff 7px 14px)}
+button.card:hover{background:#fff}
+
+/* start */
+.hero{position:relative;background:light-dark(#000,#fff);overflow:hidden;min-height:420px}
+.hero .card{position:absolute;width:min(46%,340px);left:50%;top:50%;border-color:#000}
+.hero .card.b{border-color:#fff}
+.hero .card:nth-child(1){transform:translate(-114%,-78%) rotate(-12deg)}
+.hero .card:nth-child(2){transform:translate(12%,-84%) rotate(10deg)}
+.hero .card:nth-child(3){transform:translate(2%,-14%) rotate(18deg)}
+.hero .card:nth-child(4){transform:translate(-68%,-38%) rotate(-4deg);width:min(52%,390px)}
+
+
+/* lobby */
+#decks{display:grid;gap:18px}#pool{font-size:19px}#own{display:grid;gap:10px;justify-items:start}
+
+/* spelet */
+#game{flex-direction:column;gap:20px;min-height:100dvh;max-width:1480px;padding-block:14px 0}
+#game header{display:flex;gap:12px;align-items:center}
+#score{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none;padding:3px}
+#score .av{width:34px;height:34px}
+#score li{flex:none;display:flex;align-items:center;gap:9px;padding:6px 12px 6px 7px;min-height:46px;border-radius:8px;border:2px solid var(--rule);line-height:1.15;white-space:nowrap}
+#score li.czar{border-color:var(--ink)}
+#score li.won{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#score li.off{opacity:.45}
+#score b{font-size:22px}#score i{font-style:normal;font-size:14px}
+.menu{flex:none}
+.board{display:grid;grid-template-columns:minmax(210px,300px) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+#table h2{margin-bottom:12px}
+.subs{display:flex;flex-wrap:wrap;gap:16px}
+.sub{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0;border:0;border-radius:14px;background:none;align-content:start;text-align:left;width:clamp(150px,17vw,210px)}
+.sub.n2{width:clamp(308px,34vw,428px)}.sub.n3{width:clamp(320px,48vw,620px)}
+.sub p{grid-column:1/-1;grid-row:2;font-weight:600;padding-inline:2px}
+button.sub:hover{background:none}button.sub:hover .card{transform:translateY(-4px)}
+.sub.sel .card,.sub.win .card,#hand .card.sel{outline:6px solid var(--ink);outline-offset:3px}
+.sub.sel,.sub.win{margin:9px}.sub.win.n2,.sub.win.n3,.sub.sel.n2,.sub.sel.n3{gap:22px}
+.sub.lost{opacity:.5}
+#hand:empty{display:none}
+#hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding-bottom:12px}
+#hand h2{grid-column:1/-1}
+#hand button.card:disabled{opacity:.6}
+#hand button.card:not(:disabled):hover{transform:translateY(-4px)}
+.nr{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font:700 18px/32px "Familjen Grotesk",sans-serif;text-align:center}
+#bar{position:sticky;bottom:0;margin:auto calc(-1*max(4vw,16px)) 0;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;min-height:74px;z-index:2}
+#bar p{flex:1 1 180px;font-size:19px;line-height:1.3}
+#bar button{border-color:var(--bg);min-width:120px}#bar button:hover:not(.go){background:color-mix(in srgb,var(--bg) 22%,transparent)}
+#bar .go{background:var(--bg);color:var(--ink);min-width:150px}
+#bar :focus-visible{outline-color:var(--bg)}
+.clock.hot{background:var(--bg);color:var(--ink);padding:0 8px;border-radius:6px}
+@keyframes in{from{opacity:0;transform:translateY(14px) rotate(2deg)}}
+.new{animation:in .25s ease-out both}
+
+/* slut */
+#over{gap:36px;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
+#over section{display:grid;gap:16px}
+#over ol{margin:0;padding:0;list-style:none}
+#over ol li{display:flex;justify-content:space-between;gap:12px;font-size:20px;padding:8px 0;border-top:1px solid var(--rule)}
+#over ol li:first-child{font-size:30px;font-weight:700;border-top:2px solid var(--ink)}
+.best{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+
+/* egna kort */
+#d-mine{width:min(900px,calc(100vw - 24px))}
+.edit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+textarea{resize:vertical;line-height:1.45;display:block}
+#mine-t{height:min(44vh,360px);margin-top:4px}
+#mine-sum{font-weight:600;margin-bottom:4px}
+#mine-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;height:min(44vh,360px);overflow:auto;align-content:start}
+#mine-p .card>span{font-size:14px}
+
+/* Det svarta kortet ligger kvar i bild medan man väljer på handen. */
+.board{grid-template-rows:auto 1fr;row-gap:20px;flex:1}
+#black{grid-row:1/3;position:sticky;top:14px}#table,#hand{grid-column:2}
+#table:has(.subs){grid-row:1/3}
+#tools{display:flex;gap:8px;flex:none}
+#over ol li{align-items:center}#over ol li span:nth-of-type(1){flex:1}#over .av{width:36px;height:36px}
+@media(max-width:900px){.hero{height:92vw;max-height:600px;min-height:330px}}
+@media(max-width:640px){
+  .board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;gap:16px}
+  #black .card{aspect-ratio:auto}
+  #black{grid-row:auto;top:0;z-index:2;background:var(--bg);padding-block:6px;margin-block:-6px}#table,#hand{grid-column:1}#table:has(.subs){grid-row:auto}
+  #black .card>span{position:static;min-height:96px;max-height:34vh;overflow:auto;font-size:21px;padding:14px 16px}
+  .sub.sel .card,.sub.win .card,#hand .card.sel{outline-width:4px;outline-offset:2px}
+  #game{gap:16px}
+  #bar p{flex-basis:110px;font-size:17px}#bar button{min-width:0}
+  #hand,.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .sub,.sub.n2,.sub.n3{width:auto}.sub.n2,.sub.n3{grid-column:1/-1}
+  .sub.n3 .card>span{font-size:13px}
+  .edit{grid-template-columns:minmax(0,1fr)}#mine-t,#mine-p{height:26vh}
+}
