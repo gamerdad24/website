@@ -22,6 +22,8 @@ function skins() {
   return out;
 }
 let skin = {};
+// Fönster som är stora nog för datorns egen layout. Samma villkor som sist i style.css.
+const BIG = matchMedia('(min-width:1000px) and (min-height:600px) and (hover:hover)');
 const face = (p, cls) => avatar(skin[p?.id] || p?.av, cls);
 
 // ---------- brädet ----------
@@ -86,7 +88,7 @@ function pay() {
   for (const p of seats()) purse[p.id] = p.cash;
   folks();
   for (const { p, a, n } of diff) { // lappen täcker aldrig summan: till vänster om den på datorn, över namnet på mobilen
-    const e = line(p.id)?.querySelector('span'), r = box(e), all = box(line(p.id)), wide = innerWidth > 900; if (!r) continue; if (!p.out) count(e, a, p.cash, money);
+    const e = line(p.id)?.querySelector('span'), r = box(e), all = box(line(p.id)), wide = innerWidth > 900 && !(BIG.matches && all?.width < 330); if (!r) continue; if (!p.out) count(e, a, p.cash, money);
     say((n > 0 ? '+' : '') + money(n), wide ? { left: r.left - 54, top: r.top, width: 0, height: r.height } : all, n > 0 ? 'good' : 'bad', { up: wide ? 0 : all.height / 2 - 3 });
   }
   for (const d of diff) if (d.n < 0) for (const q of diff) if (q.n > 0) for (let i = 0; i < 3; i++) fly('💵', face(d.p), face(q.p), { ms: 520, delay: i * 110, turn: 40 }); // från den som betalar till den som får
@@ -113,7 +115,7 @@ function game() {
   board(); walk();
   patch('dice', v.dice ? `<div data-n="${v.rolls}" role="img" aria-label="Dice: ${v.dice.join(' and ')}">${v.dice.map(die).join('')}</div>` : '');
   offers(); props();
-  if (walking) patch('bar', `<p>${name(turn())} rolled ${v.dice[0] + v.dice[1]}.</p>`); else late();
+  if (walking) $('game').classList.toggle('mine', turn()?.id === v.me), patch('bar', `<p>${name(turn())} rolled ${v.dice[0] + v.dice[1]}.</p>`); else late();
   if ($('d-tile').open) tile(+$('d-tile').dataset.i);
 }
 // Det som ska vänta tills pjäsen är framme.
@@ -144,6 +146,7 @@ function bar() {
     const w = who(v.wait); s = `${w?.id !== t?.id ? `${name(w)} has to raise money.` : `${name(t)} ${t?.jail && v.step === 'roll' ? `is in ${WORDS.jail}.` : v.step === 'roll' ? 'is about to roll.' : v.step === 'buy' ? `is looking at ${TILES[t.pos].name}.` : 'is finishing the turn.'}`}`;
     if (v.watch) s = `You are watching. ${s}`; else if (m.out) s = `You are out. ${s}`;
   }
+  $('game').classList.toggle('mine', play && b.length > 0); // raden tänds när spelet väntar på dig
   if (play && !v.auction && seats().filter(p => !p.out).length > 1) B('trade', 'Trade');
   patch('bar', `<p>${s}</p><span class="clock"></span><div class="btns">${b.join('')}</div>`);
 }
@@ -156,11 +159,13 @@ function acts(i, all) {
   if (has('lift')) b.push(['lift', `Pay off ${money(Math.ceil(t.price * .55))}`]);
   return b.map(([a, x]) => `<button data-act="own" data-do="${a}" data-i="${i}" data-k="${a}${i}">${x}</button>`).join('');
 }
-const list = (p, all) => mine(p).map(i => { const o = own(i); return `<li><button class="prop${o.m ? ' m' : ''}" data-act="tile" data-i="${i}" data-k="p${i}">${dot(i)}<b>${TILES[i].name}</b><span>${o.m ? 'mortgaged' : TILES[i].k === 'util' ? 'rent: dice' : `rent ${money(v.rent[i])}`}</span>${houses(o.h)}</button>${p.id === v.me ? acts(i, all) : ''}</li>`; }).join('');
+const full = i => TILES.every((t, j) => t.set !== TILES[i].set || v.own[j]?.[0] === v.own[i][0]);
+const list = (p, all) => mine(p).map(i => { const o = own(i); return `<li data-i="${i}" data-set="${TILES[i].set || ''}"${full(i) ? ' class="full"' : ''}><button class="prop${o.m ? ' m' : ''}" data-act="tile" data-i="${i}" data-k="p${i}">${dot(i)}<b>${TILES[i].name}</b><span>${o.m ? 'mortgaged' : TILES[i].k === 'util' ? 'rent: dice' : `rent ${money(v.rent[i])}`}</span>${houses(o.h)}</button>${p.id === v.me ? acts(i, all) : ''}</li>`; }).join('');
 function props() {
   const m = me(); if (v.watch || m.out) return patch('props', '');
   const l = list(m, !!v.debt);
   patch('props', `<h2>Your properties</h2>${m.passes ? `<p>You have ${m.passes === 1 ? `a ${WORDS.pass}` : `${m.passes} ${WORDS.pass}es`}.</p>` : ''}${l ? `<ul>${l}</ul>` : '<p>You own nothing yet. Land on something and buy it.</p>'}`);
+  for (const e of $('props').querySelectorAll('li')) e.style.setProperty('--c', color(TILES[e.dataset.i])); // färgen överst på kortet, på datorn
 }
 function tile(i) {
   $('d-tile').dataset.i = i; const o = own(i);
@@ -238,7 +243,11 @@ boot({
     ...Object.fromEntries(simple.map(a => [a, () => act({ do: a })])),
     bid: d => act({ do: 'bid', n: +d.n }), own: d => act({ do: d.do, i: +d.i }), yes: d => act({ do: 'yes', id: d.id }), no: d => act({ do: 'no', id: d.id }), hurry: menuAct({ do: 'hurry' }),
     broke: () => { if (confirm('Give up? You are out of the game and everything you own goes to the one you owe.')) act({ do: 'broke' }); },
-    raise: () => $('props').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }),
+    raise: () => {
+      const behavior = calm() ? 'auto' : 'smooth', box = $('props'); if (!BIG.matches) return box.scrollIntoView({ behavior, block: 'start' });
+      const sell = [...box.querySelectorAll('li:has([data-do])')]; sell[0]?.scrollIntoView({ behavior, block: 'nearest' }); sell.forEach((e, i) => pop(e, { delay: i * 50, size: 1.08 }));
+      box.classList.add('hint'); clearTimeout(box._hint); box._hint = setTimeout(() => box.classList.remove('hint'), 2500); // syns också utan rörelse
+    },
     tile: d => { tile(+d.i); if ($('d-who').open) $('d-who').close(); if (!$('d-tile').open) $('d-tile').showModal(); },
     who: d => { const p = who(d.id); patch('who-b', `<h2>${face(p)}${esc(p.name)}</h2><p>${p.out ? 'Out of the game.' : `${money(p.cash)} in cash, ${money(p.worth)} in total.`}${p.passes ? ` Has a ${WORDS.pass}.` : ''}</p><ul>${list(p)}</ul>${!p.out && p.id !== v.me && !v.watch && !me().out ? `<button class="go" data-act="trade" data-id="${esc(p.id)}">Trade with ${esc(p.name)}</button>` : ''}`); $('d-who').showModal(); },
     trade: d => { $('trade-e').textContent = ''; trade(d.id); if ($('d-who').open) $('d-who').close(); $('d-trade').showModal(); }, with: d => trade(d.id), send,

@@ -30,6 +30,8 @@ function game() {
   const n = v.hand.length, sort = [...v.hand].sort((a, b) => 'rbgyw'.indexOf(a.c) - 'rbgyw'.indexOf(b.c) || (a.k > b.k ? 1 : a.k < b.k ? -1 : 0));
   $('hand').dataset.size = n > 20 ? 4 : n > 14 ? 3 : n > 8 ? 2 : 1;
   patch('hand', sort.map(k => `<button class="${k.ok ? 'ok' : 'no'}${k.id === v.drawn ? ' drawn' : ''}" data-act="card" data-id="${esc(k.id)}" data-k="${esc(k.id)}" aria-label="${label(k)}"${k.ok ? '' : ' disabled'}>${svg(k)}</button>`).join(''));
+  // Antalet kort och varje korts plats: på datorn räknar style.css ut hur handen ska läggas i en rad.
+  $('hand').style.setProperty('--n', n); [...$('hand').children].forEach((e, i) => e.style.setProperty('--i', i));
   bar(turn);
 }
 function bar(turn) {

@@ -4,6 +4,8 @@ import { box, rects, from, fly, flip, pop, rise, say, confetti } from '../games/
 import { parseList, fill, fillText, cap, MAX_OWN } from './cards.js';
 
 let sel = [], pickSub = null, sent = false;
+// Fönster som är stora nog för datorns egen layout. Samma villkor som sist i style.css.
+const BIG = matchMedia('(min-width:1000px) and (min-height:600px) and (hover:hover)');
 
 // ---------- kort ----------
 const size = t => t.length > 95 ? ' l' : t.length > 52 || /[^\s-]{13}/.test(t) ? ' m' : '';
@@ -13,6 +15,7 @@ const face = k => `<span><span>${blanks(k.t)}</span>${by(k)}</span>`;
 const filled = (b, cards) => fill(b, cards).map((x, i, a) => (x.svar ? `<u>${esc(x.t)}</u>` : esc(x.t)) + (x.svar && a[i + 1]?.svar ? ' ' : '')).join('');
 const blackCard = (k, cards) => `<div class="card b${size(k.t + (cards || []).join(''))}"><span><span>${cards ? filled(k.t, cards) : blanks(k.t)}</span>${by(k)}</span></div>`;
 const white = k => `<div class="card${size(k.t)}">${face(k)}</div>`;
+const BACK = '<div class="card back"></div>';
 
 // ---------- egna kort ----------
 const mine = () => store('mine') || '';
@@ -59,23 +62,35 @@ function lobby() {
 }
 
 // ---------- spelet ----------
+// Vad en spelare gör just nu. data-s är den korta varianten när många ska få plats.
+const state = p => { const [t, s = t] = !p.on ? ['away'] : p.czar ? ['judge'] : p.won ? ['won the round', '+1'] : v.phase !== 'play' ? ['points', ''] : p.done ? ['has played', '✓'] : ['thinking', '']; return `<i data-s="${s}">${t}</i>`; };
+// Rubriken, och till höger (bara på datorn) hur många som har svarat.
+const head = (h, p, x = '') => `<div class="top"><h2>${h}</h2>${p ? `<p>${p}</p>` : ''}${x}</div>`;
+const inText = crew => `<b>${crew.filter(p => p.done).length} of ${crew.length} ${crew.length === 1 ? 'is' : 'are'} in</b>`;
+const inPile = crew => `<div class="in">${inText(crew)}<span>${crew.map(p => `<i data-id="${esc(p.id)}"${p.done ? ' class="on"' : ''}></i>`).join('')}</span></div>`;
+// En plats per spelare: svaret med baksidan upp, eller den som fortfarande tänker. Syns bara på datorn.
+const slots = crew => crew.map(p => `<div class="slot${p.done ? ' on' : ''}" data-id="${esc(p.id)}">${p.done ? BACK : avatar(p.av)}<b>${esc(p.name)}</b>${p.done ? '' : `<i>${p.on ? 'thinking' : 'away'}</i>`}</div>`).join('');
+// Antal kolumner (k) och rader (r) på datorn, så att alla svar får plats utan att man rullar.
+const fit = (n, k, most = 5) => ` data-k="${k}" data-r="${Math.min(most, Math.ceil(n / k))}"`;
+const grid = (n, each) => fit(n, each > 1 ? (n < 3 || each > 2 ? 2 : n < 10 ? 3 : 4) : n < 4 ? 3 : n < 5 ? 4 : 5);
+const rest = (n, each) => fit(n, each > 2 ? (n < 6 ? 1 : 2) : each > 1 ? (n < 3 ? 1 : n < 11 ? 2 : 3) : n < 3 ? 2 : n < 10 ? 3 : n < 13 ? 4 : 5, 7); // bredvid vinnaren, som är lika hög som alla rader: annars hamnar någon under den
 function game() {
   const czar = v.players.find(p => p.czar), res = v.phase === 'result', winner = res && v.subs.find(s => s.win), seats = v.players.filter(p => !p.watch);
   patch('tools', `${reactButton}<button data-act="menu" class="menu" data-k="menu">Menu</button>`);
-  patch('score', [...seats].sort((a, b) => b.score - a.score).map(p => `<li data-id="${esc(p.id)}" class="${p.czar ? 'czar' : ''}${p.won ? ' won' : ''}${p.on ? '' : ' off'}">${avatar(p.av)}<b>${p.score}</b><div>${esc(p.name)}${p.id === v.me ? ' (you)' : ''}<br><i>${!p.on ? 'away' : p.czar ? 'judge' : p.won ? 'won the round' : v.phase === 'play' ? (p.done ? 'has played' : 'thinking') : 'points'}</i></div></li>`).join(''));
-  const answer = winner ? winner.cards : v.phase !== 'play' ? null : sel.length ? sel : v.played;
+  patch('score', [...seats].sort((a, b) => b.score - a.score).map(p => `<li data-id="${esc(p.id)}" class="${p.czar ? 'czar' : ''}${p.won ? ' won' : ''}${p.on ? '' : ' off'}">${avatar(p.av)}<b>${p.score}</b><div><span>${esc(p.name)}${p.id === v.me ? ' (you)' : ''}</span><br>${state(p)}</div></li>`).join(''));
+  const answer = winner ? winner.cards : v.phase !== 'play' ? (BIG.matches && v.subs[pickSub]?.cards) || null : sel.length ? sel : v.played, crew = seats.filter(p => !p.czar);
   patch('black', blackCard(v.black, answer?.map(k => k.t)));
 
   let t = '';
   if (v.phase === 'play') {
-    if (v.watch) t = `<h2>You are watching</h2><p>${esc(czar?.name)} is the judge. The answers show up here once everyone has played.</p>`;
-    else if (v.czar) t = '<h2>You are the judge this round</h2><p>Read the black card out loud. The answers show up here once everyone has played.</p>';
-    else if (v.played) t = `<h2>Your answer is in</h2><div class="subs"><div class="sub n${v.played.length}">${v.played.map(white).join('')}</div></div>`;
-    else t = `<h2>${v.pick > 1 ? `Pick ${v.pick} cards in the right order` : 'Pick your best answer'}</h2><p>${esc(czar?.name)} is the judge. ${v.pick > 1 ? 'The first card goes in the first blank.' : 'Tap a card to see how it fits.'}</p>`;
+    if (v.watch) t = `${head('You are watching', `${esc(czar?.name)} is the judge. The answers show up here once everyone has played.`, `<div class="in">${inText(crew)}</div>`)}<div class="subs wait"${grid(crew.length, 1)}>${slots(crew)}</div>`;
+    else if (v.czar) t = head('You are the judge this round', 'Read the black card out loud. The answers show up here once everyone has played.', inPile(crew));
+    else if (v.played) t = `${head('Your answer is in', '', `<div class="in">${inText(crew)}</div>`)}<div class="subs wait"${grid(crew.length - 1 + v.played.length, 1)}><div class="sub n${v.played.length}">${v.played.map(white).join('')}</div>${slots(crew.filter(p => p.id !== v.me))}</div>`;
+    else t = head(v.pick > 1 ? `Pick ${v.pick} cards in the right order` : 'Pick your best answer', `${esc(czar?.name)} is the judge. ${v.pick > 1 ? 'The first card goes in the first blank.' : 'Tap a card to see how it fits.'}`, inPile(crew));
   } else {
-    const all = v.subs.every(s => s.cards);
-    t = `<h2>${res ? `${esc(winner.name)} wins the round` : v.czar ? (all ? 'Pick your favorite' : 'Turn the cards and read them out loud') : `${esc(czar?.name)} is judging`}</h2><div class="subs">${v.subs.map((s, i) => {
-      const cls = `sub n${s.n}${s.win ? ' win' : res ? ' lost' : ''}${pickSub === i ? ' sel' : ''}`, body = s.cards ? s.cards.map(white).join('') : '<div class="card back"></div>'.repeat(s.n);
+    const all = v.subs.every(s => s.cards), n = v.subs.length, each = v.subs[0]?.n || 1;
+    t = `${head(res ? `${esc(winner.name)} wins the round` : v.czar ? (all ? 'Pick your favorite' : 'Turn the cards and read them out loud') : `${esc(czar?.name)} is judging`)}<div class="subs${res ? ' done' : ''}"${res ? rest(n - 1, each) : grid(n, each)}>${v.subs.map((s, i) => {
+      const cls = `sub n${s.n}${s.win ? ' win' : res ? ' lost' : ''}${pickSub === i ? ' sel' : ''}`, body = s.cards ? s.cards.map(white).join('') : BACK.repeat(s.n);
       if (res) return `<div class="${cls}">${body}<p>${esc(s.name)}</p></div>`;
       if (!v.czar) return `<div class="${cls}">${body}</div>`;
       return `<button class="${cls}" data-act="sub" data-i="${i}" data-k="sub${i}"${s.cards ? (all ? '' : ' aria-disabled="true"') : ' aria-label="Turn this answer"'}>${body}</button>`;
@@ -88,8 +103,16 @@ function game() {
     const at = sel.findIndex(s => s.id === k.id);
     return `<button class="card${size(k.t)}${at >= 0 ? ' sel' : ''}" data-act="card" data-id="${esc(k.id)}" data-k="c${esc(k.id)}" aria-pressed="${at >= 0}"${can ? '' : ' disabled'}>${face(k)}${at >= 0 && v.pick > 1 ? `<b class="nr">${at + 1}</b>` : ''}</button>`;
   }).join('') : '');
-  bar(czar);
+  bar(czar); squeeze(); if (!$('game').offsetWidth) requestAnimationFrame(squeeze); // första gången syns spelet inte än, och då går inget att mäta
 }
+// Text som inte får plats på sitt kort blir mindre tills den gör det (bara i datorns layout).
+function squeeze() {
+  for (const e of document.querySelectorAll('#game .card>span')) {
+    e.style.fontSize = ''; if (!BIG.matches) continue;
+    for (let f = parseFloat(getComputedStyle(e).fontSize); f > 9 && e.scrollHeight > e.clientHeight + 1;) e.style.fontSize = --f + 'px';
+  }
+}
+addEventListener('resize', squeeze); document.fonts?.ready.then(squeeze);
 function bar(czar) {
   const wait = v.players.filter(p => !p.watch && p.on && !p.bot && !p.czar && !p.done).map(p => p.id === v.me ? 'you' : p.name);
   let t = '', b = '';
@@ -103,6 +126,7 @@ function bar(czar) {
     else if (left) { t = `${plural(left, 'answer')} left to turn.`; b = '<button data-act="flip" data-k="flip">Turn the next one</button>'; }
     else { t = pickSub === null ? 'Tap the best answer.' : 'Are you sure?'; b = `<button class="go" data-act="win" data-k="win"${pickSub === null ? ' disabled' : ''}>Crown the winner</button>`; }
   } else { t = `Round ${v.round} is over. First to ${v.set.goal} points wins.`; if (!v.watch || v.host) b = '<button class="go" data-act="next" data-k="next">Next round</button>'; }
+  $('bar').classList.toggle('mine', !v.watch && (v.phase === 'play' ? !v.czar && !v.played : v.phase === 'judge' && v.czar)); // raden tänds när det är din tur
   patch('bar', `<p>${esc(t)}</p><span class="clock"></span>${b}`);
 }
 function over() {
@@ -117,11 +141,10 @@ function toggle(id) {
   game(); if (at < 0) pop(document.querySelector('#hand .sel[data-id="' + CSS.escape(id) + '"]'), { size: 1.06, ms: 220 });
 }
 // ---------- rörelser (se games/shared/fx.js) ----------
-const BACK = '<div class="card back"></div>';
 const answers = () => [...document.querySelectorAll('#table .sub')];
 function measure() {
   const cards = rects('#hand .card'); if (v.phase === 'play' && v.played) answers()[0]?.querySelectorAll('.card').forEach((e, i) => cards.set(v.played[i]?.id, box(e)));
-  return { cards, score: rects('#score li') };
+  return { cards, score: rects('#score li'), slots: rects('#table .slot'), subs: answers().map(box) };
 }
 function moves(o, at) {
   const li = id => [...$('score').children].find(e => e.dataset.id === id), was = id => o.players.find(p => p.id === id), black = $('black').firstElementChild, hand = [...document.querySelectorAll('#hand .card')];
@@ -142,13 +165,18 @@ function moves(o, at) {
       const fresh = hand.filter(e => !at.cards.has(e.dataset.id)); rise(fresh, { step: 40, y: 60 });
       for (const e of hand) from(e, at.cards.get(e.dataset.id));
     }
-    // Andras svar läggs på det svarta kortet, med baksidan upp.
-    const b = box(black), spot = b && { left: b.right - 62, top: b.bottom - 58, width: 50, height: 70 };
-    for (const p of v.players) if (p.done && !was(p.id)?.done) { const e = li(p.id)?.querySelector('.av'); pop(e); if (p.id !== v.me) fly(BACK, avatars.get(p.id), spot, { ms: 480, turn: -60 }); }
-  } else if (o.phase === 'play') answers().forEach((s, i) => s.querySelectorAll('.card').forEach(e => from(e, box(black), { ms: 420, delay: i * 90, turn: -14, keep: true })));
+    // Andras svar läggs på sin plats, eller på det svarta kortet där platserna inte syns, med baksidan upp.
+    const b = box(black), spot = b && { left: b.right - 62, top: b.bottom - 58, width: 50, height: 70 }, place = id => [...document.querySelectorAll('#table :is(.slot,.in i)')].find(e => e.dataset.id === id);
+    for (const p of v.players) if (p.done && !was(p.id)?.done) { const e = li(p.id)?.querySelector('.av'); pop(e); if (p.id !== v.me) { const to = place(p.id), card = to?.querySelector('.card'); if (box(card)) { from(card, avatars.get(p.id), { ms: 480, turn: -60 }); continue; } fly(BACK, avatars.get(p.id), box(to) || spot, { ms: 480, turn: -60 }); if (box(to)) pop(to, { delay: 430, size: 1.3, ms: 260 }); } }
+  } else if (o.phase === 'play') {
+    const old = [...at.slots.values()].reverse(); // från någon annans plats: så ser det ut som att svaren blandas
+    answers().forEach((s, i) => s.querySelectorAll('.card').forEach(e => from(e, old[i % old.length] || box(black), { ms: 420, delay: i * (old.length ? 45 : 90), turn: -14, keep: true })));
+  }
   if (v.phase !== 'play') v.subs.forEach((s, i) => { if (s.cards && Array.isArray(o.subs) && !o.subs[i]?.cards) answers()[i]?.querySelectorAll('.card').forEach((e, n) => flip(e, BACK, { delay: n * 160 })); });
   if (v.phase === 'result' && o.phase !== 'result') {
-    pop(document.querySelector('#table .win'), { size: 1.08, ms: 520, delay: 120 }); rise([$('table').querySelector('h2')], { y: -14 });
+    if (BIG.matches && o.phase === 'judge') answers().forEach((e, i) => from(e, at.subs[i], { ms: 560 })); // vinnaren växer fram bredvid det svarta kortet
+    else pop(document.querySelector('#table .win'), { size: 1.08, ms: 520, delay: 120 });
+    rise([$('table').querySelector('h2')], { y: -14 });
     for (const p of v.players) if (p.won) { const e = li(p.id); pop(e, { size: 1.12, delay: 420 }); say('+1', avatars.get(p.id), '', { delay: 420, up: 8 }); }
   }
 }

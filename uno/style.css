@@ -109,3 +109,46 @@ input[type=checkbox]:checked::after{border-color:#fff}
   #hand{--w:min(18.6vw,80px);gap:7px 8px;padding-top:10px}#hand[data-size="2"]{--w:16.6vw;gap:6px}#hand[data-size="3"]{--w:13.6vw;gap:5px}#hand[data-size="4"]{--w:11vw;gap:4px}
   #bar p{flex-basis:140px;font-size:17px}
 }
+
+/* ---------- datorn: större bord, handen i en rad och resultatet utan att man rullar ----------
+   Mindre fönster och mobiler har layouten ovanför. */
+@media(min-width:1000px) and (min-height:600px) and (hover:hover){
+  #game{container-type:inline-size;max-width:none;--pad:max(4vw,(100vw - 1840px)/2);padding-inline:var(--pad);--gap:clamp(6px,1.6vh,20px);gap:var(--gap);--av:clamp(46px,6.2vh,62px);--w:clamp(92px,15.5vh,164px);
+    --felt:calc(100dvh - 88px - (var(--av) + 51px) - (1.5*var(--w) + 56px) - 3*var(--gap))}
+  #bar{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);box-shadow:none}
+
+  /* spelarna i en rad mitt över bordet */
+  #game header{position:relative;justify-content:center;padding-inline:132px}#tools{position:absolute;right:0;top:0}
+  #game header:has(#seats>:nth-child(9)){padding-left:0}
+  #seats{flex:1;flex-wrap:nowrap;justify-content:center;gap:0}#seats li{--m:clamp(3px,.45vw,8px);flex:0 1 clamp(70px,8.8vw,134px);width:auto;margin-inline:var(--m)}#seats .av{width:var(--av);height:var(--av)}
+  #seats li+li::before{left:calc(-1*var(--m) - 6px);top:calc(var(--av)/2 + 3px)}#seats[data-dir="-1"] li+li::before{left:calc(-1*var(--m) - 3px)}
+
+  /* bordet. --felt är dess höjd: det som blir över mellan spelarna och handen */
+  #felt{position:relative;min-height:0;gap:clamp(24px,5vw,90px);--p:min(.53*var(--felt),20cqi,320px)}
+  #felt::before{content:"";position:absolute;left:50%;top:50%;width:min(1.5*var(--felt),92cqi);aspect-ratio:1;translate:-50% -50%;opacity:.07;pointer-events:none}
+  body[data-color=r] #felt::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-54 -54 108 108'%3E%3Cpath d='M0-48 48 0 0 48-48 0z' fill='%23fff' stroke='%23fff' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  body[data-color=b] #felt::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-54 -54 108 108'%3E%3Ccircle r='46' fill='%23fff'/%3E%3C/svg%3E")}
+  body[data-color=g] #felt::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-54 -54 108 108'%3E%3Cpath d='M-37-37H37V37H-37z' fill='%23fff' stroke='%23fff' stroke-width='12' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  body[data-color=y] #felt::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-54 -54 108 108'%3E%3Cpath d='M0-50 14-33 35-35 33-14 50 0 33 14 35 35 14 33 0 50-14 33-35 35-33 14-50 0-33-14-35-35-14-33z' fill='%23fff' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  #felt>*{position:relative;z-index:1}
+  #pile{width:var(--p)}#deck{font-size:16px;gap:8px}#deck button{width:calc(.68*var(--p));border-radius:calc(.09*var(--p))}.pend{font-size:calc(.2*var(--p))}
+  #info{gap:16px;max-width:400px}#color{gap:14px;font-size:clamp(34px,calc(.24*var(--p)),60px)}#color svg{width:1.5em;height:1.5em}#log{font-size:clamp(16px,2vh,20px);gap:7px}
+
+  /* handen: ett steg (--s) per kort, tätare när det är många, i en svag båge */
+  #hand,#hand[data-size]{--w:clamp(92px,15.5vh,164px);--s:min(var(--w) + 10px,(100cqi - var(--w))/max(1,var(--n) - 1));flex-wrap:nowrap;gap:0;padding:30px 0 26px}
+  #hand button{--o:calc(var(--i) - (var(--n) - 1)/2);--y:calc(var(--o)*var(--o)*min(1.7px,90px/(var(--n)*var(--n))));--up:0px;flex:none;transform:translateY(calc(var(--y) - var(--up))) rotate(calc(var(--o)*min(1.3deg,9deg/var(--n))));box-shadow:-3px 2px 7px #0003}
+  #hand button+button{margin-left:calc(var(--s) - var(--w))}
+  #hand .ok{--up:16px;box-shadow:-3px 2px 7px #0003,0 5px 0 #0004;transform:translateY(calc(var(--y) - var(--up))) rotate(calc(var(--o)*min(1.3deg,9deg/var(--n))))}#hand .ok:hover{--up:30px;transform:translateY(calc(var(--y) - var(--up))) rotate(calc(var(--o)*min(1.3deg,9deg/var(--n))))}
+  #hand .no:hover{--up:8px}#hand button:hover::after{content:"";position:absolute;inset:100% 0 auto;height:34px} /* annars fladdrar kortet när musen står på nederkanten */
+
+  /* din tur: raden blir vit */
+  #bar{transition:background-color .2s,color .2s}#bar p{font-size:20px}
+  .mine #bar{background:#fff;color:var(--night)}.mine #bar p{font-size:22px;font-weight:700}.mine #bar button{color:var(--night);border-color:var(--night)}.mine #bar button:hover{background:#1f1b2b1a}
+  .mine #bar .go,.mine #bar .go:hover{background:var(--night);color:#fff}.mine #bar .call,.mine #bar .call:hover{background:#ffc21a;border-color:var(--night);color:var(--night)}.mine #bar :focus-visible{outline-color:var(--night)}
+
+  /* rundan slut: två spalter, och korten på samma rad som namnet */
+  #res{grid-template-columns:auto minmax(0,1fr);gap:10px 28px;align-items:baseline}#res ul{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,72px);margin-top:4px}
+  #res li{align-items:center;padding-block:clamp(3px,1.1vh,14px);min-height:clamp(54px,10vh,110px)}#res li>div{flex:1;grid-template-columns:clamp(96px,10vw,150px) minmax(0,1fr);align-items:center;gap:14px}#res li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px}
+  #res .left{--m:clamp(31px,5.4vh,54px);flex-wrap:nowrap;gap:0;padding-right:calc(var(--m) - 8px)}#res .left span{flex:0 1 calc(var(--m) + 5px);width:auto;min-width:8px}#res .left svg{width:var(--m);filter:drop-shadow(-2px 1px 2px #0004)}
+}
+@media(min-width:1000px) and (min-height:600px) and (hover:hover) and (max-height:820px){#over{min-height:0;padding-block:24px}#over h1{font-size:48px}#over section{gap:10px}#over li{padding:4px 0}#over li:first-child{font-size:21px}#over li .av{width:32px;height:32px}}

@@ -105,3 +105,63 @@ textarea{resize:vertical;line-height:1.45;display:block}
   .sub.n3 .card>span{font-size:13px}
   .edit{grid-template-columns:minmax(0,1fr)}#mine-t,#mine-p{height:26vh}
 }
+
+/* ---------- datorn: allt får plats utan att man rullar ----------
+   --w och --h är ett kort på handen (fem i bredd, två rader). Det svarta kortet är lika högt som båda raderna.
+   Mindre fönster och mobiler har layouten ovanför. Villkoret står också i app.js (BIG). */
+.in,.slot{display:none}
+@media(min-width:1000px) and (min-height:600px) and (hover:hover){
+  #game{container-type:inline-size;max-width:none;--pad:max(4vw,(100vw - 1840px)/2);padding-inline:var(--pad);--g:clamp(12px,1.1vw,20px);--gap:clamp(20px,2.6vw,48px);
+    --w:calc((100cqi - var(--gap) - 4.72*var(--g))/7);--h:min(1.5*var(--w),(100dvh - 256px - var(--more,0px) - var(--g))/2);--all:calc(2*var(--h) + var(--g))}
+  /* spelarna: alla syns, i två rader när de är fler än åtta */
+  #score{overflow:visible;padding:0;gap:8px}#score li{flex:0 1 auto;min-width:90px;display:grid;grid-template:auto auto/34px auto minmax(0,1fr);gap:1px 9px;align-content:center;align-items:baseline;min-height:52px;padding:4px 11px 5px 7px}#score .av{grid-row:1/3;align-self:center}#score li>div{display:contents}#score br{display:none}
+  #score span{grid-area:1/2/2/4;overflow:hidden;text-overflow:ellipsis;font-weight:600}#score b{grid-area:2/2;font-size:20px;line-height:1}#score i{grid-area:2/3;margin-left:-3px;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:1700px){#score:has(>:nth-child(7)) i{font-size:0}#score:has(>:nth-child(7)) i::after{content:attr(data-s);font-size:14px}#score:has(>:nth-child(7)) li{column-gap:8px;padding-inline:6px 10px}}
+  @media(max-width:1420px){#score:has(>:nth-child(7)){gap:6px}#score:has(>:nth-child(7)) li{column-gap:6px;padding-inline:5px 8px}#score:has(>:nth-child(7)) .av{width:30px;height:30px}#score:has(>:nth-child(7)) li{grid-template-columns:30px auto minmax(0,1fr)}}
+  @media(max-width:1200px){#score:has(>:nth-child(5)) i{font-size:0}#score:has(>:nth-child(5)) i::after{content:attr(data-s);font-size:14px}#score:has(>:nth-child(7)) li{column-gap:6px;padding-inline:5px 7px}#score:has(>:nth-child(13)) .av{display:none}}
+  #game:has(#score>:nth-child(9)){--more:60px}
+  #score:has(>:nth-child(9)){display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#score:has(>:nth-child(11)){grid-template-columns:repeat(6,minmax(0,1fr))}
+  #score:has(>:nth-child(13)){grid-template-columns:repeat(8,minmax(0,1fr))}#score:has(>:nth-child(13)) li{column-gap:7px;padding-inline:6px 8px;font-size:15px}
+
+  .board{grid-template:auto auto/calc(2*var(--w) + .72*var(--g)) minmax(0,1fr);gap:14px var(--gap);align-content:center}
+  #table{display:contents}
+  .top{grid-area:1/1/2/3;display:flex;align-items:center;gap:6px 22px;min-height:46px}#table .top h2{margin:0;font-size:32px;flex:none;max-width:60%}.top p{flex:1;font-size:17px;line-height:1.3;color:var(--soft);text-wrap:balance}
+  .in{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:17px;white-space:nowrap}.in span{display:flex;gap:4px}
+  .in i{width:21px;height:30px;border:2px dashed var(--soft);border-radius:4px}.in i.on{border:2px solid light-dark(#000,#fff);background:repeating-linear-gradient(45deg,#000 0 3px,#fff 3px 6px)}
+  #black{grid-area:2/1}#black .card{height:var(--all);aspect-ratio:auto}
+  #black .card>span,.subs .win.n1 .card>span{font-size:clamp(18px,8cqi,40px);padding:7cqi 7cqi 6cqi}#black .card.l>span,.subs .win.n1 .card.l>span{font-size:clamp(16px,6.3cqi,31px)}
+  #hand{grid-area:2/2;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);padding:0;align-content:start}#hand h2{display:none}#hand .card{height:var(--h);aspect-ratio:auto}
+
+  /* svaren: --k kolumner och --r rader fyller samma yta som handen */
+  .subs,#table:has(.subs) .subs{grid-area:2/2;display:grid;gap:var(--g);align-content:start;--wide:calc(5*var(--w) + 4*var(--g));--cw:calc((var(--wide) - (var(--k) - 1)*var(--g))/var(--k));--one:var(--cw);
+    --ch:max(112px,min(1.5*var(--one),(var(--all) - (var(--r) - 1)*var(--g))/var(--r)));grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-auto-rows:var(--ch)}
+  [data-k="1"]{--k:1}[data-k="2"]{--k:2}[data-k="3"]{--k:3}[data-k="4"]{--k:4}[data-k="5"]{--k:5}
+  [data-r="0"],[data-r="1"]{--r:1}[data-r="2"]{--r:2}[data-r="3"]{--r:3}[data-r="4"]{--r:4}[data-r="5"]{--r:5}[data-r="6"]{--r:6}[data-r="7"]{--r:7}
+  .subs:not(.wait):has(.n2){--one:calc(var(--cw)/2)!important}.subs:not(.wait):has(.n3){--one:calc(var(--cw)/3)!important}.subs:not(.wait,.done):has(.n3){--ch:max(150px,min(1.5*var(--one),(var(--all) - (var(--r) - 1)*var(--g))/var(--r)))!important}
+  .sub,.sub.n2,.sub.n3{position:relative;width:auto;height:var(--ch);min-height:0;gap:8px;grid-template-rows:minmax(0,1fr);align-content:stretch}.sub .card,.slot .card{height:100%;aspect-ratio:auto}.wait .n2{grid-column:span 2;gap:var(--g)}.wait .n3{grid-column:span 3;gap:var(--g)}
+  .sub.sel,.sub.win{margin:0}.sub.sel.n2,.sub.sel.n3{gap:8px;outline:6px solid var(--ink);outline-offset:4px}.sub.sel:is(.n2,.n3) .card{outline:none}
+  .subs .card>span{font-size:clamp(14px,11.4cqi,30px)}.subs .card.m>span{font-size:clamp(13.5px,9.4cqi,25px)}.subs .card.l>span{font-size:clamp(12.5px,7.7cqi,21px)}
+  .subs.done:has(.n3){--ch:max(134px,min(1.5*var(--one),(var(--all) - (var(--r) - 1)*var(--g))/var(--r)))!important}
+  .subs:is([data-r="3"],[data-r="4"],[data-r="5"],[data-r="6"],[data-r="7"]) .card small{display:none}
+
+  /* platserna medan man väntar */
+  .slot{position:relative;display:grid;align-content:center;justify-items:center;gap:4px;min-width:0;border:2px dashed var(--rule);border-radius:12px;line-height:1.2;text-align:center}.slot .av{width:min(44%,72px);height:auto;margin-bottom:6px}
+  .slot b{max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot i{font-style:normal;font-size:15px;color:var(--soft)}
+  .slot.on{display:block;border:0}.slot.on b{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#000;border:2px solid #000;border-radius:8px;padding:3px 10px;font-size:15px}
+
+  /* vinnaren, lika stor som det svarta kortet, och de andra bredvid */
+  .subs.done,#table:has(.subs) .subs.done{--big:calc(2*var(--w) + var(--g));--wide:calc(3*var(--w) + 2*var(--g));grid-template-columns:var(--big) repeat(var(--k),minmax(0,1fr))}
+  .sub.win{grid-area:1/1/span var(--r)/2;height:var(--all);z-index:1}
+  .done .sub p{position:absolute;left:2px;right:2px;bottom:2px;padding:3px 10px 6px;border-radius:0 0 10px 10px;background:#fff;font-size:15px;line-height:1.25;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.done .card small{visibility:hidden}.done .win p{font-size:clamp(20px,1.9vw,30px);padding:0 6.5% 5%;z-index:2;background:none}
+  .win:is(.n2,.n3) .card{position:absolute;width:68%;height:66%}.win.n2 .card:nth-child(2){left:32%;top:34%}.win.n2 p{left:32%!important}
+  .win.n3 .card{width:62%;height:54%}.win.n3 .card:nth-child(2){left:19%;top:23%}.win.n3 .card:nth-child(3){left:38%;top:46%}.win.n3 p{left:38%!important}
+  .win:is(.n2,.n3) .card{outline-width:4px!important;outline-offset:0!important}
+
+  /* raden längst ner får kortens ränder när det är din tur */
+  #bar{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);box-shadow:none}
+  #bar.mine::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;border-top:2px solid var(--ink);background:repeating-linear-gradient(45deg,var(--ink) 0 7px,var(--bg) 7px 14px);transform-origin:bottom;animation:stripes .5s cubic-bezier(.2,.8,.3,1)}
+  @keyframes stripes{from{transform:scaleY(0);background-position:-120px 0}}
+
+  #over section:first-child{position:sticky;top:20px;display:flex;flex-direction:column;max-height:calc(100dvh - 76px)}#over section:first-child>*{flex:none}#over section:first-child>ol{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin} /* många spelare: listan rullar, knapparna syns alltid */
+}
+@media(min-width:1000px) and (min-height:600px) and (hover:hover) and (max-height:780px){#over{padding-block:22px}#over h1{font-size:44px}#over section{gap:12px}#over ol li{padding:3px 0}#over ol li:first-child{font-size:26px}#over .av{width:30px;height:30px}}
