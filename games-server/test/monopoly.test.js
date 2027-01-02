@@ -86,6 +86,13 @@ test('tidsgräns, utdelade rutor och spelstilar', () => {
   const r = room(3, { style: 2 }); assert.equal(Object.keys(r.s.own).length, 9); D(r, 1).cash = 9000; r.s.until = Date.now() - 1; r.s.step = 'end'; act(r, 0, 'end'); assert.equal(r.s.phase, 'over'); assert.equal(r.s.winner, r.ps[1].id);
   const q = room(2, {}, false), h = q.ps[0].id; STYLES.forEach((_, i) => { q.g.act(h, { do: 'set', k: 'style', v: i }); assert.equal(q.g.view(h).style, i); }); q.g.act(h, { do: 'set', k: 'cash', v: 1e9 }); assert.equal(q.g.view(h).style, 3); q.g.act(h, { do: 'set', k: 'pot', v: false }); assert.equal(q.g.view(h).style, -1);
 });
+test('datorn väntar tills alla har sett vad som hände', () => {
+  const r = room(1, { bots: 2 }, false); r.g.act(r.ps[0].id, { do: 'start' }); r.s = r.g.s.g; r.e = r.g.g; const b = r.g.seats.find(p => p.bot), wait = () => r.s.at - Date.now(); r.s.free = 0; r.s.own = {};
+  r.e.begin(b); assert.ok(wait() > 600 && wait() < 1300, 'inget att visa: ' + wait()); b.d.pos = 0; r.e.roll(b); assert.ok(wait() > 3500 && wait() < 11000, 'ett kast: ' + wait());
+  r.s.free = 0; r.e.begin(b); r.s.step = 'buy'; b.d.pos = 1; r.e.buy(b); assert.ok(wait() > 1700 && wait() < 2800, 'ett köp: ' + wait());
+  r.e.o.timer = 30; r.s.free = 0; r.s.own = {}; r.e.begin(r.ps[0]); r.ps[0].d.pos = 0; r.e.roll(r.ps[0]); assert.ok(r.s.deadline - Date.now() > 33000, 'tiden att tänka börjar när kastet har visats'); r.e.o.timer = 0;
+  delete r.s.free; delete r.s.saw; r.e.begin(b); assert.ok(r.s.at > Date.now(), 'ett parti som började före ändringen');
+});
 // Hela partier med datorspelare och slumpade, ibland trasiga, kommandon. Klockan spolas fram.
 for (const part of [0, 1, 2, 3]) test(`hela partier håller ihop (del ${part + 1})`, () => {
   const real = Date.now; let now = real(), ended = 0; Date.now = () => now;

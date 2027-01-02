@@ -1,5 +1,5 @@
-// Animationerna som alla spel delar. Allt här är bara utseende: sidan visar alltid rätt läge direkt, och inget
-// i spelet väntar på en animation. Den som har valt "mindre rörelse" i sin dator får inga alls.
+// Animationerna som alla spel delar. Allt här är bara utseende. Hur länge varje steg i ett drag visas bestämmer spelets
+// steps() (se room.js), så att alla väntar lika länge. Den som har valt "mindre rörelse" i sin dator får väntan men ingen rörelse.
 // Ett spel har två funktioner som room.js anropar: measure() precis innan ett nytt läge ritas, och moves(gammalt, mått)
 // precis efter. moves() jämför det gamla läget med det nya och väljer vad som ska röra sig.
 const still = matchMedia('(prefers-reduced-motion:reduce)');
@@ -19,6 +19,13 @@ export function from(e, a, { ms = 340, delay = 0, turn = 0, keep = false } = {})
   const b = box(e); if (!a || !b) return;
   const [x1, y1] = mid(a), [x2, y2] = mid(b), x = x1 - x2, y = y1 - y2, s = keep ? 1 : a.width / b.width;
   if (Math.abs(x) + Math.abs(y) > 1 || Math.abs(s - 1) > .02) run(e, [{ translate: `${x}px ${y}px`, scale: s, rotate: turn + 'deg' }, {}], { duration: ms, delay });
+}
+// Kastar elementet från rutan a till sin plats: det lyfts i en båge och lägger sig med en liten duns.
+export function toss(e, a, { ms = 520, turn = 0 } = {}) {
+  const b = box(e); if (!a || !b) return;
+  const [x1, y1] = mid(a), [x2, y2] = mid(b), s = a.width / b.width;
+  run(e, [{ translate: `${x1 - x2}px ${y1 - y2}px`, rotate: turn + 'deg' }, { translate: '0px 0px', rotate: '0deg', offset: .82 }, {}], { duration: ms, easing: 'ease' });
+  run(e, { scale: [s, Math.max(s, 1) * 1.16, 1, .96, 1], offset: [0, .42, .82, .9, 1] }, { duration: ms, easing: 'linear' });
 }
 export const pop = (e, { delay = 0, size = 1.3, ms = 380 } = {}) => run(e, { scale: [1, size, 1] }, { duration: ms, delay, easing: 'ease-out' });
 export const shake = (e, { delay = 0 } = {}) => run(e, { translate: ['0px', '-6px', '6px', '-5px', '4px', '0px'] }, { duration: 380, delay, easing: 'linear' });
@@ -42,10 +49,12 @@ export function vanish(e) {
 
 // ---------- kopior i ett eget lager ovanpå sidan ----------
 let layer;
-function add(html, cls, frames, o, style = {}) {
-  if (calm()) return null;
+export function stage() {
   if (!layer) { layer = document.createElement('div'); layer.id = 'fx'; layer.setAttribute('aria-hidden', 'true'); document.body.append(layer); }
-  if (layer.childElementCount > 150) return null;
+  return layer;
+}
+function add(html, cls, frames, o, style = {}) {
+  if (calm() || stage().childElementCount > 150) return null;
   const d = document.createElement('div'); d.className = cls; d.innerHTML = html; Object.assign(d.style, style); layer.append(d);
   const a = d.animate(typeof frames === 'function' ? frames(d) : frames, { fill: 'both', ...o }); a.onfinish = a.oncancel = () => d.remove(); return d;
 }

@@ -87,8 +87,14 @@ body[data-screen=game] #game{display:grid}
 .deed table{width:100%;border-collapse:collapse}.deed td{padding:2px 14px}.deed td::first-letter{text-transform:uppercase}.deed td:last-child{text-align:right;font-weight:800}.deed .on{background:#ffe48a}.deed tr:first-child td{padding-top:7px}.deed p{padding:8px 14px 10px}.small{font-size:.88em}.deed .small{padding-top:4px;text-align:center}
 #mid .deed{width:min(40cqi,92%);min-width:190px;margin:auto;font-size:clamp(11px,2cqi,17px)}#mid .deed-h{padding:.5em;min-height:0}#mid .deed td{padding-block:.06em}#mid .deed .small{padding-block:.2em .5em}
 #tokens{position:absolute;inset:0;pointer-events:none;z-index:4}
-#tokens div{position:absolute;width:max(4.5cqi,21px);height:max(4.5cqi,21px);transform:translate(-50%,-50%);transition:left .13s linear,top .13s linear}
+#tokens div{position:absolute;width:max(4.5cqi,21px);height:max(4.5cqi,21px);transform:translate(-50%,-50%);transition:left .145s linear,top .145s linear}
 #tokens .av{width:100%;height:100%;border-radius:24%;box-shadow:0 0 0 2px #fff,0 2px 4px 1px #000b}#tokens .turn{z-index:2}#tokens .turn .av{box-shadow:0 0 0 2px #111,0 0 0 4.5px #ffd21f,0 3px 7px 2px #000b}
+/* tärningarna i 3D (se dice.js). --s är sidan på kuben, b är en lite mindre kub inuti som fyller de runda hörnen */
+.d3{position:relative;width:var(--s);height:var(--s);perspective:1000px}#dice .d3{--s:max(8.2cqi,34px)}.fly3{position:absolute}#dice.air{visibility:hidden}#dice .thrown svg{animation:none}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;translate:0 0 calc(var(--s)/-2)}.cube>*{position:absolute;inset:0;backface-visibility:hidden;transform:var(--r) translateZ(calc(var(--s)*.5))}.cube>b{transform:var(--r) translateZ(calc(var(--s)*.465));background:#d8cfe0;border-radius:9%}
+.s1{--r:rotateY(0deg)}.s6{--r:rotateY(180deg)}.s3{--r:rotateY(90deg)}.s4{--r:rotateY(-90deg)}.s2{--r:rotateX(90deg)}.s5{--r:rotateX(-90deg)}
+#dice .cube svg,.cube svg{display:block;width:100%;min-width:0;height:100%;animation:none}.cube u{position:absolute;inset:0;border-radius:20%;background:#160f45;opacity:0}
+.d3>s{position:absolute;inset:-14%;top:10%;bottom:-38%;background:radial-gradient(closest-side,#0a0630b0 35%,#0a063000)}
 #tokens .far{transition:left .65s ease-in-out,top .65s ease-in-out;z-index:3}
 #tokens .jail .av{outline:2px dashed #ee2b36;outline-offset:3px}
 
@@ -139,16 +145,17 @@ body[data-screen=game] #game{display:grid}
    Sidan rullar aldrig: blir det många kort rullar bara listan. Mindre fönster och mobiler har layouten ovanför.
    Villkoret står också i app.js (BIG). */
 @media(min-width:1000px) and (min-height:600px) and (hover:hover){
-  #game{--pad:max(4vw,(100vw - 1840px)/2);padding-inline:var(--pad);max-width:none;height:100dvh;--size:min(calc(100dvh - 108px),60vw,92vw - 384px);grid-template:auto auto minmax(0,auto) minmax(min(150px,22dvh),1fr) auto/var(--size) minmax(280px,1fr);row-gap:10px}
-  #board{grid-row:1/5}#tools{min-height:46px}
+  /* brädet står mitt på skärmen: spelarna till vänster, mina rutor till höger, och raden längst ner mitt under brädet */
+  #game{--pad:clamp(14px,1.5vw,40px);--gap:clamp(14px,1.7vw,34px);--size:min(calc(100dvh - 108px),100vw - 2*(var(--pad) + var(--gap) + 206px));padding-inline:var(--pad);max-width:none;height:100dvh;grid-template:auto minmax(0,auto) minmax(0,1fr) auto/minmax(0,440px) var(--size) minmax(0,440px);justify-content:center;gap:10px var(--gap)}
+  #board,#tools,#folks{margin-top:max(0px,(100dvh - 108px - var(--size))/2)} /* höga fönster: lika mycket luft över som under */
+  #board{grid-area:1/2/4/3}#tools{grid-area:1/3;min-height:46px}#folks{grid-area:1/1/4/2;container-type:inline-size;gap:6px;align-content:start}
 
-  #folks:has(>:nth-child(4)){grid-template-columns:1fr 1fr;gap:6px}
-  #folks:has(>:nth-child(4)) button{grid-template-columns:34px minmax(0,1fr) auto;gap:0 9px;min-height:50px;padding:4px 10px 4px 6px}#folks:has(>:nth-child(4)) .av{width:34px;height:34px}
+  #folks button{min-height:clamp(50px,7.2dvh,78px)}#folks:has(>:nth-child(4)) button{grid-template-columns:34px minmax(0,1fr) auto;gap:0 9px;padding:4px 10px 4px 6px}#folks:has(>:nth-child(4)) .av{width:34px;height:34px}
   #folks:has(>:nth-child(4)) b{font-size:15px}#folks:has(>:nth-child(4)) span{font-size:17px}#folks i:last-child{grid-column:2/4}#folks:has(>:nth-child(4)) .dot{width:10px;height:10px;border-radius:3px}#folks:has(>:nth-child(4)) i{min-height:10px}
   #folks .turn{box-shadow:inset 0 0 0 1px var(--go)}
 
   /* mina rutor: färgen överst, med husen i */
-  #props{grid-row:4;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff59 #0000;padding:0 4px 12px 2px;margin-inline:-2px -4px}#props h2{margin-top:4px;font-size:20px}
+  #props{grid-area:3/3;min-height:0;container-type:inline-size;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff59 #0000;padding:0 4px 12px 2px;margin-inline:-2px -4px}#props h2{margin-top:4px;font-size:20px}
   #props ul{grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px}
   #props li{position:relative;flex-flow:column nowrap;gap:0;background:var(--paper);color:#111;border:2px solid #fff;border-radius:10px;overflow:hidden}#props li::before{content:"";flex:none;height:17px;background:var(--c);border-bottom:1px solid #111}
   #props li.full{border-color:var(--go);box-shadow:0 0 0 1px var(--go)}#props [data-set=rail]{order:1}#props [data-set=util]{order:2}
@@ -160,11 +167,14 @@ body[data-screen=game] #game{display:grid}
   #props.hint li{opacity:.3}#props.hint li:has([data-do]){opacity:1;outline:3px solid #fff;outline-offset:1px}
 
   /* bud ligger mellan spelarna och mina rutor */
-  #game footer{display:contents}#offers{grid-area:3/2;padding:0;justify-items:stretch;min-height:0;max-height:46dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff59 #0000}#offers>div>div:not(.row){display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;align-content:start}#offers>div>div>p:first-child{grid-column:1/-1}#offers>div{width:auto;box-shadow:inset 0 0 0 3px #b04be0;padding:12px 14px}#offers .row{margin:0;position:sticky;bottom:3px;background:#fff;padding-top:4px}#offers button{min-height:42px}
+  #game footer{display:contents}#offers{grid-area:2/3;padding:0;container-type:inline-size;justify-items:stretch;min-height:0;max-height:46dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff59 #0000}#offers>div>div:not(.row){display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;align-content:start}#offers>div>div>p:first-child{grid-column:1/-1}#offers>div{width:auto;box-shadow:inset 0 0 0 3px #b04be0;padding:12px 14px}#offers .row{margin:0;position:sticky;bottom:3px;background:#fff;padding-top:4px}#offers button{min-height:42px}
 
   /* raden längst ner blir gul upptill när spelet väntar på dig */
-  #bar{grid-area:5/1/6/3;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);box-shadow:none;position:relative;z-index:6;transition:background-color .2s}
+  #bar{grid-area:4/1/5/4;margin-inline:calc(-50vw + 50%);padding-inline:max(var(--pad),(100vw - max(var(--size),var(--least,0px)))/2);box-shadow:none;position:relative;z-index:6;transition:background-color .2s}
   .mine #bar{background:#352c07;border-top-color:var(--go);box-shadow:0 -4px 0 var(--go)}.mine #bar p{font-size:20px;font-weight:800}
+
+  #bar .long{font-size:17px!important;line-height:1.3}
+  #dice{margin-bottom:1.5cqi}#dice>div{gap:2.6cqi}
 
   /* husen på brädets sidor hamnar mitt i färgen */
   .band{grid-template:minmax(0,1fr)/minmax(0,1fr)}.tile:is(.l,.r) .band svg{height:1.5cqi}.band svg,.prop svg{overflow:visible}
@@ -173,10 +183,32 @@ body[data-screen=game] #game{display:grid}
 }
 @media(min-width:1000px) and (min-height:600px) and (hover:hover) and (max-height:860px){#over{min-height:0;padding-block:20px}#over h1{font-size:56px}#over section{gap:9px}#over li{padding:3px 0}#over li .av{width:32px;height:32px}}
 /* smalare datorfönster: namnet får hela översta raden, pengarna står under */
-@media(min-width:1000px) and (min-height:600px) and (hover:hover) and (max-width:1240px){
+@media(min-width:1000px) and (min-height:600px) and (hover:hover){@container(max-width:255px){
   #folks:has(>:nth-child(4)) b{grid-area:1/2/2/4}#folks:has(>:nth-child(4)) b:has(~em){grid-area:1/2}#folks:has(>:nth-child(4)) em{grid-area:1/3}#folks:has(>:nth-child(4)) span{grid-area:2/3;font-size:16px}#folks:has(>:nth-child(4)) i:is(i,:last-child){grid-area:2/2;gap:2px}#folks:has(>:nth-child(4)) .dot{width:8px;height:8px}#folks:has(>:nth-child(4)) .bare>span{grid-area:2/2/3/4;justify-self:end}
-}
+  #props ul{grid-template-columns:1fr 1fr;gap:6px}#props li>button:not(.prop){margin-inline:4px;font-size:13px}#props .prop{padding-inline:7px;font-size:14px}
+}@container(max-width:340px){
+  #offers>div{grid-template-columns:34px minmax(0,1fr)}#offers .av{width:34px;height:34px}#offers>div>div:not(.row){display:contents}#offers>div>div>p:first-child{grid-column:2;align-self:center;line-height:1.2}#offers>div>div>p{grid-column:1/-1;font-size:15px}
+  #offers button{flex:1 1 auto;padding-inline:8px}
+}}
+/* mindre bräde: raden längst ner får vara bredare än brädet, annars får texten inte plats */
+@media(min-width:1000px) and (min-height:600px) and (hover:hover) and (max-height:860px),(min-width:1000px) and (max-width:1250px) and (min-height:600px) and (hover:hover){#game{--least:1000px}}
 /* låga fönster: så länge ett bud väntar får det plats först, och mina rutor får en rad */
 @media(min-width:1000px) and (min-height:600px) and (hover:hover) and (max-height:720px){
-  #game:has(#offers>div){grid-template-rows:auto auto minmax(0,auto) minmax(84px,1fr) auto}#game:has(#offers>div) #props h2{display:none}#offers>div{padding-block:9px;row-gap:5px}
+  #game:has(#offers>div){grid-template-rows:auto minmax(0,auto) minmax(84px,1fr) auto}#game:has(#offers>div) #props h2{display:none}#offers{max-height:52dvh}#offers>div{padding-block:9px;row-gap:5px}
+}
+
+/* ---------- bakgrunden på datorn: en lugn kvällshimmel över lekplatsen ----------
+   Två lager moln som glider så långsamt att man knappt märker det, stjärnor och kullar. Inget annat än transform rör sig. */
+@media(min-width:1000px) and (min-height:600px) and (hover:hover){
+  body:is([data-screen=game],[data-screen=over]){background:linear-gradient(#14163f 0,#262868 30%,#47398d 56%,#7d4f9f 78%,#b76a9a 100%) fixed}
+  body:is([data-screen=game],[data-screen=over])::before{content:"";position:fixed;z-index:-2;inset:-12%;pointer-events:none;background:
+    radial-gradient(closest-side,#ffb3c72e,#ffb3c700) 4% 78%/52% 34%,radial-gradient(closest-side,#8fdcff26,#8fdcff00) 92% 20%/58% 46%,radial-gradient(closest-side,#b98cff33,#b98cff00) 20% 24%/60% 50%,radial-gradient(closest-side,#ffd99a24,#ffd99a00) 88% 84%/50% 32%,radial-gradient(closest-side,#6f8dff2b,#6f8dff00) 52% 52%/70% 54%;background-repeat:no-repeat;animation:drift 70s ease-in-out infinite alternate}
+  body:is([data-screen=game],[data-screen=over])::after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:
+    radial-gradient(60% 100% at 12% 100%,#1d5a4e 99.6%,#1d5a4e00) 0 100%/100% 21%,radial-gradient(62% 100% at 92% 100%,#1a4b55 99.6%,#1a4b5500) 0 100%/100% 27%,radial-gradient(70% 100% at 46% 100%,#2b3a73 99.6%,#2b3a7300) 0 100%/100% 33%,
+    radial-gradient(1.6px 1.6px at 22% 30%,#fff,#fff0),radial-gradient(1.3px 1.3px at 68% 16%,#ffffffd0,#fff0),radial-gradient(1.1px 1.1px at 86% 62%,#ffffffb0,#fff0),radial-gradient(1.5px 1.5px at 44% 74%,#ffffffa0,#fff0),radial-gradient(1px 1px at 8% 84%,#ffffffb0,#fff0);background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat,repeat,repeat,repeat;background-size:100% 21%,100% 27%,100% 33%,330px 50%,410px 46%,290px 52%,370px 44%,450px 48%}
+  @keyframes drift{from{transform:translate3d(-4%,1%,0) scale(1)}to{transform:translate3d(4%,-2%,0) scale(1.08)}}
+  #folks button{background:#0e1038b3;border-color:#ffffff2e}#folks button:hover{background:#1c1f58cc}#folks .turn,#folks .turn:hover{background:#3d3413e6;border-color:var(--go)}
+  #tools button{background:#0e1038b3}#tools button:hover{background:#1c1f58cc}
+  #board{box-shadow:0 18px 60px #0007}
+  #bar{background:#101233}
 }

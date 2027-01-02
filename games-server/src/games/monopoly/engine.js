@@ -52,9 +52,15 @@ export class Monopoly {
   worth(p) { return Object.entries(this.s.own).reduce((a, [i, o]) => o.by !== p.id ? a : a + TILES[i].price / (o.m ? 2 : 1) + (o.h ? o.h * SETS[TILES[i].set].house : 0), p.d.cash || 0); }
   // Vems drag väntar vi på? Den som är skyldig pengar går före den som har turen.
   get actor() { const s = this.s; return s.phase !== 'play' || s.auction ? null : this.r.p(s.debts[0]?.who || s.turn); }
+  // När sidan har visat klart det som just hände (se steps() i monopoly/app.js). Datorn väntar tills alla har hunnit se det.
+  seen() {
+    const s = this.s, now = Date.now(), [rolls, n] = s.saw || [0, 0], more = s.n - n; s.saw = [s.rolls, s.n]; s.free = Math.max(s.free || 0, now);
+    if (more > 0) s.free += s.rolls > rolls ? 2800 + (s.way || 0) + (s.card ? 2600 : 0) + (more > 1 ? 1400 : 0) : 1500;
+    return s.free;
+  }
   ready() {
-    const s = this.s, p = this.actor, now = Date.now(); s.at = s.deadline = 0; if (!p) return;
-    if (p.bot || !p.on) s.at = now + (s.step === 'end' && !s.debts.length ? 900 : 1900) + rnd(700); else if (this.o.timer) s.deadline = now + this.o.timer * 1000;
+    const s = this.s, p = this.actor, now = Date.now(), free = this.seen(); s.at = s.deadline = 0; if (!p) return;
+    if (p.bot || !p.on) s.at = free + (s.step === 'end' && !s.debts.length ? 300 : 700) + rnd(500); else if (this.o.timer) s.deadline = free + this.o.timer * 1000;
   }
   step(x) { this.s.step = x; this.ready(); }
 
@@ -102,7 +108,7 @@ export class Monopoly {
 
   // ---- tärningar och rutor ----
   roll(p) {
-    const s = this.s, a = 1 + rnd(6), b = 1 + rnd(6), dbl = a === b; s.dice = [a, b]; s.rolls++; s.card = null;
+    const s = this.s, a = 1 + rnd(6), b = 1 + rnd(6), dbl = a === b; s.dice = [a, b]; s.rolls++; s.card = null; s.way = 0;
     if (p.d.jail) {
       if (dbl) { p.d.jail = 0; this.log(`${p.name} rolled a double and leaves ${WORDS.jail}.`, p); return this.walk(p, a + b); }
       if (--p.d.jail) { this.log(`${p.name} rolled ${a} and ${b}. No double, so no way out.`, p); return this.step('end'); }
@@ -113,7 +119,7 @@ export class Monopoly {
     this.log(`${p.name} rolled ${a + b}${dbl ? ', a double' : ''}.`, p); this.walk(p, a + b);
   }
   walk(p, n, mult) {
-    const to = p.d.pos + n; p.d.pos = (to + N) % N;
+    const to = p.d.pos + n, far = Math.abs(n); p.d.pos = (to + N) % N; this.s.way = (this.s.way || 0) + Math.max(0, far - 13) * 50 + Math.min(far, 13) * 145; // så länge går pjäsen på sidan (ms)
     if (to >= N) { const win = SALARY * (this.o.dbl && to === N ? 2 : 1); p.d.cash += win; this.log(`${p.name} got ${money(win)} at ${TILES[0].name}.`, p); }
     this.land(p, mult);
   }

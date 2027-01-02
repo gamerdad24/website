@@ -86,12 +86,12 @@ function join(c, watch) {
       session('room', code);
       if (x.game !== G.id) { link.close(); location.replace(gameInfo(x.game).path + '#' + code); return; }
       if (!v) history.replaceState(null, '', '#' + code);
-      show(x);
+      receive(x);
     },
   });
 }
 function home(t) {
-  link = v = null; lastNote = 0; deadline = 0; G.reset?.();
+  clearTimeout(timer); timer = 0; line = []; link = v = last = null; lastNote = 0; deadline = 0; G.reset?.();
   session('room', null); document.title = G.title; $('net').hidden = true; $('rx-pop').hidden = true;
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
   busy(false); fail(t); screen('home'); arrive();
@@ -105,11 +105,41 @@ function arrive() {
   $('invited').hidden = !inv; $('choices').hidden = inv; $('join-link').textContent = `Join room ${c}`;
 }
 
+// ---------- lagom takt ----------
+// Servern skickar ett helt drag på en gång: kortet som lades, följden och vems tur det är. Här visas det i steg, så att alla
+// hinner se vad som händer innan nästa får börja. Spelets steps(gammalt, nytt) svarar med en lista med [läge att visa, tid i ms],
+// eller null om inget har hänt som behöver tid. Sist kommer alltid det riktiga läget. Tiden är densamma för alla, också för den
+// som har valt mindre rörelse. En flik som ingen ser väntar inte.
+const BEAT = 400;     // så länge får det riktiga läget synas innan nästa händelse börjar
+const BEHIND = 3;     // ligger fler händelser än så och väntar hoppar vi fram
+let line = [], last = null, timer = 0;
+function receive(x) {
+  x.due = typeof x.left === 'number' ? Date.now() + x.left : 0;
+  const steps = v && x.phase !== 'lobby' && !document.hidden ? G.steps?.(last, x) : null, quiet = !steps && timer && line.length; last = x;
+  if (!v || x.phase === 'lobby' || document.hidden || (quiet && G.now?.(v, x))) return skip(); // now: det man själv gjorde ska synas direkt
+  if (quiet) { for (const f of line) f.x = fresh(x, f.x); line.at(-1).x = x; return show(fresh(x, v)); } // mitt i en händelse: bara det som inte hör till draget får synas redan nu
+  if (!steps) return show(x);
+  line.push(...steps.map(([s, ms]) => ({ x: s, ms })), { x, ms: BEAT, end: true });
+  if (!timer) next();
+}
+function next() {
+  timer = 0; while (line.filter(f => f.end).length > BEHIND) line.shift();
+  const f = line.shift(); if (!f) return;
+  timer = setTimeout(next, f.ms); show(f.x);
+}
+// Visar det senaste läget på en gång.
+export function skip() { clearTimeout(timer); timer = 0; line = []; if (last) show(last); }
+export const waiting = () => !!timer;
+function fresh(x, v) { // läget v, men med det som gäller direkt från x
+  const keys = ['on', 'host', 'name', 'av', ...(G.live || [])];
+  return { ...v, note: x.note, host: x.host, lock: x.lock, players: v.players.map(p => { const q = x.players.find(q => q.id === p.id); return q ? { ...p, ...Object.fromEntries(keys.map(k => [k, q[k]])) } : p; }) };
+}
+
 // ---------- visa läget ----------
 function show(x) {
   const changed = !v || v.phase !== x.phase || v.round !== x.round, old = calm() ? null : v, at = old && G.measure?.();
   v = x; busy(false); fail('');
-  deadline = typeof v.left === 'number' ? Date.now() + v.left : 0;
+  deadline = v.due;
   if (v.note && v.note.n > lastNote) { toast(v.note.t); lastNote = v.note.n; }
   G.update?.(changed);
   if (v.phase === 'lobby') { lobby(); G.lobby?.(); screen('lobby'); }
@@ -203,7 +233,7 @@ export function boot(game) {
   };
   addEventListener('hashchange', () => { if (!link) arrive(); });
   addEventListener('online', () => link?.nudge());
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) link?.nudge(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) link?.nudge(); else if (timer) skip(); });
   setInterval(clock, 500); arrive();
   // Laddade man om sidan, eller bytte värden spel, går man tillbaka in automatiskt.
   const c = cleanCode(location.hash); if (c.length === 6 && session('room') === c && $('name').value) join(c);

@@ -1,6 +1,6 @@
 // Det som är eget för det här spelet. Lobby, anslutning och meny ligger i /games/shared/room.js.
 import { boot, v, act, $, esc, patch, plural, avatar, reactButton } from '../games/shared/room.js';
-import { box, rects, from, fly, pop, shake, rise, sign, say, confetti } from '../games/shared/fx.js';
+import { box, rects, from, toss, fly, pop, shake, rise, sign, say, confetti } from '../games/shared/fx.js';
 import { svg, back, colorIcon, label, COLORS, NAMES } from './cards.js';
 
 let pend = null; // pend: kortet som väntar på färg eller spelare
@@ -44,6 +44,7 @@ function bar(turn) {
   } else if (v.watch) t = `You are watching. ${turn?.name}'s turn.`;
   else t = some ? 'You can jump in with the same card!' : `${turn?.name}'s turn.`;
   if (!v.watch && !me.called && (me.n === 1 || (me.n === 2 && v.mine))) b.unshift('<button class="call" data-act="call" data-k="call">Last card!</button>');
+  if (v.now) t = v.now;
   for (const p of seats()) if (p.open && p.id !== v.me && !v.watch) b.unshift(`<button class="call" data-act="catch" data-id="${esc(p.id)}" data-k="catch">Catch ${esc(p.name)}!</button>`);
   patch('bar', `<p>${esc(t)}</p><span class="clock"></span><div class="btns">${b.join('')}</div>`);
 }
@@ -62,6 +63,47 @@ function over() {
     <div class="fan" aria-hidden="true">${[v.top, ...v.under].filter(Boolean).slice(0, 4).map(k => `<div>${svg(k)}</div>`).join('')}</div>`);
 }
 
+// ---------- lagom takt (se games/shared/room.js) ----------
+// Kortet landar, sedan kommer följden, och först därefter är det nästa spelares tur.
+const LAND = 850, EFFECT = 1050, DEAL = 1500;
+function steps(o, x) {
+  if (x.phase === 'play' && (o.phase !== 'play' || o.round !== x.round)) return [[hold(x, null, 'Dealing the cards.'), DEAL]];
+  if (o.phase !== 'play') return null;
+  const list = x.players.filter(p => !p.watch), m = list.length, was = id => o.players.find(p => p.id === id && !p.watch), turn = o.players.find(p => p.turn)?.id;
+  const you = p => (p?.id === x.me ? 'You' : p?.name), next = by => list[(list.indexOf(by) + x.dir + m) % m], news = x.log.filter(l => l.n > (o.log.at(-1)?.n || 0));
+  const played = x.top?.id !== o.top?.id && x.log.findLast(l => l.card), by = played && player(played, list);
+  if (played && (!by || news.filter(l => l.card).length > 1)) return []; // man har missat något, till exempel när nätet försvann
+  if (by) {
+    const jump = played.t.startsWith(by.name + ' jumped in with '), k = x.top, end = x.phase !== 'play', text = `${you(by)} ${jump ? 'jumped in with' : 'played'} ${label(k)}`;
+    // Händerna som de var, utom kortet som ligger på högen: byten och straffkort hör till följden.
+    const rest = o.hand.filter(h => h.id !== k.id), same = rest.length === x.hand.length && rest.every(h => x.hand.some(q => q.id === h.id));
+    const players = x.players.map(p => { const q = was(p.id); return q ? { ...p, n: q.n - (p === by ? 1 : 0) } : p; });
+    const log = x.log.map(l => (l === played ? { ...l, t: l.t.replace(/( and picked \w+)?(\. .+ is skipped| and swapped hands with .+|\. Everyone passes their hand on)?\.$/, '.') } : l)); // följden står inte i loggen förrän den syns
+    const land = () => hold(x, by.id, end ? `${text}. No cards left!` : text + '.', { log, dir: o.dir, pend: o.pend, color: k.c === 'w' ? o.color : x.color, players, ...(same ? {} : { hand: rest.map(h => ({ ...h, ok: false })) }) });
+    if (end) return [[land(), LAND + 550]];
+    const other = list.find(p => played.t.includes(` and swapped hands with ${p.name}.`)), all = played.t.endsWith('Everyone passes their hand on.'), say = [];
+    let fx = null;
+    if (k.k === 'skip') { const q = next(by); fx = { k: 'skip', id: q.id }; say.push(q.id === x.me ? 'You are skipped.' : `${q.name} is skipped.`); }
+    if (k.k === 'rev') { fx = { k: 'rev' }; say.push(m === 2 ? `${you(by)} ${by.id === x.me ? 'go' : 'goes'} again.` : 'The direction turns around.'); }
+    if (k.c === 'w') { fx = { k: 'more' }; say.push(`The color is now ${NAMES[x.color].toLowerCase()}.`); }
+    if (x.pend > o.pend) { const q = next(by); fx = { k: 'more' }; say.push(`That is +${x.pend} for ${q.id === x.me ? 'you' : q.name}.`); }
+    if (other) { fx = { k: 'swap', pairs: [[by.id, other.id], [other.id, by.id]] }; say.push(`${you(by)} and ${other.id === x.me ? 'you' : other.name} swap hands.`); }
+    if (all) { fx = { k: 'swap', pairs: list.map((p, i) => [list[(i - x.dir + m) % m].id, p.id]) }; say.push('Everyone passes their hand on.'); }
+    return fx ? [[land(), LAND - 100], [hold(x, by.id, say.join(' '), { fx }), EFFECT]] : [[land(), LAND]];
+  }
+  const more = Math.max(0, ...list.map(p => (was(p.id) ? p.n - was(p.id).n : 0))), now = list.find(p => p.turn)?.id;
+  if (more) { // någon drog kort, blev påkommen eller hade fel om en bluff
+    const mine = x.players.find(p => p.id === x.me)?.name, t = (news.at(-1)?.t || '').replace(/^(.+?) was wrong about the bluff and draws /, (all, n) => (n === mine ? 'You were wrong about the bluff and draw ' : all));
+    const text = mine && t.startsWith(mine + ' ') ? 'You' + t.slice(mine.length) : t;
+    if (now === turn && o.mine === x.mine && !x.drawn && !/drew|bluff/.test(t)) return [[{ ...x, now: text }, 1300]]; // mitt i någons tur: den får fortsätta
+    return [[hold(x, turn, text), 650 + 85 * Math.min(more, 6) + (more > 1 ? 450 : 0) + (/bluff/.test(t) ? 700 : 0)]];
+  }
+  return now !== turn || x.phase !== 'play' ? [] : null;
+}
+const player = (l, list) => list.find(p => l.t.startsWith(p.name + ' jumped in with ') || l.t.startsWith(p.name + ' played ')); // vem som la kortet, enligt loggen
+// Läget medan något händer: turen ligger kvar hos den som gjorde draget, men den som får hoppa in får göra det direkt.
+const hold = (x, id, now, more = {}) => ({ ...x, phase: 'play', mine: false, drawn: null, bluff: false, now, hand: x.hand.map(k => ({ ...k, ok: k.ok && !x.mine && x.phase === 'play' && !!id })), ...more, players: (more.players || x.players).map(p => ({ ...p, turn: p.id === id })) });
+
 // ---------- rörelser (se games/shared/fx.js) ----------
 const ring = (c, t) => `<svg viewBox="-50 -50 100 100"><circle r="46" fill="#fff" stroke="#1f1b2b" stroke-width="6"/><g fill="none" stroke="${c}" stroke-width="11">${t}</g></svg>`;
 const SKIP = ring('#c9161d', '<circle r="25"/><path d="M-17 17 17-17"/>');
@@ -78,36 +120,30 @@ function moves(o, at) {
   if (o.phase !== 'play') return;
 
   // Vem la kortet, och varifrån kom det?
-  const log = v.top?.id !== o.top?.id && v.log.findLast(l => l.card), text = log?.t || '';
-  const by = log && (list.find(p => text.startsWith(p.name + ' jumped in with ')) || list.find(p => was(p.id)?.turn)), src = by && (at.hand.get(v.top.id) || av(by.id));
-  if (v.phase !== 'play') return finale(src, at.pile);
+  const log = v.top?.id !== o.top?.id && v.log.findLast(l => l.card), jump = log && list.find(p => log.t.startsWith(p.name + ' jumped in with '));
+  const by = log && player(log, list), src = by && (at.hand.get(v.top.id) || av(by.id)), fx = v.fx && !o.fx ? v.fx : null;
+  if (v.phase !== 'play') return finale();
   for (const e of hand) from(e, at.hand.get(e.dataset.id), { ms: 220 }); // resten av handen glider ihop
-  let pairs = null;
-  if (by) {
-    from(top, src, { turn: at.hand.has(v.top.id) ? 8 : -40 });
-    const name = text.match(/ and swapped hands with (.+)\.$/)?.[1], other = name && list.find(p => p.name === name);
-    pairs = other ? [[by, other], [other, by]] : text.endsWith('Everyone passes their hand on.') ? list.map((p, i) => [list[(i - v.dir + m) % m], p]) : null;
-    if (v.top.k === 'skip') { const q = list[(list.indexOf(by) + v.dir + m) % m]; sign(SKIP, av(q.id), { size: 62, delay: 260 }); shake(li(q.id), { delay: 320 }); }
-    if (v.top.k === 'rev') { sign(TURN, box($('pile')), { size: 118, spin: v.dir * 270, delay: 240 }); for (const e of $('seats').children) e.animate({ rotate: ['180deg', '0deg'] }, { duration: 450, delay: 240, fill: 'backwards', easing: 'ease-in-out', pseudoElement: '::before' }); }
-  }
+  if (by) toss(top, src, { turn: at.hand.has(v.top.id) ? 8 : -40 });
+  if (jump) say('Jumped in!', av(jump.id), 'call');
+  if (fx?.k === 'skip') { sign(SKIP, av(fx.id), { size: 62 }); shake(li(fx.id), { delay: 60 }); }
+  if (fx?.k === 'rev') { sign(TURN, box($('pile')), { size: 118, spin: v.dir * 270 }); for (const e of $('seats').children) e.animate({ rotate: ['180deg', '0deg'] }, { duration: 450, easing: 'ease-in-out', pseudoElement: '::before' }); }
   const fresh = hand.filter(e => !o.hand.some(k => k.id === e.dataset.id));
-  if (pairs) for (const [a, b] of pairs) { if (b.id === v.me) fresh.forEach((e, i) => from(e, av(a.id), { ms: 420, delay: 260 + i * 35 })); else for (let n = 0; n < 3; n++) fly(back, av(a.id), av(b.id), { ms: 520, delay: 260 + n * 70 }); }
+  if (fx?.k === 'swap') for (const [a, b] of fx.pairs) { if (b === v.me) fresh.forEach((e, i) => from(e, av(a), { ms: 480, delay: i * 35 })); else for (let n = 0; n < 3; n++) fly(back, av(a), av(b), { ms: 620, delay: n * 80 }); }
   else for (const p of list) { // den som fick fler kort än den hade drog dem från högen
     const n = p.n - (was(p.id)?.n ?? p.n) + (p === by ? 1 : 0); if (n < 1) continue;
     if (p.id === v.me) fresh.forEach((e, i) => from(e, deck, { delay: i * 75, turn: -20 }));
     else { for (let i = 0; i < Math.min(n, 6); i++) fly(back, deck, av(p.id), { delay: i * 85 }); pop(li(p.id)?.querySelector('b'), { delay: 330, size: 1.5 }); }
     if (n > 1) { say(`+${n}`, av(p.id), 'bad', { delay: 250 }); shake(li(p.id), { delay: 300 }); }
   }
-  if (v.color !== o.color) pop($('color').firstElementChild, { delay: 200, size: 1.45 });
-  if (v.pend > o.pend) pop($('deck').querySelector('.pend'), { delay: 240, size: 1.7 });
-  for (const p of list) { if (p.called && !was(p.id)?.called) say('Last card!', av(p.id), 'call'); if (p.turn && !was(p.id)?.turn) pop(li(p.id), { delay: 180, size: 1.1 }); }
+  if (v.color !== o.color) pop($('color').firstElementChild, { delay: by ? 420 : 0, size: 1.45 });
+  if (v.pend > o.pend) pop($('deck').querySelector('.pend'), { size: 1.7 });
+  for (const p of list) { if (p.called && !was(p.id)?.called) say('Last card!', av(p.id), 'call'); if (p.turn && !was(p.id)?.turn) pop(li(p.id), { size: 1.1 }); }
   if (v.mine && !o.mine) rise([$('bar').firstElementChild], { y: 10 });
 }
-// Rundan är slut: det sista kortet får landa innan resultatet kommer fram.
-function finale(src, pile) {
-  if (src) fly(svg(v.top), src, pile, { ms: 340, hold: 420, turn: -20 });
-  const delay = src ? 640 : 0;
-  rise($(v.phase === 'over' ? 'over' : 'res').querySelectorAll('h1,.lead,li'), { delay, step: 70 }); confetti(['#e0262d', '#1763d9', '#12853f', '#ffc21a', '#fff'], { delay });
+// Rundan är slut, och det sista kortet har landat.
+function finale() {
+  rise($(v.phase === 'over' ? 'over' : 'res').querySelectorAll('h1,.lead,li'), { step: 70 }); confetti(['#e0262d', '#1763d9', '#12853f', '#ffc21a', '#fff']);
 }
 
 // ---------- lägga kort ----------
@@ -145,7 +181,7 @@ boot({
     ['goal', 'The game ends after', '', [[1, 'One round'], [3, '3 wins'], [200, '200 points'], [500, '500 points']]],
     ['timer', 'Time per turn', 'When it runs out, you draw and pass.', [[0, 'No limit'], [15, '15 sec'], [30, '30 sec'], [60, '60 sec']]],
   ],
-  game, over, measure, moves,
+  game, over, steps, live: ['called', 'open'], measure, moves,
   update(changed) {
     if (v.phase === 'lobby') delete document.body.dataset.color;
     if (pend && (changed || !v.hand?.find(k => k.id === pend.id)?.ok)) closeAll();

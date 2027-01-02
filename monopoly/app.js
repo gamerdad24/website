@@ -4,6 +4,7 @@ import { calm, box, fly, pop, shake, slam, rise, count, vanish, sign, say, confe
 import { gameInfo } from '../games/shared/games.js';
 import { COLORS } from '../games/shared/avatars.js';
 import { TILES, SETS, RAIL, WORDS, money } from './board.js';
+import * as dice from './dice.js?v=1';
 
 const TITLE = gameInfo('monopoly').title, N = TILES.length;
 const who = id => v.players.find(p => p.id === id), seats = () => v.players.filter(p => !p.watch), me = () => who(v.me);
@@ -48,7 +49,8 @@ function board() {
   });
 }
 // ---------- pjäserna går en ruta i taget ----------
-const shown = {}; let walking = null;
+const shown = {}, HOP = 145, LEAP = 50; let walking = null, due = 0;
+const hops = n => Math.max(0, n - 13) * LEAP + Math.min(n, 13) * HOP; // långa vägar går fort tills det är 13 rutor kvar
 const token = id => [...$('tokens').children].find(e => e.dataset.id === id);
 function place() {
   const at = {}; for (const p of seats()) if (!p.out && p.id in shown) (at[shown[p.id] + (p.jail && shown[p.id] === 10 ? 'j' : '')] ??= []).push(p);
@@ -62,14 +64,18 @@ function place() {
   });
 }
 function walk() {
-  clearTimeout(walking); walking = null; let far = 0; const hop = [];
+  if (walking) return place();
+  due = performance.now(); hop();
+}
+function hop() {
+  walking = null; let far = 0; const go = [];
   for (const p of seats()) {
     const a = shown[p.id]; if (a === p.pos) continue;
     const d = (p.pos - a + N) % N;
-    if (a === undefined || p.jail || p.out || calm()) { shown[p.id] = p.pos; if (a !== undefined && p.jail) carry(p.id); } else { hop.push(p.id); shown[p.id] = d >= N - 3 ? (a + N - 1) % N : (a + 1) % N; far = Math.max(far, d); }
+    if (a === undefined || p.jail || p.out || calm()) { shown[p.id] = p.pos; if (a !== undefined && p.jail) carry(p.id); } else { go.push(p.id); shown[p.id] = d >= N - 3 ? (a + N - 1) % N : (a + 1) % N; far = Math.max(far, d); }
   }
-  place(); if (far && far <= 13) for (const id of hop) token(id)?.firstElementChild.animate({ translate: ['0 0', '0 -42%', '0 0'] }, 130);
-  if (far) walking = setTimeout(() => { walk(); if (!walking) { const t = turn(); pop(tiles[t?.pos]?.querySelector('.ic'), { size: 1.5 }); late(); } }, far > 13 ? 50 : 130);
+  place(); if (far && far <= 13) for (const id of go) token(id)?.firstElementChild.animate({ translate: ['0 0', '0 -42%', '0 0'] }, HOP);
+  if (far) walking = setTimeout(() => { hop(); if (!walking) { const t = turn(); pop(tiles[t?.pos]?.querySelector('.ic'), { size: 1.5 }); late(); } }, Math.max(0, (due += far > 13 ? LEAP : HOP) - performance.now()));
 }
 // Till skamvrån går man inte: man blir buren dit genom luften.
 function carry(id) {
@@ -108,25 +114,38 @@ function deed(i) {
 // ---------- spelet ----------
 const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
 const die = n => `<svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-15" y="-15" width="30" height="30" rx="7" fill="#fff" stroke="#111" stroke-width="2"/>${PIPS[n].map(([x, y]) => `<circle cx="${x * 7.5}" cy="${y * 7.5}" r="2.900" fill="#111"/>`).join('')}</svg>`;
+// På datorn är tärningarna kuber i 3D också när de ligger still. Kastet, se dice.js.
+const plain = n => die(n).replace(/<rect.*?>/, '<rect x="-16" y="-16" width="32" height="32" rx="6.500" fill="#fffdf6"/>'), TILT = .44;
+function table() {
+  patch('dice', v.dice ? `<div data-n="${v.rolls}" role="img" aria-label="Dice: ${v.dice.join(' and ')}">${v.dice.map(BIG.matches ? () => dice.die(plain) : die).join('')}</div>` : '');
+  const turn = dice.turns(v.rolls); document.querySelectorAll('#dice .d3').forEach((e, i) => dice.rest(e, v.dice[i], TILT, turn[i]));
+}
+BIG.addEventListener('change', () => { if (v?.phase === 'play') table(); });
+function cast() {
+  const all = $('dice').firstElementChild, land = () => { $('dice').classList.remove('air'); if (v?.dice?.[0] === v?.dice?.[1]) for (const e of all.children) pop(e, { size: 1.3 }); };
+  all.classList.add('thrown'); $('dice').classList.add('air');
+  dice.roll([...all.children].map(box), v.dice, box(line(turn()?.id)?.querySelector('.av')), box($('board')), { seed: v.rolls, tilt: BIG.matches ? TILT : 0, side: BIG.matches ? plain : die }, land);
+}
 function game() {
   skin = skins();
   patch('tools', `${v.ends !== null ? `<p>${v.ends} min left</p>` : ''}${reactButton}<button data-act="menu" data-k="menu">Menu</button>`);
   folks();
   board(); walk();
-  patch('dice', v.dice ? `<div data-n="${v.rolls}" role="img" aria-label="Dice: ${v.dice.join(' and ')}">${v.dice.map(die).join('')}</div>` : '');
+  table();
   offers(); props();
-  if (walking) $('game').classList.toggle('mine', turn()?.id === v.me), patch('bar', `<p>${name(turn())} rolled ${v.dice[0] + v.dice[1]}.</p>`); else late();
+  if (walking) $('game').classList.toggle('mine', turn()?.id === v.me), patch('bar', `<p>${v.now ? esc(v.now) : v.dice ? `${name(turn())} rolled ${v.dice[0] + v.dice[1]}.` : ''}</p>`); else late();
   if ($('d-tile').open) tile(+$('d-tile').dataset.i);
 }
 // Det som ska vänta tills pjäsen är framme.
 function late() {
   if (v?.phase !== 'play') return; pay();
-  const i = v.auction ? v.auction.i : v.step === 'buy' ? turn()?.pos : null;
+  const i = v.show !== undefined ? v.show : v.auction ? v.auction.i : v.step === 'buy' ? turn()?.pos : null;
   patch('mid-top', i !== null && i !== undefined ? `<div data-n="${v.rolls}">${deed(i)}</div>` : v.card ? `<div class="card ${v.card.k}" data-n="${v.rolls}"><b>${TILES.find(t => t.k === v.card.k).icon} ${TILES.find(t => t.k === v.card.k).name}</b><p>${v.card.t}</p>${v.card.cash ? `<strong>${v.card.cash > 0 ? '+' : ''}${money(v.card.cash)}</strong>` : ''}</div>` : `<div class="logo">${toy(TITLE)}</div>`);
   patch('log', v.log.slice(-6).map(l => `<li>${esc(l.t)}</li>`).join('')); $('log').scrollTop = 1e4;
   bar();
 }
 function bar() {
+  if (v.hold) { $('game').classList.toggle('mine', turn()?.id === v.me); return patch('bar', `<p>${esc(v.now)}</p>`); }
   const t = turn(), m = me(), play = !v.watch && !m.out, b = []; let s;
   const B = (a, text, go, x = '') => b.push(`<button class="${go ? 'go' : ''}" data-act="${a}" data-k="${a}${x}" ${x}>${text}</button>`);
   if (v.auction) {
@@ -146,9 +165,10 @@ function bar() {
     const w = who(v.wait); s = `${w?.id !== t?.id ? `${name(w)} has to raise money.` : `${name(t)} ${t?.jail && v.step === 'roll' ? `is in ${WORDS.jail}.` : v.step === 'roll' ? 'is about to roll.' : v.step === 'buy' ? `is looking at ${TILES[t.pos].name}.` : 'is finishing the turn.'}`}`;
     if (v.watch) s = `You are watching. ${s}`; else if (m.out) s = `You are out. ${s}`;
   }
+  if (v.now) s = esc(v.now);
   $('game').classList.toggle('mine', play && b.length > 0); // raden tänds när spelet väntar på dig
   if (play && !v.auction && seats().filter(p => !p.out).length > 1) B('trade', 'Trade');
-  patch('bar', `<p>${s}</p><span class="clock"></span><div class="btns">${b.join('')}</div>`);
+  patch('bar', `<p${s.length > 110 ? ' class="long"' : ''}>${s}</p><span class="clock"></span><div class="btns">${b.join('')}</div>`);
 }
 // Mina rutor, med knappar för det som går att göra just nu.
 function acts(i, all) {
@@ -198,6 +218,45 @@ function over() {
     ${v.host ? '<button class="go" data-act="lobby">Play again or switch game</button>' : '<p>The host can start a new game.</p>'}<button class="plain" data-act="leave">Leave the room</button></section>`);
 }
 
+// ---------- lagom takt (se games/shared/room.js) ----------
+// Servern gör ett helt kast på en gång. Här visas det i ordning: tärningarna, vägen dit, kortet man drog, och sist pengarna.
+const VERBS = { owes: 'owe', got: 'got', pays: 'pay', takes: 'take', stays: 'stay', was: 'were', is: 'are', leaves: 'leave' };
+function tell(x, t = '') { // händelsen som den låter för den som läser
+  const n = x.players.find(p => p.id === x.me)?.name; if (!n) return t;
+  if (t.startsWith(n + ' ')) t = 'You' + t.slice(n.length).replace(/^ (\w+)/, (a, w) => ' ' + (VERBS[w] || w));
+  return t.replace(` owes ${n} `, ' owes you ').replace(`: ${n} pays `, ': you pay ').replace(`, so ${n} stays `, ', so you stay ').replace(` with ${n}.`, ' with you.');
+}
+function steps(o, x) {
+  if (o.phase !== 'play') return x.phase === 'play' ? [] : null;
+  const was = id => o.players.find(p => p.id === id), old = o.players.find(p => p.turn), p = x.players.find(q => q.id === old?.id), seen = o.log.at(-1)?.n || 0, news = x.log.filter(l => l.n > seen);
+  const you = (q, a, b) => (q?.id === x.me ? `You ${a}` : `${q?.name} ${b}`), until = re => { const l = news.find(l => re.test(l.t)); return l ? x.log.filter(k => k.n <= l.n) : o.log; };
+  const hold = (ms, now, more = {}) => [{ ...x, phase: 'play', hold: true, mine: false, debt: null, auction: null, step: '', now, ...more, players: (more.players || x.players).map(q => ({ ...q, turn: q.id === old?.id })) }, ms];
+  const out = x.players.find(q => q.out && was(q.id) && !was(q.id).out);
+  if (out) return [hold(2200, tell(x, news.find(l => / is broke| left\. /.test(l.t))?.t || `${out.name} is out.`))];
+  if (x.phase !== 'play') return [hold(1800, tell(x, x.log.at(-1)?.t))];
+
+  const thrower = news.find(l => / rolled | missed three /.test(l.t))?.by; if (x.rolls > o.rolls && (x.rolls > o.rolls + 1 || thrower !== old?.id)) return []; // man har missat något, till exempel när nätet försvann
+  if (p && x.rolls === o.rolls + 1) {
+    const sum = x.dice[0] + x.dice[1], home = old.pos, cheat = news.some(l => / three doubles /.test(l.t)), sat = !!p.jail && p.jail < old.jail, stuck = old.jail && !p.jail && p.pos === home && !x.card;
+    const before = (pos, jail) => ({ pot: o.pot, players: x.players.map(q => { const a = was(q.id); return a ? { ...q, cash: a.cash, passes: a.passes, pos: q === p ? pos : a.pos, jail: q === p ? jail : a.jail } : q; }) });
+    const rolled = `${you(p, 'rolled', 'rolled')} ${sum}${x.dice[0] === x.dice[1] ? ', a double' : ''}.`, said = { card: null, log: until(/ rolled | missed three /) };
+    const list = [hold(dice.ROLL, `${you(p, 'roll', 'rolls')} the dice.`, { throw: true, card: null, log: o.log, ...before(home, old.jail) }), hold(600, rolled, { ...said, ...before(home, old.jail) })];
+    let at = home;
+    if (!sat && !cheat && !stuck) { at = (home + sum) % N; list.push(hold(hops(sum) + 400, rolled, { ...said, ...before(at, 0) })); }
+    if (x.card) list.push(hold(2200, `${you(p, 'drew', 'drew')} a card.`, { log: until(/ drew a card: /), ...before(at, 0) }));
+    if (p.jail && !sat) list.push(hold(1300, `${you(p, 'go', 'goes')} to ${WORDS.jail}.`, { log: x.log, ...before(p.pos, p.jail) }));
+    else if (!sat && !stuck && p.pos !== at) { const d = (p.pos - at + N) % N; list.push(hold(hops(d >= N - 3 ? N - d : d) + 400, `${you(p, 'move', 'moves')} to ${TILES[p.pos].name}.`, before(p.pos, 0))); }
+    const gain = p.cash - was(p.id).cash, last = news.findLast(l => !/ rolled \d+[.,]| drew a card: | was sent to /.test(l.t))?.t;
+    if (x.players.some(q => was(q.id) && was(q.id).cash !== q.cash) || (last && !sat && !cheat)) list.push(hold(1400, last ? tell(x, last) : `${gain < 0 ? you(p, 'pay', 'pays') : you(p, 'get', 'gets')} ${money(Math.abs(gain))}.`));
+    else if (sat) list.push(hold(1000, `No double. ${you(p, 'stay', 'stays')} in ${WORDS.jail}.`));
+    return list;
+  }
+  if (o.auction && !x.auction) { const i = o.auction.i, by = x.players.find(q => q.id === x.own[i]?.[0]), n = by && was(by.id).cash - by.cash; return [hold(1700, by ? `Sold! ${you(by, 'get', 'gets')} ${TILES[i].name} for ${money(n)}.` : `Nobody wanted ${TILES[i].name}.`, { show: i })]; }
+  if (o.step === 'buy' && !o.auction && x.step !== 'buy' && !x.auction) return [hold(x.own[p?.pos] && !o.own[p.pos] ? 1200 : 900, tell(x, news.at(-1)?.t), { show: p?.pos })];
+  if (Object.keys(x.own).some(i => o.own[i] && o.own[i][0] !== x.own[i][0])) return [[{ ...x, now: tell(x, news.find(l => / traded /.test(l.t))?.t) }, 1500]];
+  return x.players.find(q => q.turn)?.id !== old?.id || (x.auction && !o.auction) || x.step !== o.step ? [] : null;
+}
+
 // Det som inte sköts av brädet, pjäserna och pengarna här ovanför (se games/shared/fx.js).
 function moves(o) {
   const was = id => o.players.find(p => p.id === id);
@@ -207,7 +266,7 @@ function moves(o) {
   }
   if (o.phase !== 'play') return rise($('folks').children, { step: 70 });
   for (const p of seats()) { if (p.out && !was(p.id)?.out) shake(line(p.id)); if (p.turn && !was(p.id)?.turn) pop(line(p.id), { size: 1.05 }); }
-  if (v.rolls !== o.rolls && v.dice[0] === v.dice[1]) for (const e of document.querySelectorAll('#dice svg')) pop(e, { delay: 560, size: 1.35 });
+  if (v.throw && !o.throw) cast(); else if (v.rolls !== o.rolls && v.dice) for (const e of $('dice').firstElementChild.children) pop(e);
   if (v.auction && !o.auction) sign('🔨', box($('mid')), { size: 110, spin: 70 });
   if (v.auction?.by && v.auction.bid !== o.auction?.bid) { pop(line(v.auction.by), { size: 1.05 }); say(money(v.auction.bid), box(line(v.auction.by)?.querySelector('.av')), 'bid'); }
   v.offers.forEach((x, i) => { if (!o.offers.some(y => y.id === x.id)) rise([$('offers').children[i]], { y: 50 }); });
@@ -234,7 +293,7 @@ boot({
     ['timer', 'Time to think', 'When it runs out, the game decides for you.', [[0, 'No limit'], [30, '30 sec'], [60, '60 sec'], [120, '2 min']]],
   ],
   botText: 'They buy, build, bid and trade.',
-  game, over, moves,
+  game, over, steps, moves,
   update() { if (v.phase !== 'play') { for (const x of [shown, purse]) for (const k in x) delete x[k]; $('tokens').textContent = ''; for (const d of ['d-tile', 'd-trade', 'd-who']) if ($(d).open) $(d).close(); } },
   reset() { clearTimeout(walking); walking = null; for (const x of [shown, purse]) for (const k in x) delete x[k]; $('tokens').textContent = ''; },
   turn: () => v.mine || !!v.debt,
